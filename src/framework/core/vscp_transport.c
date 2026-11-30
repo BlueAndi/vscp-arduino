@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -71,17 +71,17 @@
 *******************************************************************************/
 
 /** Transmit error counter, counts every message, which couldn't be sent. */
-static uint8_t                  vscp_txErrorCnt = 0;
+static uint8_t vscp_txErrorCnt = 0;
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOOPBACK )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_LOOPBACK)
 
 /** Cyclic buffer instance for VSCP event loopback. */
-static vscp_util_CyclicBuffer   vscp_transport_loopBackCyclicBuffer;
+static vscp_util_CyclicBuffer vscp_transport_loopBackCyclicBuffer;
 
 /** Message storage of the cyclic buffer, used for loopback VSCP events. */
-static vscp_Message             vscp_transport_loopBackStorage[VSCP_CONFIG_LOOPBACK_STORAGE_NUM];
+static vscp_Message vscp_transport_loopBackStorage[VSCP_CONFIG_LOOPBACK_STORAGE_NUM];
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOOPBACK ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOOPBACK ) */
 
 /*******************************************************************************
     GLOBAL VARIABLES
@@ -96,15 +96,15 @@ static vscp_Message             vscp_transport_loopBackStorage[VSCP_CONFIG_LOOPB
  */
 extern void vscp_transport_init(void)
 {
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOOPBACK )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_LOOPBACK)
 
     /* Initialize the cyclic buffer for the VSCP event loopback */
-    vscp_util_cyclicBufferInit( &vscp_transport_loopBackCyclicBuffer,
-                                &vscp_transport_loopBackStorage,
-                                sizeof(vscp_transport_loopBackStorage),
-                                sizeof(vscp_transport_loopBackStorage[0]));
+    vscp_util_cyclicBufferInit(&vscp_transport_loopBackCyclicBuffer,
+        &vscp_transport_loopBackStorage,
+        sizeof(vscp_transport_loopBackStorage),
+        sizeof(vscp_transport_loopBackStorage[0]));
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOOPBACK ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOOPBACK ) */
 
     /* Initialize transport layer adapter */
     vscp_tp_adapter_init();
@@ -120,11 +120,11 @@ extern void vscp_transport_init(void)
  * @retval  FALSE   No message received
  * @retval  TRUE    Message received
  */
-extern BOOL vscp_transport_readMessage(vscp_RxMessage * const msg)
+extern BOOL vscp_transport_readMessage(vscp_RxMessage* const msg)
 {
-    BOOL    status  = FALSE;
+    BOOL status = FALSE;
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOOPBACK )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_LOOPBACK)
 
     if (NULL != msg)
     {
@@ -147,8 +147,8 @@ extern BOOL vscp_transport_readMessage(vscp_RxMessage * const msg)
         if (0 < read)
         {
             /* Write any received message from the lower layer to the loopback. */
-            vscp_RxMessage  rxMsg;
-            BOOL            received = vscp_tp_adapter_readMessage(&rxMsg);
+            vscp_RxMessage rxMsg;
+            BOOL           received = vscp_tp_adapter_readMessage(&rxMsg);
 
             if (TRUE == received)
             {
@@ -162,14 +162,13 @@ extern BOOL vscp_transport_readMessage(vscp_RxMessage * const msg)
         {
             status = vscp_tp_adapter_readMessage(msg);
         }
-
     }
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_ENABLE_LOOPBACK ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_ENABLE_LOOPBACK ) */
 
     status = vscp_tp_adapter_readMessage(msg);
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_ENABLE_LOOPBACK ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_ENABLE_LOOPBACK ) */
 
     return status;
 }
@@ -182,14 +181,14 @@ extern BOOL vscp_transport_readMessage(vscp_RxMessage * const msg)
  * @retval  FALSE   Couldn't send message
  * @retval  TRUE    Message successful sent
  */
-extern BOOL vscp_transport_writeMessage(vscp_TxMessage const * const msg)
+extern BOOL vscp_transport_writeMessage(vscp_TxMessage const* const msg)
 {
-    BOOL    status  = FALSE;
+    BOOL status = FALSE;
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOOPBACK )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_LOOPBACK)
 
-    if ((NULL != msg) &&                        /* Message shall exists */
-        (VSCP_L1_DATA_SIZE >= msg->dataSize))    /* Number of data bytes is limited */
+    if ((NULL != msg) &&                      /* Message shall exists */
+        (VSCP_L1_DATA_SIZE >= msg->dataSize)) /* Number of data bytes is limited */
     {
         /* Write all messages to loopback, except:
          * - CLASS1.PROTOCOL: The core would interpret them.
@@ -204,11 +203,11 @@ extern BOOL vscp_transport_writeMessage(vscp_TxMessage const * const msg)
         status = vscp_tp_adapter_writeMessage(msg);
     }
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_ENABLE_LOOPBACK ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_ENABLE_LOOPBACK ) */
 
     status = vscp_tp_adapter_writeMessage(msg);
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_ENABLE_LOOPBACK ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_ENABLE_LOOPBACK ) */
 
     /* Count every transmit error */
     if (FALSE == status)
@@ -228,9 +227,9 @@ extern BOOL vscp_transport_writeMessage(vscp_TxMessage const * const msg)
  *
  * @return Number of transmit errors
  */
-extern uint8_t  vscp_transport_getTransmitErrors(void)
+extern uint8_t vscp_transport_getTransmitErrors(void)
 {
-    uint8_t num = vscp_txErrorCnt;
+    uint8_t num     = vscp_txErrorCnt;
 
     vscp_txErrorCnt = 0;
 

@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -56,8 +56,7 @@ This module provides data coding functionality as specified by VSCP specificatio
 #include "vscp_types.h"
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /*******************************************************************************
@@ -132,7 +131,7 @@ extern uint8_t vscp_data_coding_getFormatByte(VSCP_DATA_CODING_REPRESENTATION re
  * @param[in]       codedDataSize   The size of the coded data array
  * @return Used coded data size
  */
-extern uint8_t vscp_data_coding_int32ToNormalizedInteger(int32_t data, int8_t exp, uint8_t * const codedData, uint8_t codedDataSize);
+extern uint8_t vscp_data_coding_int32ToNormalizedInteger(int32_t data, int8_t exp, uint8_t* const codedData, uint8_t codedDataSize);
 
 /**
  * This function returns the normalized integer format in integer form.
@@ -143,12 +142,12 @@ extern uint8_t vscp_data_coding_int32ToNormalizedInteger(int32_t data, int8_t ex
  * @param[in]       data            The data value
  * @param[in]       exp             The data exponent
  */
-extern void vscp_data_coding_normalizedIntegerToInt32(uint8_t const * const codedData, uint8_t codedDataSize, int32_t* const data, int8_t* const exp);
+extern void vscp_data_coding_normalizedIntegerToInt32(uint8_t const* const codedData, uint8_t codedDataSize, int32_t* const data, int8_t* const exp);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif  /* __VSCP_DATA_CODING_H__ */
+#endif /* __VSCP_DATA_CODING_H__ */
 
 /** @} */

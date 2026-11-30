@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -54,8 +54,7 @@ This header contains all VSCP level 1 classes over level 2.
 *******************************************************************************/
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /*******************************************************************************
@@ -73,82 +72,82 @@ extern "C"
  * but class will always have a value < 512 for a response event just as all
  * events originating from a device.
  */
-#define VSCP_CLASS_L1_L2_BASE               512
+#define VSCP_CLASS_L1_L2_BASE 512
 
 /** VSCP level 1 class over level 2: VSCP protocol functionality */
-#define VSCP_CLASS_L1_L2_PROTOCOL           (VSCP_CLASS_L1_L2_BASE + 0)
+#define VSCP_CLASS_L1_L2_PROTOCOL (VSCP_CLASS_L1_L2_BASE + 0)
 
 /** VSCP level 1 class over level 2: Alarm */
-#define VSCP_CLASS_L1_L2_ALARM              (VSCP_CLASS_L1_L2_BASE + 1)
+#define VSCP_CLASS_L1_L2_ALARM (VSCP_CLASS_L1_L2_BASE + 1)
 
 /** VSCP level 1 class over level 2: Security */
-#define VSCP_CLASS_L1_L2_SECURITY           (VSCP_CLASS_L1_L2_BASE + 2)
+#define VSCP_CLASS_L1_L2_SECURITY (VSCP_CLASS_L1_L2_BASE + 2)
 
 /** VSCP level 1 class over level 2: Measurement */
-#define VSCP_CLASS_L1_L2_MEASUREMENT        (VSCP_CLASS_L1_L2_BASE + 10)
+#define VSCP_CLASS_L1_L2_MEASUREMENT (VSCP_CLASS_L1_L2_BASE + 10)
 
 /** VSCP level 1 class over level 2: Data */
-#define VSCP_CLASS_L1_L2_DATA               (VSCP_CLASS_L1_L2_BASE + 15)
+#define VSCP_CLASS_L1_L2_DATA (VSCP_CLASS_L1_L2_BASE + 15)
 
 /** VSCP level 1 class over level 2: Information */
-#define VSCP_CLASS_L1_L2_INFORMATION        (VSCP_CLASS_L1_L2_BASE + 20)
+#define VSCP_CLASS_L1_L2_INFORMATION (VSCP_CLASS_L1_L2_BASE + 20)
 
 /** VSCP level 1 class over level 2: Control */
-#define VSCP_CLASS_L1_L2_CONTROL            (VSCP_CLASS_L1_L2_BASE + 30)
+#define VSCP_CLASS_L1_L2_CONTROL (VSCP_CLASS_L1_L2_BASE + 30)
 
 /** VSCP level 1 class over level 2: Multimedia */
-#define VSCP_CLASS_L1_L2_MULTIMEDIA         (VSCP_CLASS_L1_L2_BASE + 40)
+#define VSCP_CLASS_L1_L2_MULTIMEDIA (VSCP_CLASS_L1_L2_BASE + 40)
 
 /** VSCP level 1 class over level 2: Alert on LAN */
-#define VSCP_CLASS_L1_L2_AOL                (VSCP_CLASS_L1_L2_BASE + 50)
+#define VSCP_CLASS_L1_L2_AOL (VSCP_CLASS_L1_L2_BASE + 50)
 
 /** VSCP level 1 class over level 2: Double precision floating point measurement */
-#define VSCP_CLASS_L1_L2_MEASUREMENT64      (VSCP_CLASS_L1_L2_BASE + 60)
+#define VSCP_CLASS_L1_L2_MEASUREMENT64 (VSCP_CLASS_L1_L2_BASE + 60)
 
 /** VSCP level 1 class over level 2: Measurement with zone */
-#define VSCP_CLASS_L1_L2_MEASUREZONE        (VSCP_CLASS_L1_L2_BASE + 65)
+#define VSCP_CLASS_L1_L2_MEASUREZONE (VSCP_CLASS_L1_L2_BASE + 65)
 
 /** VSCP level 1 class over level 2: Single precision floating point measurement */
-#define VSCP_CLASS_L1_L2_MEASUREMENT32      (VSCP_CLASS_L1_L2_BASE + 70)
+#define VSCP_CLASS_L1_L2_MEASUREMENT32 (VSCP_CLASS_L1_L2_BASE + 70)
 
 /** VSCP level 1 class over level 2: Set value with zone */
-#define VSCP_CLASS_L1_L2_SETVALUEZONE       (VSCP_CLASS_L1_L2_BASE + 85)
+#define VSCP_CLASS_L1_L2_SETVALUEZONE (VSCP_CLASS_L1_L2_BASE + 85)
 
 /** VSCP level 1 class over level 2: Weather */
-#define VSCP_CLASS_L1_L2_WEATHER             (VSCP_CLASS_L1_L2_BASE + 90)
+#define VSCP_CLASS_L1_L2_WEATHER (VSCP_CLASS_L1_L2_BASE + 90)
 
 /** VSCP level 1 class over level 2: Weather forecast */
-#define VSCP_CLASS_L1_L2_WEATHER_FORECAST    (VSCP_CLASS_L1_L2_BASE + 95)
+#define VSCP_CLASS_L1_L2_WEATHER_FORECAST (VSCP_CLASS_L1_L2_BASE + 95)
 
 /** VSCP level 1 class over level 2: Phone */
-#define VSCP_CLASS_L1_L2_PHONE               (VSCP_CLASS_L1_L2_BASE + 100)
+#define VSCP_CLASS_L1_L2_PHONE (VSCP_CLASS_L1_L2_BASE + 100)
 
 /** VSCP level 1 class over level 2: Display */
-#define VSCP_CLASS_L1_L2_DISPLAY             (VSCP_CLASS_L1_L2_BASE + 102)
+#define VSCP_CLASS_L1_L2_DISPLAY (VSCP_CLASS_L1_L2_BASE + 102)
 
 /** VSCP level 1 class over level 2: IR Remote i/f */
-#define VSCP_CLASS_L1_L2_IR                  (VSCP_CLASS_L1_L2_BASE + 110)
+#define VSCP_CLASS_L1_L2_IR (VSCP_CLASS_L1_L2_BASE + 110)
 
 /** VSCP level 1 class over level 2: Position (GPS) */
-#define VSCP_CLASS_L1_L2_GNSS                (VSCP_CLASS_L1_L2_BASE + 206)
+#define VSCP_CLASS_L1_L2_GNSS (VSCP_CLASS_L1_L2_BASE + 206)
 
 /** VSCP level 1 class over level 2: Wireless */
-#define VSCP_CLASS_L1_L2_WIRELESS            (VSCP_CLASS_L1_L2_BASE + 212)
+#define VSCP_CLASS_L1_L2_WIRELESS (VSCP_CLASS_L1_L2_BASE + 212)
 
 /** VSCP level 1 class over level 2: Diagnostic */
-#define VSCP_CLASS_L1_L2_DIAGNOSTIC          (VSCP_CLASS_L1_L2_BASE + 506)
+#define VSCP_CLASS_L1_L2_DIAGNOSTIC (VSCP_CLASS_L1_L2_BASE + 506)
 
 /** VSCP level 1 class over level 2: Error */
-#define VSCP_CLASS_L1_L2_ERROR               (VSCP_CLASS_L1_L2_BASE + 508)
+#define VSCP_CLASS_L1_L2_ERROR (VSCP_CLASS_L1_L2_BASE + 508)
 
 /** VSCP level 1 class over level 2: Logging i/f */
-#define VSCP_CLASS_L1_L2_LOG                 (VSCP_CLASS_L1_L2_BASE + 509)
+#define VSCP_CLASS_L1_L2_LOG (VSCP_CLASS_L1_L2_BASE + 509)
 
 /** VSCP level 1 class over level 2: Laboratory use */
-#define VSCP_CLASS_L1_L2_LABORATORY          (VSCP_CLASS_L1_L2_BASE + 510)
+#define VSCP_CLASS_L1_L2_LABORATORY (VSCP_CLASS_L1_L2_BASE + 510)
 
 /** VSCP level 1 class over level 2: Local use */
-#define VSCP_CLASS_L1_L2_LOCAL               (VSCP_CLASS_L1_L2_BASE + 511)
+#define VSCP_CLASS_L1_L2_LOCAL (VSCP_CLASS_L1_L2_BASE + 511)
 
 /*******************************************************************************
     MACROS
@@ -170,6 +169,6 @@ extern "C"
 }
 #endif
 
-#endif  /* __VSCP_TYPE_CLASS_L1_L2_H__ */
+#endif /* __VSCP_TYPE_CLASS_L1_L2_H__ */
 
 /** @} */

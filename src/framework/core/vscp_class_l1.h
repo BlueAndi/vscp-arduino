@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -56,8 +56,7 @@ $Date: 2015-01-05 20:23:52 +0100 (Mo, 05 Jan 2015) $
 *******************************************************************************/
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /*******************************************************************************
@@ -69,82 +68,82 @@ extern "C"
 *******************************************************************************/
 
 /** VSCP level 1 class: VSCP protocol functionality */
-#define VSCP_CLASS_L1_PROTOCOL              0
+#define VSCP_CLASS_L1_PROTOCOL 0
 
 /** VSCP level 1 class: Alarm */
-#define VSCP_CLASS_L1_ALARM                 1
+#define VSCP_CLASS_L1_ALARM 1
 
 /** VSCP level 1 class: Security */
-#define VSCP_CLASS_L1_SECURITY              2
+#define VSCP_CLASS_L1_SECURITY 2
 
 /** VSCP level 1 class: Measurement */
-#define VSCP_CLASS_L1_MEASUREMENT           10
+#define VSCP_CLASS_L1_MEASUREMENT 10
 
 /** VSCP level 1 class: Data */
-#define VSCP_CLASS_L1_DATA                  15
+#define VSCP_CLASS_L1_DATA 15
 
 /** VSCP level 1 class: Information */
-#define VSCP_CLASS_L1_INFORMATION           20
+#define VSCP_CLASS_L1_INFORMATION 20
 
 /** VSCP level 1 class: Control */
-#define VSCP_CLASS_L1_CONTROL               30
+#define VSCP_CLASS_L1_CONTROL 30
 
 /** VSCP level 1 class: Multimedia */
-#define VSCP_CLASS_L1_MULTIMEDIA            40
+#define VSCP_CLASS_L1_MULTIMEDIA 40
 
 /** VSCP level 1 class: Alert on LAN */
-#define VSCP_CLASS_L1_AOL                   50
+#define VSCP_CLASS_L1_AOL 50
 
 /** VSCP level 1 class: Double precision floating point measurement */
-#define VSCP_CLASS_L1_MEASUREMENT64         60
+#define VSCP_CLASS_L1_MEASUREMENT64 60
 
 /** VSCP level 1 class: Measurement with zone */
-#define VSCP_CLASS_L1_MEASUREZONE           65
+#define VSCP_CLASS_L1_MEASUREZONE 65
 
 /** VSCP level 1 class: Single precision floating point measurement */
-#define VSCP_CLASS_L1_MEASUREMENT32         70
+#define VSCP_CLASS_L1_MEASUREMENT32 70
 
 /** VSCP level 1 class: Set value with zone */
-#define VSCP_CLASS_L1_SETVALUEZONE          85
+#define VSCP_CLASS_L1_SETVALUEZONE 85
 
 /** VSCP level 1 class: Weather */
-#define VSCP_CLASS_L1_WEATHER               90
+#define VSCP_CLASS_L1_WEATHER 90
 
 /** VSCP level 1 class: Weather forecast */
-#define VSCP_CLASS_L1_WEATHER_FORECAST      95
+#define VSCP_CLASS_L1_WEATHER_FORECAST 95
 
 /** VSCP level 1 class: Phone */
-#define VSCP_CLASS_L1_PHONE                 100
+#define VSCP_CLASS_L1_PHONE 100
 
 /** VSCP level 1 class: Display */
-#define VSCP_CLASS_L1_DISPLAY               102
+#define VSCP_CLASS_L1_DISPLAY 102
 
 /** VSCP level 1 class: IR Remote i/f */
-#define VSCP_CLASS_L1_IR                    110
+#define VSCP_CLASS_L1_IR 110
 
 /** VSCP level 1 class: Configuration */
-#define VSCP_CLASS_L1_CONFIGURATION         120
+#define VSCP_CLASS_L1_CONFIGURATION 120
 
 /** VSCP level 1 class: Position (GPS) */
-#define VSCP_CLASS_L1_GNSS                  206
+#define VSCP_CLASS_L1_GNSS 206
 
 /** VSCP level 1 class: Wireless */
-#define VSCP_CLASS_L1_WIRELESS              212
+#define VSCP_CLASS_L1_WIRELESS 212
 
 /** VSCP level 1 class: Diagnostic */
-#define VSCP_CLASS_L1_DIAGNOSTIC            506
+#define VSCP_CLASS_L1_DIAGNOSTIC 506
 
 /** VSCP level 1 class: Error */
-#define VSCP_CLASS_L1_ERROR                 508
+#define VSCP_CLASS_L1_ERROR 508
 
 /** VSCP level 1 class: Logging i/f */
-#define VSCP_CLASS_L1_LOG                   509
+#define VSCP_CLASS_L1_LOG 509
 
 /** VSCP level 1 class: Laboratory use */
-#define VSCP_CLASS_L1_LABORATORY            510
+#define VSCP_CLASS_L1_LABORATORY 510
 
 /** VSCP level 1 class: Local use */
-#define VSCP_CLASS_L1_LOCAL                 511
+#define VSCP_CLASS_L1_LOCAL 511
 
 /*******************************************************************************
     MACROS
@@ -166,6 +165,6 @@ extern "C"
 }
 #endif
 
-#endif  /* __VSCP_TYPE_CLASS_L1_H__ */
+#endif /* __VSCP_TYPE_CLASS_L1_H__ */
 
 /** @} */

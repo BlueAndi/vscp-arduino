@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -57,8 +57,7 @@ user. It overwrites the default configuration in vscp_dev_data_config.h
 #include <stdint.h>
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /*******************************************************************************
@@ -147,6 +146,6 @@ extern "C"
 }
 #endif
 
-#endif  /* __VSCP_DEV_DATA_CONFIG_OVERWRITE_H__ */
+#endif /* __VSCP_DEV_DATA_CONFIG_OVERWRITE_H__ */
 
 /** @} */

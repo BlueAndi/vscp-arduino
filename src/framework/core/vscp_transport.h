@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -71,8 +71,7 @@ This module handles the transport of the VSCP.
 #include "vscp_types.h"
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /*******************************************************************************
@@ -112,7 +111,7 @@ extern void vscp_transport_init(void);
  * @retval  FALSE   No message received
  * @retval  TRUE    Message received
  */
-extern BOOL vscp_transport_readMessage(vscp_RxMessage * const msg);
+extern BOOL vscp_transport_readMessage(vscp_RxMessage* const msg);
 
 /**
  * This function writes a message to the transport layer.
@@ -122,7 +121,7 @@ extern BOOL vscp_transport_readMessage(vscp_RxMessage * const msg);
  * @retval  FALSE   Couldn't send message
  * @retval  TRUE    Message successful sent
  */
-extern BOOL vscp_transport_writeMessage(vscp_TxMessage const * const msg);
+extern BOOL vscp_transport_writeMessage(vscp_TxMessage const* const msg);
 
 /**
  * This function returns the number of transmit errors.
@@ -130,12 +129,12 @@ extern BOOL vscp_transport_writeMessage(vscp_TxMessage const * const msg);
  *
  * @return Number of transmit errors
  */
-extern uint8_t  vscp_transport_getTransmitErrors(void);
+extern uint8_t vscp_transport_getTransmitErrors(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif  /* __VSCP_TRANSPORT_H__ */
+#endif /* __VSCP_TRANSPORT_H__ */
 
 /** @} */

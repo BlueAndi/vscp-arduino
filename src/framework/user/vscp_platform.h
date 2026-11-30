@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -54,15 +54,15 @@ This header file contains platform specific header files, types and etc.
 *******************************************************************************/
 #if (100 <= ARDUINO)
 #include "Arduino.h"
-#else   /* (100 > ARDUINO) */
+#else /* (100 > ARDUINO) */
 #include "WProgram.h"
-#endif  /* (100 > ARDUINO) */
+#endif /* (100 > ARDUINO) */
 
 #include <stdint.h>
+#include <stdbool.h>
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /*******************************************************************************
@@ -75,18 +75,18 @@ extern "C"
 
 #ifndef BOOL
 /** Boolean type */
-#define BOOL    bool
-#endif  /* BOOL */
+#define BOOL bool
+#endif /* BOOL */
 
 #ifndef FALSE
 /** Boolean false value */
-#define FALSE   false
-#endif  /* FALSE */
+#define FALSE false
+#endif /* FALSE */
 
 #ifndef TRUE
 /** Boolean true value */
-#define TRUE    true
-#endif  /* FALSE */
+#define TRUE (!FALSE)
+#endif /* FALSE */
 
 /*******************************************************************************
     MACROS
@@ -114,6 +114,6 @@ typedef double double_t;
 }
 #endif
 
-#endif  /* __VSCP_PLATFORM_H__ */
+#endif /* __VSCP_PLATFORM_H__ */
 
 /** @} */

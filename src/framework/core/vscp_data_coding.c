@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -98,9 +98,9 @@ extern uint8_t vscp_data_coding_getFormatByte(VSCP_DATA_CODING_REPRESENTATION re
 {
     uint8_t formatByte  = 0;
 
-    formatByte  = (representation & 0x07) << 5; /* Numerical representation */
-    formatByte |= (unit           & 0x03) << 3; /* Unit */
-    formatByte |= (index          & 0x07) << 0; /* Zero based sensor index */
+    formatByte          = (representation & 0x07) << 5; /* Numerical representation */
+    formatByte         |= (unit & 0x03) << 3;           /* Unit */
+    formatByte         |= (index & 0x07) << 0;          /* Zero based sensor index */
 
     return formatByte;
 }
@@ -124,13 +124,13 @@ extern uint8_t vscp_data_coding_getFormatByte(VSCP_DATA_CODING_REPRESENTATION re
  * @param[in]       codedDataSize   The size of the coded data array
  * @return Used coded data size
  */
-extern uint8_t vscp_data_coding_int32ToNormalizedInteger(int32_t data, int8_t exp, uint8_t * const codedData, uint8_t codedDataSize)
+extern uint8_t vscp_data_coding_int32ToNormalizedInteger(int32_t data, int8_t exp, uint8_t* const codedData, uint8_t codedDataSize)
 {
-    uint8_t     codedDataIndex  = 0;
-    uint8_t     expSign         = (0 > exp) ? 1 : 0;
-    uint8_t     expMagnitude    = (0 > exp) ? (-1 * exp) : exp;
-    uint32_t    dataMagnitude   = (0 > data) ? (-1 * data) : data;
-    uint8_t     neededSize      = 1;
+    uint8_t  codedDataIndex = 0;
+    uint8_t  expSign        = (0 > exp) ? 1 : 0;
+    uint8_t  expMagnitude   = (0 > exp) ? (-1 * exp) : exp;
+    uint32_t dataMagnitude  = (0 > data) ? (-1 * data) : data;
+    uint8_t  neededSize     = 1;
 
     /* Calculate needed coded data size */
     if (0x80 > dataMagnitude)
@@ -186,10 +186,10 @@ extern uint8_t vscp_data_coding_int32ToNormalizedInteger(int32_t data, int8_t ex
         codedData[codedDataIndex] = (uint8_t)((data >> 16) & 0xff);
         ++codedDataIndex;
 
-        codedData[codedDataIndex] = (uint8_t)((data >>  8) & 0xff);
+        codedData[codedDataIndex] = (uint8_t)((data >> 8) & 0xff);
         ++codedDataIndex;
 
-        codedData[codedDataIndex] = (uint8_t)((data >>  0) & 0xff);
+        codedData[codedDataIndex] = (uint8_t)((data >> 0) & 0xff);
         ++codedDataIndex;
     }
     /* 32 bit signed integer */
@@ -220,9 +220,9 @@ extern uint8_t vscp_data_coding_int32ToNormalizedInteger(int32_t data, int8_t ex
  * @param[in]       data            The data value
  * @param[in]       exp             The data exponent
  */
-extern void vscp_data_coding_normalizedIntegerToInt32(uint8_t const * const codedData, uint8_t codedDataSize, int32_t* const data, int8_t* const exp)
+extern void vscp_data_coding_normalizedIntegerToInt32(uint8_t const* const codedData, uint8_t codedDataSize, int32_t* const data, int8_t* const exp)
 {
-    uint8_t codedDataIndex  = 0;
+    uint8_t codedDataIndex = 0;
 
     if ((NULL == data) ||
         (NULL == exp))
@@ -233,8 +233,8 @@ extern void vscp_data_coding_normalizedIntegerToInt32(uint8_t const * const code
     *data = 0;
     *exp  = 0;
 
-    if ((1 > codedDataSize) ||  /* Invalid */
-        (5 < codedDataSize))    /* More than 32 bit values are not supported */
+    if ((1 > codedDataSize) || /* Invalid */
+        (5 < codedDataSize))   /* More than 32 bit values are not supported */
     {
         return;
     }
@@ -278,25 +278,25 @@ extern void vscp_data_coding_normalizedIntegerToInt32(uint8_t const * const code
         *data |= ((int32_t)codedData[codedDataIndex]) << 16;
         ++codedDataIndex;
 
-        *data |= ((int32_t)codedData[codedDataIndex]) <<  8;
+        *data |= ((int32_t)codedData[codedDataIndex]) << 8;
         ++codedDataIndex;
 
-        *data |= ((int32_t)codedData[codedDataIndex]) <<  0;
+        *data |= ((int32_t)codedData[codedDataIndex]) << 0;
         ++codedDataIndex;
     }
     /* 32 bit signed value? */
     else if (5 == codedDataSize)
     {
-        *data  = ((int32_t)codedData[codedDataIndex]) << 24;
+        *data = ((int32_t)codedData[codedDataIndex]) << 24;
         ++codedDataIndex;
 
         *data |= ((int32_t)codedData[codedDataIndex]) << 16;
         ++codedDataIndex;
 
-        *data |= ((int32_t)codedData[codedDataIndex]) <<  8;
+        *data |= ((int32_t)codedData[codedDataIndex]) << 8;
         ++codedDataIndex;
 
-        *data |= ((int32_t)codedData[codedDataIndex]) <<  0;
+        *data |= ((int32_t)codedData[codedDataIndex]) << 0;
         ++codedDataIndex;
     }
     /* Error or not supported */
@@ -323,8 +323,8 @@ static inline uint8_t vscp_data_coding_getNormalizerByte(uint8_t sign, uint8_t m
 {
     uint8_t normalizerByte  = 0;
 
-    normalizerByte  = (sign      & 0x01) << 7;  /* Sign */
-    normalizerByte |= (magnitude & 0x7f) << 0;  /* Magnitude */
+    normalizerByte          = (sign & 0x01) << 7;      /* Sign */
+    normalizerByte         |= (magnitude & 0x7f) << 0; /* Magnitude */
 
     return normalizerByte;
 }

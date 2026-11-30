@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -70,8 +70,11 @@
     LOCAL VARIABLES
 *******************************************************************************/
 
-/** Device parameter container */
-static vscp_dev_data_Container  vscp_dev_data_container;
+/** Device parameter container supplied by the Arduino library user. */
+static vscp_dev_data_Container vscp_dev_data_container;
+
+/** Runtime parameters are used after vscp_dev_data_set() is called. */
+static BOOL vscp_dev_data_hasRuntimeData = FALSE;
 
 /*******************************************************************************
     GLOBAL VARIABLES
@@ -86,30 +89,31 @@ static vscp_dev_data_Container  vscp_dev_data_container;
  */
 extern void vscp_dev_data_init(void)
 {
-    uint8_t index   = 0;
+    uint8_t index = 0;
 
-    /* Initialize data container */
-    for(index = 0; index < VSCP_GUID_SIZE; ++index)
+    for (index = 0; index < VSCP_GUID_SIZE; ++index)
     {
         vscp_dev_data_container.guid[index] = 0;
     }
-    
+
     vscp_dev_data_container.zone    = 0xff;
     vscp_dev_data_container.subZone = 0xff;
+    vscp_dev_data_hasRuntimeData    = FALSE;
 
     return;
 }
 
 /**
- * This function set the device specific parameter.
+ * This function sets the runtime device parameters.
  *
- * @param[in]   container   Data container
+ * @param[in] container Device parameters
  */
-extern void vscp_dev_data_set(vscp_dev_data_Container const * const container)
+extern void vscp_dev_data_set(vscp_dev_data_Container const* const container)
 {
     if (NULL != container)
     {
-        vscp_dev_data_container = *container;
+        vscp_dev_data_container      = *container;
+        vscp_dev_data_hasRuntimeData = TRUE;
     }
 
     return;
@@ -120,77 +124,77 @@ extern void vscp_dev_data_set(vscp_dev_data_Container const * const container)
  */
 extern void vscp_dev_data_restoreFactoryDefaultSettings(void)
 {
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS)
 
     /* Restore GUID */
     {
-        uint8_t         index   = 0;
-        const uint8_t   guid[]  = VSCP_DEV_DATA_CONFIG_NODE_GUID;
+        uint8_t       index  = 0;
+        const uint8_t guid[] = VSCP_DEV_DATA_CONFIG_NODE_GUID;
 
-        for(index = 0; index < VSCP_PS_SIZE_GUID; ++index)
+        for (index = 0; index < VSCP_PS_SIZE_GUID; ++index)
         {
             /* GUID is given in MSB first, but the persistency stores it LSB first. */
             vscp_ps_writeGUID(VSCP_PS_SIZE_GUID - index - 1, guid[index]);
         }
     }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_ZONE_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_NODE_ZONE_STORAGE_PS)
 
     /* Restore node zone */
     vscp_ps_writeNodeZone(VSCP_DEV_DATA_CONFIG_NODE_ZONE);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_ZONE_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_ZONE_STORAGE_PS ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_SUB_ZONE_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_NODE_SUB_ZONE_STORAGE_PS)
 
     /* Restore node sub zone */
     vscp_ps_writeNodeSubZone(VSCP_DEV_DATA_CONFIG_NODE_SUB_ZONE);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_SUB_ZONE_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_SUB_ZONE_STORAGE_PS ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_DEV_ID_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_DEV_ID_STORAGE_PS)
 
     /* Restore manufacturer device id */
     {
-        uint8_t         index               = 0;
-        const uint32_t  manufacturerDevId   = VSCP_DEV_DATA_CONFIG_MANUFACTURER_DEVICE_ID;
+        uint8_t        index             = 0;
+        const uint32_t manufacturerDevId = VSCP_DEV_DATA_CONFIG_MANUFACTURER_DEVICE_ID;
 
-        for(index = 0; index < VSCP_PS_SIZE_MANUFACTURER_DEV_ID; ++index)
+        for (index = 0; index < VSCP_PS_SIZE_MANUFACTURER_DEV_ID; ++index)
         {
             vscp_ps_writeManufacturerDevId(index, ((const uint8_t*)&manufacturerDevId)[index]);
         }
     }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_DEV_ID_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_DEV_ID_STORAGE_PS ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_SUB_DEV_ID_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_SUB_DEV_ID_STORAGE_PS)
 
     /* Restore manufacturer sub device id */
     {
-        uint8_t         index               = 0;
-        const uint32_t  manufacturerSubDevId   = VSCP_DEV_DATA_CONFIG_MANUFACTURER_SUB_DEVICE_ID;
+        uint8_t        index                = 0;
+        const uint32_t manufacturerSubDevId = VSCP_DEV_DATA_CONFIG_MANUFACTURER_SUB_DEVICE_ID;
 
-        for(index = 0; index < VSCP_PS_SIZE_MANUFACTURER_SUB_DEV_ID; ++index)
+        for (index = 0; index < VSCP_PS_SIZE_MANUFACTURER_SUB_DEV_ID; ++index)
         {
             vscp_ps_writeManufacturerSubDevId(index, ((const uint8_t*)&manufacturerSubDevId)[index]);
         }
     }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_SUB_DEV_ID_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_SUB_DEV_ID_STORAGE_PS ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MDF_URL_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_MDF_URL_STORAGE_PS)
 
     /* Restore MDF URL */
     {
-        uint8_t     index       = 0;
-        uint8_t     mdfIndex    = 0;
-        const char  mdfUrl[]    = VSCP_DEV_DATA_CONFIG_MDF_URL;
+        uint8_t    index    = 0;
+        uint8_t    mdfIndex = 0;
+        const char mdfUrl[] = VSCP_DEV_DATA_CONFIG_MDF_URL;
 
-        for(index = 0; index < VSCP_PS_SIZE_MDF_URL; ++index)
+        for (index = 0; index < VSCP_PS_SIZE_MDF_URL; ++index)
         {
-            uint8_t value   = 0;
+            uint8_t value = 0;
 
             if ('\0' != mdfUrl[mdfIndex])
             {
@@ -207,47 +211,47 @@ extern void vscp_dev_data_restoreFactoryDefaultSettings(void)
         }
     }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MDF_URL_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MDF_URL_STORAGE_PS ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE)
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_FAMILY_CODE_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_FAMILY_CODE_STORAGE_PS)
 
     /* Restore standard device family code */
     {
-        uint8_t     index               = 0;
-        uint32_t    stdDevFamilyCode    = VSCP_DEV_DATA_CONFIG_STANDARD_DEVICE_FAMILY_CODE;
-        uint8_t     value               = 0;
+        uint8_t  index            = 0;
+        uint32_t stdDevFamilyCode = VSCP_DEV_DATA_CONFIG_STANDARD_DEVICE_FAMILY_CODE;
+        uint8_t  value            = 0;
 
-        for(index = 0; index < VSCP_PS_SIZE_STD_DEV_FAMILY_CODE; ++index)
+        for (index = 0; index < VSCP_PS_SIZE_STD_DEV_FAMILY_CODE; ++index)
         {
-            value   = (uint8_t)((stdDevFamilyCode >> index) & 0xff);
+            value = (uint8_t)((stdDevFamilyCode >> index) & 0xff);
 
             vscp_ps_writeStdDevFamilyCode(index, value);
         }
     }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_FAMILY_CODE_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_FAMILY_CODE_STORAGE_PS ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_TYPE_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_TYPE_STORAGE_PS)
 
     /* Restore standard device type */
     {
-        uint8_t     index       = 0;
-        uint32_t    stdDevType  = VSCP_DEV_DATA_CONFIG_STANDARD_DEVICE_TYPE;
-        uint8_t     value       = 0;
+        uint8_t  index      = 0;
+        uint32_t stdDevType = VSCP_DEV_DATA_CONFIG_STANDARD_DEVICE_TYPE;
+        uint8_t  value      = 0;
 
-        for(index = 0; index < VSCP_PS_SIZE_STD_DEV_TYPE; ++index)
+        for (index = 0; index < VSCP_PS_SIZE_STD_DEV_TYPE; ++index)
         {
-            value   = (uint8_t)((stdDevType >> index) & 0xff);
+            value = (uint8_t)((stdDevType >> index) & 0xff);
 
             vscp_ps_writeStdDevType(index, value);
         }
     }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_TYPE_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_TYPE_STORAGE_PS ) */
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE ) */
 
     return;
 }
@@ -259,30 +263,42 @@ extern void vscp_dev_data_restoreFactoryDefaultSettings(void)
  * @param[in]   index   Index in the GUID [0-15]
  * @return  GUID byte
  */
-extern uint8_t  vscp_dev_data_getGUID(uint8_t index)
+extern uint8_t vscp_dev_data_getGUID(uint8_t index)
 {
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS)
 
     return vscp_ps_readGUID(index);
 
-#elif VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT )
+#elif VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT)
 
     return vscp_portable_readGUID(index);
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS )
-           VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS ) \
+         VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT ) */
 
-    uint8_t         value   = 0;
+    uint8_t value = 0;
 
-    if (VSCP_UTIL_ARRAY_NUM(vscp_dev_data_container.guid) > index)
+    if (TRUE == vscp_dev_data_hasRuntimeData)
     {
-        value = vscp_dev_data_container.guid[VSCP_UTIL_ARRAY_NUM(vscp_dev_data_container.guid) - index - 1];
+        if (VSCP_UTIL_ARRAY_NUM(vscp_dev_data_container.guid) > index)
+        {
+            value = vscp_dev_data_container.guid[VSCP_UTIL_ARRAY_NUM(vscp_dev_data_container.guid) - index - 1];
+        }
+    }
+    else
+    {
+        const uint8_t guid[] = VSCP_DEV_DATA_CONFIG_NODE_GUID;
+
+        if (VSCP_UTIL_ARRAY_NUM(guid) > index)
+        {
+            value = guid[VSCP_UTIL_ARRAY_NUM(guid) - index - 1];
+        }
     }
 
     return value;
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS )
-           VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS ) \
+          VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT ) */
 }
 
 /**
@@ -290,17 +306,22 @@ extern uint8_t  vscp_dev_data_getGUID(uint8_t index)
  *
  * @return Node zone
  */
-extern uint8_t  vscp_dev_data_getNodeZone(void)
+extern uint8_t vscp_dev_data_getNodeZone(void)
 {
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_ZONE_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_NODE_ZONE_STORAGE_PS)
 
     return vscp_ps_readNodeZone();
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_ZONE_STORAGE_PS ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_ZONE_STORAGE_PS ) */
 
-    return vscp_dev_data_container.zone;
+    if (TRUE == vscp_dev_data_hasRuntimeData)
+    {
+        return vscp_dev_data_container.zone;
+    }
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_ZONE_STORAGE_PS ) */
+    return VSCP_DEV_DATA_CONFIG_NODE_ZONE;
+
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_ZONE_STORAGE_PS ) */
 }
 
 /**
@@ -308,17 +329,22 @@ extern uint8_t  vscp_dev_data_getNodeZone(void)
  *
  * @return Node sub zone
  */
-extern uint8_t  vscp_dev_data_getNodeSubZone(void)
+extern uint8_t vscp_dev_data_getNodeSubZone(void)
 {
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_SUB_ZONE_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_NODE_SUB_ZONE_STORAGE_PS)
 
     return vscp_ps_readNodeSubZone();
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_SUB_ZONE_STORAGE_PS ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_SUB_ZONE_STORAGE_PS ) */
 
-    return vscp_dev_data_container.subZone;
+    if (TRUE == vscp_dev_data_hasRuntimeData)
+    {
+        return vscp_dev_data_container.subZone;
+    }
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_SUB_ZONE_STORAGE_PS ) */
+    return VSCP_DEV_DATA_CONFIG_NODE_SUB_ZONE;
+
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_SUB_ZONE_STORAGE_PS ) */
 }
 
 /**
@@ -328,16 +354,16 @@ extern uint8_t  vscp_dev_data_getNodeSubZone(void)
  * @param[in]   index   Index of the manufacturer device id [0..3]
  * @return  Manufacturer device id byte @see index
  */
-extern uint8_t  vscp_dev_data_getManufacturerDevId(uint8_t index)
+extern uint8_t vscp_dev_data_getManufacturerDevId(uint8_t index)
 {
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_DEV_ID_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_DEV_ID_STORAGE_PS)
 
     return vscp_ps_readManufacturerDevId(index);
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_DEV_ID_STORAGE_PS ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_DEV_ID_STORAGE_PS ) */
 
-    uint8_t         value               = 0;
-    const uint32_t  manufacturerDevId   = VSCP_DEV_DATA_CONFIG_MANUFACTURER_DEVICE_ID;
+    uint8_t        value             = 0;
+    const uint32_t manufacturerDevId = VSCP_DEV_DATA_CONFIG_MANUFACTURER_DEVICE_ID;
 
     if (sizeof(manufacturerDevId) > index)
     {
@@ -346,7 +372,7 @@ extern uint8_t  vscp_dev_data_getManufacturerDevId(uint8_t index)
 
     return value;
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_DEV_ID_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_DEV_ID_STORAGE_PS ) */
 }
 
 /**
@@ -356,16 +382,16 @@ extern uint8_t  vscp_dev_data_getManufacturerDevId(uint8_t index)
  * @param[in]   index   Index of the manufacturer sub device id [0..3]
  * @return  Manufacturer sub device id byte @see index
  */
-extern uint8_t  vscp_dev_data_getManufacturerSubDevId(uint8_t index)
+extern uint8_t vscp_dev_data_getManufacturerSubDevId(uint8_t index)
 {
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_SUB_DEV_ID_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_SUB_DEV_ID_STORAGE_PS)
 
     return vscp_ps_readManufacturerSubDevId(index);
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_SUB_DEV_ID_STORAGE_PS ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_SUB_DEV_ID_STORAGE_PS ) */
 
-    uint8_t         value               = 0;
-    const uint32_t  manufacturerSubDevId   = VSCP_DEV_DATA_CONFIG_MANUFACTURER_SUB_DEVICE_ID;
+    uint8_t        value                = 0;
+    const uint32_t manufacturerSubDevId = VSCP_DEV_DATA_CONFIG_MANUFACTURER_SUB_DEVICE_ID;
 
     if (sizeof(manufacturerSubDevId) > index)
     {
@@ -374,7 +400,7 @@ extern uint8_t  vscp_dev_data_getManufacturerSubDevId(uint8_t index)
 
     return value;
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_SUB_DEV_ID_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_SUB_DEV_ID_STORAGE_PS ) */
 }
 
 /**
@@ -383,19 +409,19 @@ extern uint8_t  vscp_dev_data_getManufacturerSubDevId(uint8_t index)
  * @param[in]   index   Index in the MDF URL
  * @return  MDF URL byte
  */
-extern uint8_t  vscp_dev_data_getMdfUrl(uint8_t index)
+extern uint8_t vscp_dev_data_getMdfUrl(uint8_t index)
 {
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MDF_URL_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_MDF_URL_STORAGE_PS)
 
     return vscp_ps_readMdfUrl(index);
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MDF_URL_STORAGE_PS ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MDF_URL_STORAGE_PS ) */
 
-    uint8_t     value       = 0;
-    const char  mdfUrl[]    = VSCP_DEV_DATA_CONFIG_MDF_URL;
-    uint8_t     run         = 0;
+    uint8_t    value    = 0;
+    const char mdfUrl[] = VSCP_DEV_DATA_CONFIG_MDF_URL;
+    uint8_t    run      = 0;
 
-    while('\0' != mdfUrl[run])
+    while ('\0' != mdfUrl[run])
     {
         if (index == run)
         {
@@ -408,7 +434,7 @@ extern uint8_t  vscp_dev_data_getMdfUrl(uint8_t index)
 
     return value;
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MDF_URL_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MDF_URL_STORAGE_PS ) */
 }
 
 /**
@@ -416,7 +442,7 @@ extern uint8_t  vscp_dev_data_getMdfUrl(uint8_t index)
  *
  * @return  Firmware version major number
  */
-extern uint8_t  vscp_dev_data_getFirmwareVersionMajor(void)
+extern uint8_t vscp_dev_data_getFirmwareVersionMajor(void)
 {
     return VSCP_DEV_DATA_CONFIG_VERSION_MAJOR;
 }
@@ -426,7 +452,7 @@ extern uint8_t  vscp_dev_data_getFirmwareVersionMajor(void)
  *
  * @return  Firmware version minor number
  */
-extern uint8_t  vscp_dev_data_getFirmwareVersionMinor(void)
+extern uint8_t vscp_dev_data_getFirmwareVersionMinor(void)
 {
     return VSCP_DEV_DATA_CONFIG_VERSION_MINOR;
 }
@@ -436,7 +462,7 @@ extern uint8_t  vscp_dev_data_getFirmwareVersionMinor(void)
  *
  * @return  Firmware version sub minor number
  */
-extern uint8_t  vscp_dev_data_getFirmwareVersionSubMinor(void)
+extern uint8_t vscp_dev_data_getFirmwareVersionSubMinor(void)
 {
     return VSCP_DEV_DATA_CONFIG_VERSION_SUB_MINOR;
 }
@@ -449,18 +475,18 @@ extern uint8_t  vscp_dev_data_getFirmwareVersionSubMinor(void)
  * @param[in]   index   Index
  * @return  Standard device family code byte @see index
  */
-extern uint8_t  vscp_dev_data_getStdDevFamilyCode(uint8_t index)
+extern uint8_t vscp_dev_data_getStdDevFamilyCode(uint8_t index)
 {
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE)
 
-    uint32_t    stdDevFamilyCode    = VSCP_DEV_DATA_CONFIG_STANDARD_DEVICE_FAMILY_CODE;
-    uint8_t     value               = (uint8_t)((stdDevFamilyCode >> ((uint32_t)index)) & 0xff);
+    uint32_t stdDevFamilyCode = VSCP_DEV_DATA_CONFIG_STANDARD_DEVICE_FAMILY_CODE;
+    uint8_t  value            = (uint8_t)((stdDevFamilyCode >> ((uint32_t)index)) & 0xff);
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_FAMILY_CODE_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_FAMILY_CODE_STORAGE_PS)
 
     value = vscp_ps_readStdDevFamilyCode(index);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_FAMILY_CODE_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_FAMILY_CODE_STORAGE_PS ) */
 
     /* 0xFF shall be mapped to 0x00 according to specification. */
     if (0xFF == value)
@@ -470,11 +496,11 @@ extern uint8_t  vscp_dev_data_getStdDevFamilyCode(uint8_t index)
 
     return value;
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE ) */
 
     return 0;
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE ) */
 }
 
 /**
@@ -485,18 +511,18 @@ extern uint8_t  vscp_dev_data_getStdDevFamilyCode(uint8_t index)
  * @param[in]   index   Index
  * @return  Standard device family code byte @see index
  */
-extern uint8_t  vscp_dev_data_getStdDevType(uint8_t index)
+extern uint8_t vscp_dev_data_getStdDevType(uint8_t index)
 {
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE)
 
-    uint32_t    stdDevType  = VSCP_DEV_DATA_CONFIG_STANDARD_DEVICE_TYPE;
-    uint8_t     value       = (uint8_t)((stdDevType >> ((uint32_t)index)) & 0xff);
+    uint32_t stdDevType = VSCP_DEV_DATA_CONFIG_STANDARD_DEVICE_TYPE;
+    uint8_t  value      = (uint8_t)((stdDevType >> ((uint32_t)index)) & 0xff);
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_TYPE_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_TYPE_STORAGE_PS)
 
     value = vscp_ps_readStdDevType(index);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_TYPE_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_TYPE_STORAGE_PS ) */
 
     /* 0xFF shall be mapped to 0x00 according to specification. */
     if (0xFF == value)
@@ -506,11 +532,11 @@ extern uint8_t  vscp_dev_data_getStdDevType(uint8_t index)
 
     return value;
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE ) */
 
     return 0;
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE ) */
 }
 
 /**
@@ -519,9 +545,9 @@ extern uint8_t  vscp_dev_data_getStdDevType(uint8_t index)
  * another so that the correct firmware can be loaded to a module. Typically a
  * board have different firmware codes here for different microprocessors used
  * as reversions of the board is shipped over time.
- * 
+ *
  * Return 0 if not used.
- * 
+ *
  * @return Firmware device code
  */
 extern uint32_t vscp_dev_data_getFirmwareDeviceCode(void)

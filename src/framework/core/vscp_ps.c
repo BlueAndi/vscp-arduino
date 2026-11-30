@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -88,14 +88,14 @@ extern void vscp_ps_init(void)
     return;
 }
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_BOOT_LOADER_SUPPORTED )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_BOOT_LOADER_SUPPORTED)
 
 /**
  * This function reads the boot flag from persistent memory.
  *
  * @return  Boot flag
  */
-extern uint8_t  vscp_ps_readBootFlag(void)
+extern uint8_t vscp_ps_readBootFlag(void)
 {
     return vscp_ps_access_read8(VSCP_PS_ADDR_BOOT_FLAG);
 }
@@ -111,14 +111,14 @@ extern void vscp_ps_writeBootFlag(uint8_t bootFlag)
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_BOOT_LOADER_SUPPORTED ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_BOOT_LOADER_SUPPORTED ) */
 
 /**
  * This function reads the nickname id of the node form the persistent memory.
  *
  * @return  Nickname id
  */
-extern uint8_t  vscp_ps_readNicknameId(void)
+extern uint8_t vscp_ps_readNicknameId(void)
 {
     return vscp_ps_access_read8(VSCP_PS_ADDR_NICKNAME);
 }
@@ -134,14 +134,14 @@ extern void vscp_ps_writeNicknameId(uint8_t nickname)
     return;
 }
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT)
 
 /**
  * This function reads the stored segment controller CRC from the persistent memory.
  *
  * @return  Segment controller CRC
  */
-extern uint8_t  vscp_ps_readSegmentControllerCRC(void)
+extern uint8_t vscp_ps_readSegmentControllerCRC(void)
 {
     return vscp_ps_access_read8(VSCP_PS_ADDR_SEGMENT_CONTROLLER_CRC);
 }
@@ -157,14 +157,14 @@ extern void vscp_ps_writeSegmentControllerCRC(uint8_t crc)
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT ) */
 
 /**
  * Read the node control flags from persistent memory.
  *
  * @return  Node control flags
  */
-extern uint8_t  vscp_ps_readNodeControlFlags(void)
+extern uint8_t vscp_ps_readNodeControlFlags(void)
 {
     return vscp_ps_access_read8(VSCP_PS_ADDR_NODE_CONTROL_FLAGS);
 }
@@ -187,9 +187,9 @@ extern void vscp_ps_writeNodeControlFlags(uint8_t value)
  * @param[in]   index   Index of the user id [0-4]
  * @return  User id byte @see index
  */
-extern uint8_t  vscp_ps_readUserId(uint8_t index)
+extern uint8_t vscp_ps_readUserId(uint8_t index)
 {
-    uint8_t data    = 0;
+    uint8_t data = 0;
 
     if (VSCP_PS_SIZE_USER_ID > index)
     {
@@ -216,7 +216,7 @@ extern void vscp_ps_writeUserId(uint8_t index, uint8_t value)
     return;
 }
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS)
 
 /**
  * Read byte @see index of the GUID from persistent memory.
@@ -225,9 +225,9 @@ extern void vscp_ps_writeUserId(uint8_t index, uint8_t value)
  * @param[in]   index   Index of the GUID [0-15]
  * @return  GUID byte @see index
  */
-extern uint8_t  vscp_ps_readGUID(uint8_t index)
+extern uint8_t vscp_ps_readGUID(uint8_t index)
 {
-    uint8_t data    = 0;
+    uint8_t data = 0;
 
     if (VSCP_PS_SIZE_GUID > index)
     {
@@ -254,16 +254,16 @@ extern void vscp_ps_writeGUID(uint8_t index, uint8_t value)
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_ZONE_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_NODE_ZONE_STORAGE_PS)
 
 /**
  * Read node zone from persistent memory.
  *
  * @return  Node zone
  */
-extern uint8_t  vscp_ps_readNodeZone(void)
+extern uint8_t vscp_ps_readNodeZone(void)
 {
     return vscp_ps_access_read8(VSCP_PS_ADDR_NODE_ZONE);
 }
@@ -279,16 +279,16 @@ extern void vscp_ps_writeNodeZone(uint8_t value)
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_ZONE_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_ZONE_STORAGE_PS ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_SUB_ZONE_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_NODE_SUB_ZONE_STORAGE_PS)
 
 /**
  * Read node sub zone from persistent memory.
  *
  * @return  Node sub zone
  */
-extern uint8_t  vscp_ps_readNodeSubZone(void)
+extern uint8_t vscp_ps_readNodeSubZone(void)
 {
     return vscp_ps_access_read8(VSCP_PS_ADDR_NODE_SUB_ZONE);
 }
@@ -304,9 +304,9 @@ extern void vscp_ps_writeNodeSubZone(uint8_t value)
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_SUB_ZONE_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_NODE_SUB_ZONE_STORAGE_PS ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_DEV_ID_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_DEV_ID_STORAGE_PS)
 
 /**
  * Read the manufacturer device id from persistent memory.
@@ -315,9 +315,9 @@ extern void vscp_ps_writeNodeSubZone(uint8_t value)
  * @param[in]   index   Index of the manufacturer device id [0-3]
  * @return  Manufacturer device id
  */
-extern uint8_t  vscp_ps_readManufacturerDevId(uint8_t index)
+extern uint8_t vscp_ps_readManufacturerDevId(uint8_t index)
 {
-    uint8_t value   = 0;
+    uint8_t value = 0;
 
     if (VSCP_PS_SIZE_MANUFACTURER_DEV_ID > index)
     {
@@ -344,9 +344,9 @@ extern void vscp_ps_writeManufacturerDevId(uint8_t index, uint8_t value)
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_DEV_ID_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_DEV_ID_STORAGE_PS ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_SUB_DEV_ID_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_SUB_DEV_ID_STORAGE_PS)
 
 /**
  * Read the manufacturer sub device id from persistent memory.
@@ -355,9 +355,9 @@ extern void vscp_ps_writeManufacturerDevId(uint8_t index, uint8_t value)
  * @param[in]   index   Index of the manufacturer sub device id [0-3]
  * @return  Manufacturer sub device id
  */
-extern uint8_t  vscp_ps_readManufacturerSubDevId(uint8_t index)
+extern uint8_t vscp_ps_readManufacturerSubDevId(uint8_t index)
 {
-    uint8_t value   = 0;
+    uint8_t value = 0;
 
     if (VSCP_PS_SIZE_MANUFACTURER_SUB_DEV_ID > index)
     {
@@ -384,9 +384,9 @@ extern void vscp_ps_writeManufacturerSubDevId(uint8_t index, uint8_t value)
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_SUB_DEV_ID_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_SUB_DEV_ID_STORAGE_PS ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MDF_URL_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_MDF_URL_STORAGE_PS)
 
 /**
  * Read the MDF URL from persistent memory.
@@ -394,9 +394,9 @@ extern void vscp_ps_writeManufacturerSubDevId(uint8_t index, uint8_t value)
  * @param[in]   index   Index
  * @return  MDF URL value
  */
-extern uint8_t  vscp_ps_readMdfUrl(uint8_t index)
+extern uint8_t vscp_ps_readMdfUrl(uint8_t index)
 {
-    uint8_t value   = 0;
+    uint8_t value = 0;
 
     if (VSCP_PS_SIZE_MDF_URL > index)
     {
@@ -423,9 +423,9 @@ extern void vscp_ps_writeMdfUrl(uint8_t index, uint8_t value)
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MDF_URL_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_MDF_URL_STORAGE_PS ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_FAMILY_CODE_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_FAMILY_CODE_STORAGE_PS)
 
 /**
  * Read the standard device family code from persistent memory.
@@ -434,9 +434,9 @@ extern void vscp_ps_writeMdfUrl(uint8_t index, uint8_t value)
  * @param[in]   index   Index of the standard device family code [0-3]
  * @return  Standard device family code
  */
-extern uint8_t  vscp_ps_readStdDevFamilyCode(uint8_t index)
+extern uint8_t vscp_ps_readStdDevFamilyCode(uint8_t index)
 {
-    uint8_t value   = 0;
+    uint8_t value = 0;
 
     if (VSCP_PS_SIZE_STD_DEV_FAMILY_CODE > index)
     {
@@ -463,9 +463,9 @@ extern void vscp_ps_writeStdDevFamilyCode(uint8_t index, uint8_t value)
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_FAMILY_CODE_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_FAMILY_CODE_STORAGE_PS ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_TYPE_STORAGE_PS )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_TYPE_STORAGE_PS)
 
 /**
  * Read the standard device type from persistent memory.
@@ -474,9 +474,9 @@ extern void vscp_ps_writeStdDevFamilyCode(uint8_t index, uint8_t value)
  * @param[in]   index   Index of the standard device type [0-3]
  * @return  Standard device type
  */
-extern uint8_t  vscp_ps_readStdDevType(uint8_t index)
+extern uint8_t vscp_ps_readStdDevType(uint8_t index)
 {
-    uint8_t value   = 0;
+    uint8_t value = 0;
 
     if (VSCP_PS_SIZE_STD_DEV_TYPE > index)
     {
@@ -503,16 +503,16 @@ extern void vscp_ps_writeStdDevType(uint8_t index, uint8_t value)
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_TYPE_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_TYPE_STORAGE_PS ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOGGER )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_LOGGER)
 
 /**
  * Read the log id (stream id) from persistent memory.
  *
  * @return  Log id
  */
-extern uint8_t  vscp_ps_readLogId(void)
+extern uint8_t vscp_ps_readLogId(void)
 {
     return vscp_ps_access_read8(VSCP_PS_ADDR_LOG_ID);
 }
@@ -528,9 +528,9 @@ extern void vscp_ps_writeLogId(uint8_t value)
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOGGER ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOGGER ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM)
 
 /**
  * Read the decision matrix from persistent memory.
@@ -538,9 +538,9 @@ extern void vscp_ps_writeLogId(uint8_t value)
  * @param[in]   index   Decision matrix index
  * @return  Value
  */
-extern uint8_t  vscp_ps_readDM(uint16_t index)
+extern uint8_t vscp_ps_readDM(uint16_t index)
 {
-    uint8_t value   = 0;
+    uint8_t value = 0;
 
     if (VSCP_PS_SIZE_DM > index)
     {
@@ -608,7 +608,7 @@ extern void vscp_ps_writeDMMultiple(uint16_t index, const uint8_t* const buffer,
     return;
 }
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_EXTENSION)
 
 /**
  * Read the decision matrix extension from persistent memory.
@@ -616,9 +616,9 @@ extern void vscp_ps_writeDMMultiple(uint16_t index, const uint8_t* const buffer,
  * @param[in]   index   Decision matrix extension index
  * @return  Value
  */
-extern uint8_t  vscp_ps_readDMExtension(uint16_t index)
+extern uint8_t vscp_ps_readDMExtension(uint16_t index)
 {
-    uint8_t value   = 0;
+    uint8_t value = 0;
 
     if (VSCP_PS_SIZE_DM_EXTENSION > index)
     {
@@ -678,11 +678,11 @@ extern void vscp_ps_writeDMExtensionMultiple(uint16_t index, const uint8_t* cons
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION)
 
 /**
  * Read the decision matrix next generation from persistent memory.
@@ -690,9 +690,9 @@ extern void vscp_ps_writeDMExtensionMultiple(uint16_t index, const uint8_t* cons
  * @param[in]   index   Decision matrix next generation index
  * @return  Value
  */
-extern uint8_t  vscp_ps_readDMNextGeneration(uint16_t index)
+extern uint8_t vscp_ps_readDMNextGeneration(uint16_t index)
 {
-    uint8_t value   = 0;
+    uint8_t value = 0;
 
     if (VSCP_PS_SIZE_DM_NEXT_GENERATION > index)
     {
@@ -718,7 +718,7 @@ extern void vscp_ps_writeDMNextGeneration(uint16_t index, uint8_t value)
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */
 
 /*******************************************************************************
     LOCAL FUNCTIONS

@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -42,7 +42,7 @@
 *******************************************************************************/
 #include "vscp_action.h"
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) || VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM) || VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION)
 
 /*******************************************************************************
     COMPILER SWITCHES
@@ -69,7 +69,7 @@
 *******************************************************************************/
 
 /** Action execution function */
-static vscp_action_Execute  vscp_action_executeFunc = NULL;
+static vscp_action_Execute vscp_action_executeFunc = NULL;
 
 /*******************************************************************************
     GLOBAL VARIABLES
@@ -96,7 +96,7 @@ extern void vscp_action_init(void)
  * @param[in]   par     Action parameter
  * @param[in]   msg     Received VSCP message which triggered the action
  */
-extern void vscp_action_execute(uint8_t action, uint8_t par, vscp_RxMessage const * const msg)
+extern void vscp_action_execute(uint8_t action, uint8_t par, vscp_RxMessage const* const msg)
 {
     if (NULL != vscp_action_executeFunc)
     {
@@ -107,13 +107,14 @@ extern void vscp_action_execute(uint8_t action, uint8_t par, vscp_RxMessage cons
 }
 
 /**
- * This function set the action execution callback.
+ * This function sets the action execution callback.
  *
- * @param[in] func  Action execution function
+ * @param[in] func Action execution function
  */
 extern void vscp_action_set(vscp_action_Execute func)
 {
     vscp_action_executeFunc = func;
+
     return;
 }
 
@@ -121,4 +122,4 @@ extern void vscp_action_set(vscp_action_Execute func)
     LOCAL FUNCTIONS
 *******************************************************************************/
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) || VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) || VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */

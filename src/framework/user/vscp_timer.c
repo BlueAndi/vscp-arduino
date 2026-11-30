@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -53,17 +53,17 @@
     CONSTANTS
 *******************************************************************************/
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_NODE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_HEARTBEAT_NODE)
 
 /** Number of provided timers */
-#define VSCP_TIMER_NUM  5
+#define VSCP_TIMER_NUM 5
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_HEARTBEAT_NODE ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_HEARTBEAT_NODE ) */
 
 /** Number of provided timers */
-#define VSCP_TIMER_NUM  4
+#define VSCP_TIMER_NUM 4
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_HEARTBEAT_NODE ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_HEARTBEAT_NODE ) */
 
 /*******************************************************************************
     MACROS
@@ -76,8 +76,8 @@
 /** This type defines a timer context with all its internal parameters. */
 typedef struct
 {
-    uint8_t     id;     /**< Timer id (0xFF means this timer is available) */
-    uint16_t    value;  /**< Timer counter value */
+    uint8_t  id;    /**< Timer id (0xFF means this timer is available) */
+    uint16_t value; /**< Timer counter value */
 
 } vscp_timer_Timer;
 
@@ -105,16 +105,16 @@ static vscp_timer_Timer vscp_timer_context[VSCP_TIMER_NUM];
  */
 extern void vscp_timer_init(void)
 {
-    uint8_t index   = 0;
-    
+    uint8_t index = 0;
+
     /* Reset all timers */
     memset(vscp_timer_context, 0, sizeof(vscp_timer_context));
-    
-    for(index = 0; index < VSCP_TIMER_NUM; ++index)
+
+    for (index = 0; index < VSCP_TIMER_NUM; ++index)
     {
         vscp_timer_context[index].id = VSCP_TIMER_ID_INVALID;
     }
-    
+
     return;
 }
 
@@ -125,21 +125,21 @@ extern void vscp_timer_init(void)
  * @retval  255     No timer resource available
  * @retval  0-254   Valid timer id
  */
-extern uint8_t  vscp_timer_create(void)
+extern uint8_t vscp_timer_create(void)
 {
     uint8_t timerId = VSCP_TIMER_ID_INVALID;
     uint8_t index   = 0;
 
     /* Search for an available timer */
-    for(index = 0; index < VSCP_TIMER_NUM; ++index)
+    for (index = 0; index < VSCP_TIMER_NUM; ++index)
     {
         /* Is the timer available? */
         if (VSCP_TIMER_ID_INVALID == vscp_timer_context[index].id)
         {
             /* Mark the timer as used */
-            vscp_timer_context[index].id    = index;
-            timerId                         = vscp_timer_context[index].id;
-            
+            vscp_timer_context[index].id = index;
+            timerId                      = vscp_timer_context[index].id;
+
             break;
         }
     }
@@ -189,8 +189,8 @@ extern void vscp_timer_stop(uint8_t id)
  */
 extern BOOL vscp_timer_getStatus(uint8_t id)
 {
-    BOOL    status  = FALSE;
-    
+    BOOL status = FALSE;
+
     if (VSCP_UTIL_ARRAY_NUM(vscp_timer_context) > id)
     {
         if (0 < vscp_timer_context[id].value)
@@ -209,10 +209,10 @@ extern BOOL vscp_timer_getStatus(uint8_t id)
  */
 extern void vscp_timer_process(uint16_t period)
 {
-    uint8_t index   = 0;
+    uint8_t index = 0;
 
     /* Process all timers */
-    for(index = 0; index < VSCP_TIMER_NUM; ++index)
+    for (index = 0; index < VSCP_TIMER_NUM; ++index)
     {
         /* Is the timer enabled? */
         if (VSCP_TIMER_ID_INVALID != vscp_timer_context[index].id)
@@ -234,4 +234,3 @@ extern void vscp_timer_process(uint16_t period)
 /*******************************************************************************
     LOCAL FUNCTIONS
 *******************************************************************************/
-

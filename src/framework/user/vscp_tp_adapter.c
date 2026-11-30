@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -67,10 +67,10 @@
 *******************************************************************************/
 
 /** Receive callback */
-static vscp_tp_adapter_Read     vscp_tp_adapter_readFunc    = NULL;
+static vscp_tp_adapter_Read vscp_tp_adapter_readFunc   = NULL;
 
 /** Transmit callback */
-static vscp_tp_adapter_Write    vscp_tp_adapter_writeFunc   = NULL;
+static vscp_tp_adapter_Write vscp_tp_adapter_writeFunc = NULL;
 
 /*******************************************************************************
     GLOBAL VARIABLES
@@ -85,21 +85,21 @@ static vscp_tp_adapter_Write    vscp_tp_adapter_writeFunc   = NULL;
  */
 extern void vscp_tp_adapter_init(void)
 {
-    /* Nothing to do */
-    
+    /* Callback functions are registered by the Arduino library user. */
+
     return;
 }
 
 /**
- * This function set the transport layer callbacks.
+ * This function sets the transport layer callbacks.
  *
- * @param[in]   read    Receive callback
- * @param[in]   write   Transmit callback
+ * @param[in] read Receive callback
+ * @param[in] write Transmit callback
  */
 extern void vscp_tp_adapter_set(vscp_tp_adapter_Read read, vscp_tp_adapter_Write write)
 {
-    vscp_tp_adapter_readFunc    = read;
-    vscp_tp_adapter_writeFunc   = write;
+    vscp_tp_adapter_readFunc  = read;
+    vscp_tp_adapter_writeFunc = write;
 
     return;
 }
@@ -112,9 +112,9 @@ extern void vscp_tp_adapter_set(vscp_tp_adapter_Read read, vscp_tp_adapter_Write
  * @retval  FALSE   No message received
  * @retval  TRUE    Message received
  */
-extern BOOL vscp_tp_adapter_readMessage(vscp_RxMessage * const msg)
+extern BOOL vscp_tp_adapter_readMessage(vscp_RxMessage* const msg)
 {
-    BOOL    status  = FALSE;
+    BOOL status = FALSE;
 
     if (NULL != msg)
     {
@@ -135,12 +135,12 @@ extern BOOL vscp_tp_adapter_readMessage(vscp_RxMessage * const msg)
  * @retval  FALSE   Couldn't send message
  * @retval  TRUE    Message successful sent
  */
-extern BOOL vscp_tp_adapter_writeMessage(vscp_TxMessage const * const msg)
+extern BOOL vscp_tp_adapter_writeMessage(vscp_TxMessage const* const msg)
 {
-    BOOL    status  = FALSE;
+    BOOL status = FALSE;
 
-    if ((NULL != msg) &&                        /* Message shall exists */
-        (VSCP_L1_DATA_SIZE >= msg->dataSize))   /* Number of data bytes is limited */
+    if ((NULL != msg) &&                      /* Message shall exists */
+        (VSCP_L1_DATA_SIZE >= msg->dataSize)) /* Number of data bytes is limited */
     {
         if (NULL != vscp_tp_adapter_writeFunc)
         {
@@ -154,4 +154,3 @@ extern BOOL vscp_tp_adapter_writeMessage(vscp_TxMessage const * const msg)
 /*******************************************************************************
     LOCAL FUNCTIONS
 *******************************************************************************/
-

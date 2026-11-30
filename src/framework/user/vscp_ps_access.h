@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -59,8 +59,7 @@ This module contains the persistent memory access driver.
 #include <stdint.h>
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /*******************************************************************************
@@ -100,7 +99,7 @@ extern void vscp_ps_access_init(void);
  * @param[in]   addr    Address in persistent memory
  * @return  Value
  */
-extern uint8_t  vscp_ps_access_read8(uint16_t addr);
+extern uint8_t vscp_ps_access_read8(uint16_t addr);
 
 /**
  * Write a single byte to the persistent memory.
@@ -132,6 +131,6 @@ extern void vscp_ps_access_writeMultiple(uint16_t addr, const uint8_t* const buf
 }
 #endif
 
-#endif  /* __VSCP_PS_ACCESS_H__ */
+#endif /* __VSCP_PS_ACCESS_H__ */
 
 /** @} */
