@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -65,20 +65,20 @@
     CONSTANTS
 *******************************************************************************/
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HARD_CODED_NODE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_HARD_CODED_NODE)
 
 /** Node is hard coded. */
-#define VSCP_CORE_HARD_CODED    TRUE
+#define VSCP_CORE_HARD_CODED TRUE
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_HARD_CODED_NODE ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_HARD_CODED_NODE ) */
 
 /** Node is a dynamic node. */
-#define VSCP_CORE_HARD_CODED    FALSE
+#define VSCP_CORE_HARD_CODED FALSE
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_HARD_CODED_NODE ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_HARD_CODED_NODE ) */
 
 /** Timer threshold of 1s in ms */
-#define VSCP_CORE_TIMER_THRESHOLD_1S    ((uint16_t)1000)
+#define VSCP_CORE_TIMER_THRESHOLD_1S ((uint16_t)1000)
 
 /*******************************************************************************
     MACROS
@@ -91,23 +91,23 @@
 /** VSCP core stack states */
 typedef enum
 {
-    STATE_STARTUP = 0,  /**< Initial state after power-up */
-    STATE_INIT,         /**< Node segment initialization */
-    STATE_PREACTIVE,    /**< Node wait for nickname id assignment */
-    STATE_ACTIVE,       /**< Node is in working order */
-    STATE_IDLE,         /**< Idle state */
-    STATE_RESET,        /**< Reset state */
-    STATE_ERROR         /**< Error state */
+    STATE_STARTUP = 0, /**< Initial state after power-up */
+    STATE_INIT,        /**< Node segment initialization */
+    STATE_PREACTIVE,   /**< Node wait for nickname id assignment */
+    STATE_ACTIVE,      /**< Node is in working order */
+    STATE_IDLE,        /**< Idle state */
+    STATE_RESET,       /**< Reset state */
+    STATE_ERROR        /**< Error state */
 
 } STATE;
 
 /** VSCP node segment initialization sub state */
 typedef enum
 {
-    INIT_STATE_PROBE_MASTER = 0,    /**< Notify segment master via probe event */
-    INIT_STATE_PROBE_MASTER_WAIT,   /**< Wait for segment master acknowledge */
-    INIT_STATE_PROBE,               /**< Probe nickname */
-    INIT_STATE_PROBE_WAIT           /**< Wait for probe acknowledge */
+    INIT_STATE_PROBE_MASTER = 0,  /**< Notify segment master via probe event */
+    INIT_STATE_PROBE_MASTER_WAIT, /**< Wait for segment master acknowledge */
+    INIT_STATE_PROBE,             /**< Probe nickname */
+    INIT_STATE_PROBE_WAIT         /**< Wait for probe acknowledge */
 
 } INIT_STATE;
 
@@ -117,10 +117,10 @@ typedef enum
  */
 typedef struct
 {
-    uint16_t    page;   /**< Page */
-    uint8_t     addr;   /**< Address (offset in page) */
-    uint16_t    count;  /**< Number of registers to read */
-    uint8_t     seq;    /**< Sequence id */
+    uint16_t page;  /**< Page */
+    uint8_t  addr;  /**< Address (offset in page) */
+    uint16_t count; /**< Number of registers to read */
+    uint8_t  seq;   /**< Sequence id */
 
 } ExtPageRead;
 
@@ -145,30 +145,30 @@ static void vscp_core_changeToStateError(void);
 static void vscp_core_stateError(void);
 static void vscp_core_handleProtocolClassType(void);
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT)
 static void vscp_core_handleProtocolHeartbeat(void);
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT ) */
 
-static void vscp_core_handleProtocolNewNodeOnline(void);
-static void vscp_core_handleProtocolProbeAck(void);
-static void vscp_core_handleProtocolSetNicknameId(void);
-static void vscp_core_handleProtocolDropNicknameId(void);
-static void vscp_core_handleProtocolReadRegister(void);
-static void vscp_core_sendRegisterReadWriteRsp(uint8_t addr, uint8_t value);
+static void    vscp_core_handleProtocolNewNodeOnline(void);
+static void    vscp_core_handleProtocolProbeAck(void);
+static void    vscp_core_handleProtocolSetNicknameId(void);
+static void    vscp_core_handleProtocolDropNicknameId(void);
+static void    vscp_core_handleProtocolReadRegister(void);
+static void    vscp_core_sendRegisterReadWriteRsp(uint8_t addr, uint8_t value);
 static uint8_t vscp_core_readRegister(uint16_t page, uint8_t addr);
 static uint8_t vscp_core_writeRegister(uint16_t page, uint8_t addr, uint8_t value, /*@null@*/ BOOL* failed);
-static void vscp_core_handleProtocolWriteRegister(void);
-static void vscp_core_handleProtocolEnterBootLoaderMode(void);
-static void vscp_core_handleProtocolGuidDropNickname(void);
-static void vscp_core_handleProtocolPageRead(void);
-static void vscp_core_handleProtocolPageWrite(void);
-static void vscp_core_handleProtocolIncrementRegister(void);
-static void vscp_core_handleProtocolDecrementRegister(void);
-static void vscp_core_handleProtocolWhoIsThere(void);
-static void vscp_core_handleProtocolGetDecisionMatrixInfo(void);
-static void vscp_core_handleProtocolExtendedPageReadRegister(void);
-static void vscp_core_extendedPageReadRegister(ExtPageRead * const data);
-static void vscp_core_handleProtocolExtendedPageWriteRegister(void);
+static void    vscp_core_handleProtocolWriteRegister(void);
+static void    vscp_core_handleProtocolEnterBootLoaderMode(void);
+static void    vscp_core_handleProtocolGuidDropNickname(void);
+static void    vscp_core_handleProtocolPageRead(void);
+static void    vscp_core_handleProtocolPageWrite(void);
+static void    vscp_core_handleProtocolIncrementRegister(void);
+static void    vscp_core_handleProtocolDecrementRegister(void);
+static void    vscp_core_handleProtocolWhoIsThere(void);
+static void    vscp_core_handleProtocolGetDecisionMatrixInfo(void);
+static void    vscp_core_handleProtocolExtendedPageReadRegister(void);
+static void    vscp_core_extendedPageReadRegister(ExtPageRead* const data);
+static void    vscp_core_handleProtocolExtendedPageWriteRegister(void);
 static uint8_t vscp_core_getStartUpControl(void);
 static uint8_t vscp_core_getRegAppWriteProtect(void);
 
@@ -177,65 +177,65 @@ static uint8_t vscp_core_getRegAppWriteProtect(void);
 *******************************************************************************/
 
 /** Node nickname id */
-static uint8_t          vscp_core_nickname          = VSCP_NICKNAME_NOT_INIT;
+static uint8_t vscp_core_nickname     = VSCP_NICKNAME_NOT_INIT;
 
 /** Current state of the VSCP core stack */
-static STATE            vscp_core_state             = STATE_STARTUP;
+static STATE vscp_core_state          = STATE_STARTUP;
 
 /** Sub state of main state init */
-static INIT_STATE       vscp_core_initState         = INIT_STATE_PROBE;
+static INIT_STATE vscp_core_initState = INIT_STATE_PROBE;
 
 /** Receive message storage */
-static vscp_RxMessage   vscp_core_rxMessage;
+static vscp_RxMessage vscp_core_rxMessage;
 
 /** Receive message storage contains a valid message or not. */
-static BOOL             vscp_core_rxMessageValid    = FALSE;
+static BOOL vscp_core_rxMessageValid             = FALSE;
 
 /** Timer id, which is used for timeout handling, regarding state transitions. */
-static uint8_t          vscp_core_timerId                   = VSCP_TIMER_ID_INVALID;
+static uint8_t vscp_core_timerId                 = VSCP_TIMER_ID_INVALID;
 
 /** Timer id, which is used for GUID drop nickname multi-frame timeout. */
-static uint8_t          vscp_core_timerIdGuidDropNickname   = VSCP_TIMER_ID_INVALID;
+static uint8_t vscp_core_timerIdGuidDropNickname = VSCP_TIMER_ID_INVALID;
 
 /** Timer id, which is used for vscp register 162 multi-frame timeout. */
-static uint8_t          vscp_core_timerIdReg162             = VSCP_TIMER_ID_INVALID;
+static uint8_t vscp_core_timerIdReg162           = VSCP_TIMER_ID_INVALID;
 
 /** Timer id, which is used to drive the time since epoch (unix timestamp). */
-static uint8_t          vscp_core_timerIdTimeSinceEpoch     = VSCP_TIMER_ID_INVALID;
+static uint8_t vscp_core_timerIdTimeSinceEpoch   = VSCP_TIMER_ID_INVALID;
 
 /** Seconds counter, used to wait for reset request. */
-static uint8_t          vscp_core_secCnt            = 0;
+static uint8_t vscp_core_secCnt                  = 0;
 
 /** Nickname id used during nickname discovery process */
-static uint8_t          vscp_core_nickname_probe    = VSCP_NICKNAME_NOT_INIT;
+static uint8_t vscp_core_nickname_probe          = VSCP_NICKNAME_NOT_INIT;
 
 /** Time since epoch 00:00:00 UTC, January 1, 1970 (unix timestamp) in s */
-static uint32_t         vscp_core_timeSinceEpoch    = 0;
+static uint32_t vscp_core_timeSinceEpoch         = 0;
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_NODE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_HEARTBEAT_NODE)
 
 /** Timer id, which is used for node heartbeat handling. */
-static uint8_t          vscp_core_heartbeatTimerId      = VSCP_TIMER_ID_INVALID;
+static uint8_t vscp_core_heartbeatTimerId = VSCP_TIMER_ID_INVALID;
 
 /** Enable/Disable node heartbeat */
-static BOOL             vscp_core_isHeartbeatEnabled    = TRUE;
+static BOOL vscp_core_isHeartbeatEnabled  = TRUE;
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_NODE ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_NODE ) */
 
 /** Register: alarm status */
-static uint8_t          vscp_core_regAlarmStatus    = 0;
+static uint8_t vscp_core_regAlarmStatus      = 0;
 
 /** Register: page select */
-static uint16_t         vscp_core_regPageSelect     = 0;
+static uint16_t vscp_core_regPageSelect      = 0;
 
 /** Reset requested or not */
-static BOOL             vscp_core_resetRequested    = FALSE;
+static BOOL vscp_core_resetRequested         = FALSE;
 
 /**
  * Extended page read data, which is used to continue a extended page read in
  * the next process cycle.
  */
-static ExtPageRead      vscp_core_extPageReadData   = { 0, 0, 0, 0 };
+static ExtPageRead vscp_core_extPageReadData = { 0, 0, 0, 0 };
 
 /*******************************************************************************
     GLOBAL VARIABLES
@@ -253,7 +253,7 @@ static ExtPageRead      vscp_core_extPageReadData   = { 0, 0, 0, 0 };
  */
 extern VSCP_CORE_RET vscp_core_init(void)
 {
-    VSCP_CORE_RET   ret = VSCP_CORE_RET_OK;
+    VSCP_CORE_RET ret = VSCP_CORE_RET_OK;
 
     /* Initialize persistent memory access */
     vscp_ps_init();
@@ -273,48 +273,48 @@ extern VSCP_CORE_RET vscp_core_init(void)
     /* Initialize portable functions */
     vscp_portable_init();
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM)
 
     /* Initialize decision matrix functions */
     vscp_dm_init();
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION)
 
     /* Initialize decision matrix next generation functions */
     vscp_dm_ng_init();
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) || VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM) || VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION)
 
     /* Initialize action module */
     vscp_action_init();
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) || VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) || VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOGGER )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_LOGGER)
 
     /* Initialize logger module */
     vscp_logger_init();
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOGGER ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOGGER ) */
 
     /* Initialize utilities module */
     vscp_util_init();
 
-    vscp_core_nickname          = vscp_ps_readNicknameId();
-    vscp_core_state             = STATE_STARTUP;
-    vscp_core_initState         = INIT_STATE_PROBE;
-    vscp_core_resetRequested    = FALSE;
+    vscp_core_nickname            = vscp_ps_readNicknameId();
+    vscp_core_state               = STATE_STARTUP;
+    vscp_core_initState           = INIT_STATE_PROBE;
+    vscp_core_resetRequested      = FALSE;
 
-    vscp_core_rxMessage.vscpClass   = VSCP_CLASS_L1_PROTOCOL;
-    vscp_core_rxMessage.vscpType    = VSCP_TYPE_PROTOCOL_GENERAL;
-    vscp_core_rxMessage.priority    = VSCP_PRIORITY_7_LOW;
-    vscp_core_rxMessage.oAddr       = VSCP_NICKNAME_NOT_INIT;
-    vscp_core_rxMessage.hardCoded   = FALSE;
-    vscp_core_rxMessageValid        = FALSE;
+    vscp_core_rxMessage.vscpClass = VSCP_CLASS_L1_PROTOCOL;
+    vscp_core_rxMessage.vscpType  = VSCP_TYPE_PROTOCOL_GENERAL;
+    vscp_core_rxMessage.priority  = VSCP_PRIORITY_7_LOW;
+    vscp_core_rxMessage.oAddr     = VSCP_NICKNAME_NOT_INIT;
+    vscp_core_rxMessage.hardCoded = FALSE;
+    vscp_core_rxMessageValid      = FALSE;
 
     /* Show the user that the node starts up. */
     vscp_portable_setLampState(VSCP_LAMP_STATE_BLINK_SLOW);
@@ -356,7 +356,7 @@ extern VSCP_CORE_RET vscp_core_init(void)
         vscp_timer_start(vscp_core_timerIdTimeSinceEpoch, VSCP_CORE_TIMER_THRESHOLD_1S);
     }
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_NODE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_HEARTBEAT_NODE)
 
     /* Create a timer for own heartbeat */
     vscp_core_heartbeatTimerId = vscp_timer_create();
@@ -366,7 +366,7 @@ extern VSCP_CORE_RET vscp_core_init(void)
         ret = VSCP_CORE_RET_ERROR;
     }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_NODE ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_NODE ) */
 
     /* Verify persistent memory by checking the node control flags,
        especially the start up control. Because the start up control bits can
@@ -397,10 +397,10 @@ extern VSCP_CORE_RET vscp_core_init(void)
  */
 extern void vscp_core_restoreFactoryDefaultSettings(void)
 {
-    uint8_t index   = 0;
+    uint8_t index                   = 0;
 
-    vscp_core_regAlarmStatus    = 0;
-    vscp_core_regPageSelect     = 0;
+    vscp_core_regAlarmStatus        = 0;
+    vscp_core_regPageSelect         = 0;
 
     vscp_core_extPageReadData.page  = 0;
     vscp_core_extPageReadData.addr  = 0;
@@ -410,12 +410,12 @@ extern void vscp_core_restoreFactoryDefaultSettings(void)
     /* Clear nickname id */
     vscp_core_writeNicknameId(VSCP_NICKNAME_NOT_INIT);
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT)
 
     /* Clear segment controller CRC */
     vscp_ps_writeSegmentControllerCRC(VSCP_SEGMENT_CRC_NOT_INIT);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT ) */
 
     /* Wait for explicit initialization and remove application registers
      * write protection.
@@ -423,7 +423,7 @@ extern void vscp_core_restoreFactoryDefaultSettings(void)
     vscp_ps_writeNodeControlFlags(VSCP_NODE_CONTROL_FLAGS_DEFAULT);
 
     /* Reset user id */
-    for(index = 0; index < VSCP_PS_SIZE_USER_ID; ++index)
+    for (index = 0; index < VSCP_PS_SIZE_USER_ID; ++index)
     {
         vscp_ps_writeUserId(index, 0);
     }
@@ -431,18 +431,18 @@ extern void vscp_core_restoreFactoryDefaultSettings(void)
     /* Restore VSCP device data factory default settings */
     vscp_dev_data_restoreFactoryDefaultSettings();
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM)
 
     /* Restore VSCP decision matrix factory default settings */
     vscp_dm_restoreFactoryDefaultSettings();
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION)
 
     vscp_dm_ng_restoreFactoryDefaultSettings();
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */
 
     /* Restore application register factory default settings */
     vscp_app_reg_restoreFactoryDefaultSettings();
@@ -466,21 +466,21 @@ extern void vscp_core_restoreFactoryDefaultSettings(void)
  */
 extern BOOL vscp_core_process(void)
 {
-    BOOL isEventHandled = FALSE;
+    BOOL isEventHandled      = FALSE;
 
     /* Get any received message.
      * Note, only in the active state all received messages are processed.
      * In the other ones it depends on their sub state.
      */
     vscp_core_rxMessageValid = vscp_transport_readMessage(&vscp_core_rxMessage);
-    isEventHandled = vscp_core_rxMessageValid;
+    isEventHandled           = vscp_core_rxMessageValid;
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOGGER )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_LOGGER)
 
     /* Handle early as possible any kind of log control messages. */
     vscp_logger_handleEvent(&vscp_core_rxMessage);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOGGER ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOGGER ) */
 
     /* Handle internal time since epoch (unix timestamp), which increase per second. */
     if ((VSCP_TIMER_ID_INVALID != vscp_core_timerIdTimeSinceEpoch) &&
@@ -494,7 +494,7 @@ extern BOOL vscp_core_process(void)
     }
 
     /* State machine */
-    switch(vscp_core_state)
+    switch (vscp_core_state)
     {
     /* VSCP is initialized, what about the nickname id? */
     case STATE_STARTUP:
@@ -553,7 +553,7 @@ extern BOOL vscp_core_process(void)
  *
  * @return  Nickname id
  */
-extern uint8_t  vscp_core_readNicknameId(void)
+extern uint8_t vscp_core_readNicknameId(void)
 {
     return vscp_core_nickname;
 }
@@ -645,16 +645,16 @@ extern void vscp_core_setTimeSinceEpoch(uint32_t timestamp)
  * @param[in]       vscpType    Transmit message VSCP type
  * @param[in]       priority    Transmit message priority
  */
-extern void vscp_core_prepareTxMessage(vscp_TxMessage * const txMessage, uint16_t vscpClass, uint8_t vscpType, VSCP_PRIORITY priority)
+extern void vscp_core_prepareTxMessage(vscp_TxMessage* const txMessage, uint16_t vscpClass, uint8_t vscpType, VSCP_PRIORITY priority)
 {
     if (NULL != txMessage)
     {
-        txMessage->vscpClass    = vscpClass;
-        txMessage->vscpType     = vscpType;
-        txMessage->priority     = priority;
-        txMessage->oAddr        = vscp_core_nickname;
-        txMessage->hardCoded    = VSCP_CORE_HARD_CODED;
-        txMessage->dataSize     = 0;
+        txMessage->vscpClass = vscpClass;
+        txMessage->vscpType  = vscpType;
+        txMessage->priority  = priority;
+        txMessage->oAddr     = vscp_core_nickname;
+        txMessage->hardCoded = VSCP_CORE_HARD_CODED;
+        txMessage->dataSize  = 0;
     }
 
     return;
@@ -670,12 +670,12 @@ extern void vscp_core_prepareTxMessage(vscp_TxMessage * const txMessage, uint16_
  * @retval FALSE    Failed to send the event.
  * @retval TRUE     Event successful sent.
  */
-extern BOOL vscp_core_sendEvent(vscp_TxMessage const * const txMessage)
+extern BOOL vscp_core_sendEvent(vscp_TxMessage const* const txMessage)
 {
     return vscp_transport_writeMessage(txMessage);
 }
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_NODE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_HEARTBEAT_NODE)
 
 /**
  * Enable or disable the node heartbeat.
@@ -696,7 +696,7 @@ extern void vscp_core_enableHeartbeat(BOOL enableIt)
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_NODE ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_NODE ) */
 
 /*******************************************************************************
     LOCAL FUNCTIONS
@@ -733,8 +733,8 @@ static void vscp_core_writeNicknameId(uint8_t nickname)
  */
 static BOOL vscp_core_checkPersistentMemory(void)
 {
-    BOOL    status          = TRUE;
-    uint8_t startUpControl  = vscp_core_getStartUpControl();
+    BOOL    status         = TRUE;
+    uint8_t startUpControl = vscp_core_getStartUpControl();
 
     if ((0x01 != startUpControl) &&
         (0x02 != startUpControl))
@@ -749,7 +749,7 @@ static BOOL vscp_core_checkPersistentMemory(void)
  * Handles the startup state:
  * - Nickname shall be checked.
  */
-static inline void  vscp_core_stateStartup(void)
+static inline void vscp_core_stateStartup(void)
 {
     /* Is nickname assigned?
      * If no nickname is assigned, the node will be set to initialization
@@ -757,7 +757,7 @@ static inline void  vscp_core_stateStartup(void)
      */
     if (VSCP_NICKNAME_NOT_INIT == vscp_core_nickname)
     {
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_SILENT_NODE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_SILENT_NODE)
 
         /* Valid message? */
         if (TRUE == vscp_core_rxMessageValid)
@@ -772,7 +772,7 @@ static inline void  vscp_core_stateStartup(void)
             }
         }
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_SILENT_NODE ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_SILENT_NODE ) */
 
         /* Check the start-up control.
          * 01b   : Start initialization immediately
@@ -788,7 +788,7 @@ static inline void  vscp_core_stateStartup(void)
             ;
         }
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_SILENT_NODE ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_SILENT_NODE ) */
     }
     else
     {
@@ -804,7 +804,7 @@ static inline void  vscp_core_stateStartup(void)
  *
  * @param[in] probeSegmentMaster    Probe for segment master (true) or start own nickname discovery (false).
  */
-static inline void  vscp_core_changeToStateInit(BOOL probeSegmentMaster)
+static inline void vscp_core_changeToStateInit(BOOL probeSegmentMaster)
 {
     if (STATE_INIT != vscp_core_state)
     {
@@ -815,12 +815,12 @@ static inline void  vscp_core_changeToStateInit(BOOL probeSegmentMaster)
 
         if (FALSE == probeSegmentMaster)
         {
-            vscp_core_initState = INIT_STATE_PROBE;
+            vscp_core_initState      = INIT_STATE_PROBE;
             vscp_core_nickname_probe = VSCP_CONFIG_START_NODE_PROBE_NICKNAME;
         }
         else
         {
-            vscp_core_initState = INIT_STATE_PROBE_MASTER;
+            vscp_core_initState      = INIT_STATE_PROBE_MASTER;
             vscp_core_nickname_probe = VSCP_NICKNAME_SEGMENT_MASTER;
         }
 
@@ -837,12 +837,12 @@ static inline void  vscp_core_changeToStateInit(BOOL probeSegmentMaster)
  *   chapter VSCP Level I Specifics, Node segment initialization. Dynamic nodes
  * - Nickname id discovery process
  */
-static inline void  vscp_core_stateInit(void)
+static inline void vscp_core_stateInit(void)
 {
-    vscp_TxMessage  txMessage;
+    vscp_TxMessage txMessage;
 
     /* Process sub state machine */
-    switch(vscp_core_initState)
+    switch (vscp_core_initState)
     {
     case INIT_STATE_PROBE_MASTER:
 
@@ -879,7 +879,7 @@ static inline void  vscp_core_stateInit(void)
         if (FALSE == vscp_timer_getStatus(vscp_core_timerId))
         {
             /* Start nickname id discovery process */
-            vscp_core_initState = INIT_STATE_PROBE;
+            vscp_core_initState      = INIT_STATE_PROBE;
 
             /* Probe shall start with nickname id 1. */
             vscp_core_nickname_probe = VSCP_CONFIG_START_NODE_PROBE_NICKNAME;
@@ -1006,7 +1006,7 @@ static inline void  vscp_core_stateInit(void)
 /**
  * Change to pre-active state.
  */
-static inline void  vscp_core_changeToStatePreActive(void)
+static inline void vscp_core_changeToStatePreActive(void)
 {
     vscp_core_state = STATE_PREACTIVE;
 
@@ -1017,7 +1017,7 @@ static inline void  vscp_core_changeToStatePreActive(void)
  * Handles the pre-active state.
  * Waiting for the nickname assignment by the segment master.
  */
-static inline void  vscp_core_statePreActive(void)
+static inline void vscp_core_statePreActive(void)
 {
     /* Timeout? Note, the timer was started in init state. */
     if (FALSE == vscp_timer_getStatus(vscp_core_timerId))
@@ -1035,7 +1035,7 @@ static inline void  vscp_core_statePreActive(void)
                 (VSCP_NICKNAME_SEGMENT_MASTER == vscp_core_rxMessage.oAddr) &&
                 (VSCP_NICKNAME_NOT_INIT == vscp_core_rxMessage.data[0]))
             {
-                vscp_TxMessage  txMessage;
+                vscp_TxMessage txMessage;
 
                 /* Stop timer */
                 vscp_timer_stop(vscp_core_timerId);
@@ -1072,16 +1072,16 @@ static inline void  vscp_core_statePreActive(void)
  * - Notify every node on the communication bus that a new node is online.
  * - If configured, start sending a heartbeat.
  */
-static inline void  vscp_core_changeToStateActive(void)
+static inline void vscp_core_changeToStateActive(void)
 {
     if (STATE_ACTIVE != vscp_core_state)
     {
-        vscp_TxMessage  txMessage;
+        vscp_TxMessage txMessage;
 
         /* Show the user that the node enters active state by enable the lamp. */
         vscp_portable_setLampState(VSCP_LAMP_STATE_ON);
 
-        vscp_core_state = STATE_ACTIVE;
+        vscp_core_state     = STATE_ACTIVE;
 
         txMessage.vscpClass = VSCP_CLASS_L1_PROTOCOL;
         txMessage.vscpType  = VSCP_TYPE_PROTOCOL_NEW_NODE_ONLINE;
@@ -1093,7 +1093,7 @@ static inline void  vscp_core_changeToStateActive(void)
 
         (void)vscp_transport_writeMessage(&txMessage);
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_NODE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_HEARTBEAT_NODE)
 
         if (FALSE != vscp_core_isHeartbeatEnabled)
         {
@@ -1101,8 +1101,7 @@ static inline void  vscp_core_changeToStateActive(void)
             vscp_timer_start(vscp_core_heartbeatTimerId, VSCP_CONFIG_HEARTBEAT_NODE_PERIOD);
         }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_NODE ) */
-
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_NODE ) */
     }
 
     return;
@@ -1110,10 +1109,10 @@ static inline void  vscp_core_changeToStateActive(void)
 
 /**
  * Handles the active state.
- * 
+ *
  * @return If a event is handled partly or completely, it will return TRUE oterhwise FALSE.
  */
-static inline BOOL  vscp_core_stateActive(void)
+static inline BOOL vscp_core_stateActive(void)
 {
     BOOL isEventHandled = FALSE;
 
@@ -1123,7 +1122,7 @@ static inline BOOL  vscp_core_stateActive(void)
         /* Handle all protocol class specific events. This is mandatory for L1 and L2 nodes. */
         if (VSCP_CLASS_L1_PROTOCOL == vscp_core_rxMessage.vscpClass)
         {
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_PROTOCOL_EVENT_NOTIFICATION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_PROTOCOL_EVENT_NOTIFICATION)
 
             /* Notify application about event.
              * If application handles event, the core will not handle it.
@@ -1133,11 +1132,11 @@ static inline BOOL  vscp_core_stateActive(void)
                 vscp_core_handleProtocolClassType();
             }
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_PROTOCOL_EVENT_NOTIFICATION ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_PROTOCOL_EVENT_NOTIFICATION ) */
 
             vscp_core_handleProtocolClassType();
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_PROTOCOL_EVENT_NOTIFICATION ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_PROTOCOL_EVENT_NOTIFICATION ) */
         }
         else
         /* Notify application */
@@ -1145,24 +1144,24 @@ static inline BOOL  vscp_core_stateActive(void)
             vscp_portable_provideEvent(&vscp_core_rxMessage);
         }
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM)
 
         /* Execute actions of the decision matrix (standard + extension) */
         vscp_dm_executeActions(&vscp_core_rxMessage);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION)
 
         /* Execute actions of the decision matrix next generation */
         vscp_dm_ng_executeActions(&vscp_core_rxMessage);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */
 
         isEventHandled = TRUE;
     }
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_NODE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_HEARTBEAT_NODE)
 
     /* Send periodically the node heartbeat.
      * Note that sending the node heartbeat shall not be synchronized to the segment heartbeat!
@@ -1170,7 +1169,7 @@ static inline BOOL  vscp_core_stateActive(void)
     if ((FALSE != vscp_core_isHeartbeatEnabled) &&
         (FALSE == vscp_timer_getStatus(vscp_core_heartbeatTimerId)))
     {
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_CUSTOM_HEARTBEAT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_CUSTOM_HEARTBEAT)
         (void)vscp_portable_sendNodeHeartbeatEvent();
 #else
         (void)vscp_evt_information_sendNodeHeartbeat(0, vscp_dev_data_getNodeZone(), vscp_dev_data_getNodeSubZone(), NULL, 0);
@@ -1180,7 +1179,7 @@ static inline BOOL  vscp_core_stateActive(void)
         vscp_timer_start(vscp_core_heartbeatTimerId, VSCP_CONFIG_HEARTBEAT_NODE_PERIOD);
     }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_NODE ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_NODE ) */
 
     /* Continue a extended page read? */
     if (0 < vscp_core_extPageReadData.count)
@@ -1195,7 +1194,7 @@ static inline BOOL  vscp_core_stateActive(void)
 /**
  * Change to idle state.
  */
-static inline void  vscp_core_changeToStateIdle(void)
+static inline void vscp_core_changeToStateIdle(void)
 {
     if (STATE_IDLE != vscp_core_state)
     {
@@ -1204,13 +1203,12 @@ static inline void  vscp_core_changeToStateIdle(void)
 
         vscp_core_state = STATE_IDLE;
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_IDLE_CALLOUT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_IDLE_CALLOUT)
 
         /* Notify the application. */
         vscp_portable_idleStateEntered();
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_IDLE_CALLOUT ) */
-
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_IDLE_CALLOUT ) */
     }
 
     return;
@@ -1219,7 +1217,7 @@ static inline void  vscp_core_changeToStateIdle(void)
 /**
  * Handles the idle state.
  */
-static inline void  vscp_core_stateIdle(void)
+static inline void vscp_core_stateIdle(void)
 {
     /* Do nothing! */
     return;
@@ -1230,14 +1228,14 @@ static inline void  vscp_core_stateIdle(void)
  *
  * @param[in]   timeout Time in seconds to wait until reset is requested.
  */
-static inline void  vscp_core_changeToStateReset(uint8_t timeout)
+static inline void vscp_core_changeToStateReset(uint8_t timeout)
 {
     if (STATE_RESET != vscp_core_state)
     {
         /* Disable lamp and show the user that the node is offline. */
         vscp_portable_setLampState(VSCP_LAMP_STATE_OFF);
 
-        vscp_core_state = STATE_RESET;
+        vscp_core_state  = STATE_RESET;
 
         vscp_core_secCnt = timeout;
 
@@ -1260,7 +1258,7 @@ static inline void  vscp_core_changeToStateReset(uint8_t timeout)
 /**
  * Handles the reset state.
  */
-static inline void  vscp_core_stateReset(void)
+static inline void vscp_core_stateReset(void)
 {
     if (FALSE == vscp_core_resetRequested)
     {
@@ -1295,7 +1293,7 @@ static inline void  vscp_core_stateReset(void)
 /**
  * Change to error state.
  */
-static inline void  vscp_core_changeToStateError(void)
+static inline void vscp_core_changeToStateError(void)
 {
     if (STATE_ERROR != vscp_core_state)
     {
@@ -1304,13 +1302,12 @@ static inline void  vscp_core_changeToStateError(void)
 
         vscp_core_state = STATE_ERROR;
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ERROR_CALLOUT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ERROR_CALLOUT)
 
         /* Notify the application. */
         vscp_portable_errorStateEntered();
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ERROR_CALLOUT ) */
-
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ERROR_CALLOUT ) */
     }
 
     return;
@@ -1319,7 +1316,7 @@ static inline void  vscp_core_changeToStateError(void)
 /**
  * Handles the error state.
  */
-static inline void  vscp_core_stateError(void)
+static inline void vscp_core_stateError(void)
 {
     /* Do nothing! */
     return;
@@ -1330,15 +1327,15 @@ static inline void  vscp_core_stateError(void)
  *
  * Precondition:  A valid message shall be in the receive buffer.
  */
-static inline void  vscp_core_handleProtocolClassType(void)
+static inline void vscp_core_handleProtocolClassType(void)
 {
-    switch(vscp_core_rxMessage.vscpType)
+    switch (vscp_core_rxMessage.vscpType)
     {
     /* VSCP specification, chapter Segment Controller Heartbeat. */
     case VSCP_TYPE_PROTOCOL_SEGCTRL_HEARTBEAT:
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT)
         vscp_core_handleProtocolHeartbeat();
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT ) */
         break;
 
     /* VSCP specification, chapter New node on line / Probe. */
@@ -1583,12 +1580,12 @@ static inline void  vscp_core_handleProtocolClassType(void)
     return;
 }
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT)
 
 /**
  * Handle segment controller heartbeat.
  */
-static inline void  vscp_core_handleProtocolHeartbeat(void)
+static inline void vscp_core_handleProtocolHeartbeat(void)
 {
     /* Check number of parameters. */
     if (0 < vscp_core_rxMessage.dataSize)
@@ -1615,27 +1612,27 @@ static inline void  vscp_core_handleProtocolHeartbeat(void)
         {
             vscp_core_timeSinceEpoch  = ((uint32_t)vscp_core_rxMessage.data[1]) << 24;
             vscp_core_timeSinceEpoch |= ((uint32_t)vscp_core_rxMessage.data[2]) << 16;
-            vscp_core_timeSinceEpoch |= ((uint32_t)vscp_core_rxMessage.data[3]) <<  8;
-            vscp_core_timeSinceEpoch |= ((uint32_t)vscp_core_rxMessage.data[4]) <<  0;
+            vscp_core_timeSinceEpoch |= ((uint32_t)vscp_core_rxMessage.data[3]) << 8;
+            vscp_core_timeSinceEpoch |= ((uint32_t)vscp_core_rxMessage.data[4]) << 0;
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_SEGMENT_TIME_CALLOUT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_SEGMENT_TIME_CALLOUT)
 
             /* Notify application about a new received timestamp. */
             vscp_portable_updateTimeSinceEpoch(vscp_core_timeSinceEpoch);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_SEGMENT_TIME_CALLOUT ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_SEGMENT_TIME_CALLOUT ) */
         }
     }
 
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT ) */
 
 /**
  * Handles a protocol class new node online / probe event.
  */
-static inline void  vscp_core_handleProtocolNewNodeOnline(void)
+static inline void vscp_core_handleProtocolNewNodeOnline(void)
 {
     /* Check number of parameters. */
     if (1 == vscp_core_rxMessage.dataSize)
@@ -1643,7 +1640,7 @@ static inline void  vscp_core_handleProtocolNewNodeOnline(void)
         /* Does this belongs to a node with the same nickname id? */
         if (vscp_core_nickname == vscp_core_rxMessage.data[0])
         {
-            vscp_TxMessage  txMessage;
+            vscp_TxMessage txMessage;
 
             /* Answer that the nickname id is already in use. */
             txMessage.vscpClass = VSCP_CLASS_L1_PROTOCOL;
@@ -1663,7 +1660,7 @@ static inline void  vscp_core_handleProtocolNewNodeOnline(void)
 /**
  * Handles a protocol class probe acknowledge.
  */
-static inline void  vscp_core_handleProtocolProbeAck(void)
+static inline void vscp_core_handleProtocolProbeAck(void)
 {
     /* Check number of parameters. */
     if (0 == vscp_core_rxMessage.dataSize)
@@ -1682,7 +1679,7 @@ static inline void  vscp_core_handleProtocolProbeAck(void)
 /**
  * Handles a protocol class set nickname id event.
  */
-static inline void  vscp_core_handleProtocolSetNicknameId(void)
+static inline void vscp_core_handleProtocolSetNicknameId(void)
 {
     /* Check number of parameters. */
     if (2 == vscp_core_rxMessage.dataSize)
@@ -1693,7 +1690,7 @@ static inline void  vscp_core_handleProtocolSetNicknameId(void)
             /* But not all nickname ids are allowed. */
             if (VSCP_NICKNAME_SEGMENT_MASTER != vscp_core_rxMessage.data[1])
             {
-                vscp_TxMessage  txMessage;
+                vscp_TxMessage txMessage;
 
                 vscp_core_writeNicknameId(vscp_core_rxMessage.data[1]);
 
@@ -1716,7 +1713,7 @@ static inline void  vscp_core_handleProtocolSetNicknameId(void)
 /**
  * Handles a protocol class drop nickname id event.
  */
-static inline void  vscp_core_handleProtocolDropNicknameId(void)
+static inline void vscp_core_handleProtocolDropNicknameId(void)
 {
     /* Check number of parameters. */
     if (0 < vscp_core_rxMessage.dataSize)
@@ -1734,7 +1731,7 @@ static inline void  vscp_core_handleProtocolDropNicknameId(void)
             else if ((2 == vscp_core_rxMessage.dataSize) ||
                      (3 == vscp_core_rxMessage.dataSize))
             {
-                uint8_t waitTime    = 0;
+                uint8_t waitTime = 0;
 
                 /* Wait time received? */
                 if (3 == vscp_core_rxMessage.dataSize)
@@ -1752,7 +1749,7 @@ static inline void  vscp_core_handleProtocolDropNicknameId(void)
                 if (0 != (vscp_core_rxMessage.data[1] & (1 << 6)))
                 {
                     /* Backup nickname, because restore factory settings will clear it. */
-                    uint8_t nicknameBackup  = vscp_core_nickname;
+                    uint8_t nicknameBackup = vscp_core_nickname;
 
                     /* Set defaults to persistent memory. */
                     vscp_core_restoreFactoryDefaultSettings();
@@ -1794,7 +1791,7 @@ static inline void  vscp_core_handleProtocolDropNicknameId(void)
 /**
  * Handles a protocol class read register event.
  */
-static inline void  vscp_core_handleProtocolReadRegister(void)
+static inline void vscp_core_handleProtocolReadRegister(void)
 {
     /* Check number of parameters. */
     if (2 == vscp_core_rxMessage.dataSize)
@@ -1802,8 +1799,8 @@ static inline void  vscp_core_handleProtocolReadRegister(void)
         /* This node? */
         if (vscp_core_nickname == vscp_core_rxMessage.data[0])
         {
-            uint8_t addr    = vscp_core_rxMessage.data[1];
-            uint8_t value   = vscp_core_readRegister(0, addr);
+            uint8_t addr  = vscp_core_rxMessage.data[1];
+            uint8_t value = vscp_core_readRegister(0, addr);
 
             /* Response to read register event */
             vscp_core_sendRegisterReadWriteRsp(addr, value);
@@ -1821,7 +1818,7 @@ static inline void  vscp_core_handleProtocolReadRegister(void)
  */
 static void vscp_core_sendRegisterReadWriteRsp(uint8_t addr, uint8_t value)
 {
-    vscp_TxMessage  txMessage;
+    vscp_TxMessage txMessage;
 
     txMessage.vscpClass = VSCP_CLASS_L1_PROTOCOL;
     txMessage.vscpType  = VSCP_TYPE_PROTOCOL_RW_RESPONSE;
@@ -1844,7 +1841,7 @@ static void vscp_core_sendRegisterReadWriteRsp(uint8_t addr, uint8_t value)
  * @param[in]   addr    Register address
  * @return  Register value
  */
-static uint8_t  vscp_core_readRegister(uint16_t page, uint8_t addr)
+static uint8_t vscp_core_readRegister(uint16_t page, uint8_t addr)
 {
     uint8_t ret = 0;
 
@@ -1853,192 +1850,192 @@ static uint8_t  vscp_core_readRegister(uint16_t page, uint8_t addr)
         (VSCP_REGISTER_VSCP_START_ADDR <= addr) &&
         (VSCP_REGISTER_VSCP_END_ADDR >= addr))
     {
-        switch(addr)
+        switch (addr)
         {
-            case VSCP_REG_ALARM_STATUS:
-                ret = vscp_core_regAlarmStatus;
+        case VSCP_REG_ALARM_STATUS:
+            ret                      = vscp_core_regAlarmStatus;
 
-                /* Reset alarm */
-                vscp_core_regAlarmStatus = 0;
-                break;
+            /* Reset alarm */
+            vscp_core_regAlarmStatus = 0;
+            break;
 
-            case VSCP_REG_VSCP_VERSION_MAJOR:
-                ret = VSCP_CORE_VERSION_MAJOR;
-                break;
+        case VSCP_REG_VSCP_VERSION_MAJOR:
+            ret = VSCP_CORE_VERSION_MAJOR;
+            break;
 
-            case VSCP_REG_VSCP_VERSION_MINOR:
-                ret = VSCP_CORE_VERSION_MINOR;
-                break;
+        case VSCP_REG_VSCP_VERSION_MINOR:
+            ret = VSCP_CORE_VERSION_MINOR;
+            break;
 
-            case VSCP_REG_NODE_CONTROL_FLAGS:
-                ret = vscp_ps_readNodeControlFlags();
-                break;
+        case VSCP_REG_NODE_CONTROL_FLAGS:
+            ret = vscp_ps_readNodeControlFlags();
+            break;
 
-            case VSCP_REG_USER_ID_0:
-                /*@fallthrough@*/
-            case VSCP_REG_USER_ID_1:
-                /*@fallthrough@*/
-            case VSCP_REG_USER_ID_2:
-                /*@fallthrough@*/
-            case VSCP_REG_USER_ID_3:
-                /*@fallthrough@*/
-            case VSCP_REG_USER_ID_4:
-                ret = vscp_ps_readUserId(addr - VSCP_REG_USER_ID_0);
-                break;
+        case VSCP_REG_USER_ID_0:
+            /*@fallthrough@*/
+        case VSCP_REG_USER_ID_1:
+            /*@fallthrough@*/
+        case VSCP_REG_USER_ID_2:
+            /*@fallthrough@*/
+        case VSCP_REG_USER_ID_3:
+            /*@fallthrough@*/
+        case VSCP_REG_USER_ID_4:
+            ret = vscp_ps_readUserId(addr - VSCP_REG_USER_ID_0);
+            break;
 
-            case VSCP_REG_MANUFACTURER_DEV_ID_0:
-                /*@fallthrough@*/
-            case VSCP_REG_MANUFACTURER_DEV_ID_1:
-                /*@fallthrough@*/
-            case VSCP_REG_MANUFACTURER_DEV_ID_2:
-                /*@fallthrough@*/
-            case VSCP_REG_MANUFACTURER_DEV_ID_3:
-                ret = vscp_dev_data_getManufacturerDevId(addr - VSCP_REG_MANUFACTURER_DEV_ID_0);
-                break;
+        case VSCP_REG_MANUFACTURER_DEV_ID_0:
+            /*@fallthrough@*/
+        case VSCP_REG_MANUFACTURER_DEV_ID_1:
+            /*@fallthrough@*/
+        case VSCP_REG_MANUFACTURER_DEV_ID_2:
+            /*@fallthrough@*/
+        case VSCP_REG_MANUFACTURER_DEV_ID_3:
+            ret = vscp_dev_data_getManufacturerDevId(addr - VSCP_REG_MANUFACTURER_DEV_ID_0);
+            break;
 
-            case VSCP_REG_MANUFACTURER_SUB_DEV_ID_0:
-                /*@fallthrough@*/
-            case VSCP_REG_MANUFACTURER_SUB_DEV_ID_1:
-                /*@fallthrough@*/
-            case VSCP_REG_MANUFACTURER_SUB_DEV_ID_2:
-                /*@fallthrough@*/
-            case VSCP_REG_MANUFACTURER_SUB_DEV_ID_3:
-                ret = vscp_dev_data_getManufacturerSubDevId(addr - VSCP_REG_MANUFACTURER_SUB_DEV_ID_0);
-                break;
+        case VSCP_REG_MANUFACTURER_SUB_DEV_ID_0:
+            /*@fallthrough@*/
+        case VSCP_REG_MANUFACTURER_SUB_DEV_ID_1:
+            /*@fallthrough@*/
+        case VSCP_REG_MANUFACTURER_SUB_DEV_ID_2:
+            /*@fallthrough@*/
+        case VSCP_REG_MANUFACTURER_SUB_DEV_ID_3:
+            ret = vscp_dev_data_getManufacturerSubDevId(addr - VSCP_REG_MANUFACTURER_SUB_DEV_ID_0);
+            break;
 
-            case VSCP_REG_NICKNAME_ID:
-                ret = vscp_core_nickname;
-                break;
+        case VSCP_REG_NICKNAME_ID:
+            ret = vscp_core_nickname;
+            break;
 
-            case VSCP_REG_PAGE_SELECT_MSB:
-                ret = VSCP_UTIL_WORD_MSB(vscp_core_regPageSelect);
-                break;
+        case VSCP_REG_PAGE_SELECT_MSB:
+            ret = VSCP_UTIL_WORD_MSB(vscp_core_regPageSelect);
+            break;
 
-            case VSCP_REG_PAGE_SELECT_LSB:
-                ret = VSCP_UTIL_WORD_LSB(vscp_core_regPageSelect);
-                break;
+        case VSCP_REG_PAGE_SELECT_LSB:
+            ret = VSCP_UTIL_WORD_LSB(vscp_core_regPageSelect);
+            break;
 
-            case VSCP_REG_FIRMWARE_VERSION_MAJOR:
-                ret = vscp_dev_data_getFirmwareVersionMajor();
-                break;
+        case VSCP_REG_FIRMWARE_VERSION_MAJOR:
+            ret = vscp_dev_data_getFirmwareVersionMajor();
+            break;
 
-            case VSCP_REG_FIRMWARE_VERSION_MINOR:
-                ret = vscp_dev_data_getFirmwareVersionMinor();
-                break;
+        case VSCP_REG_FIRMWARE_VERSION_MINOR:
+            ret = vscp_dev_data_getFirmwareVersionMinor();
+            break;
 
-            case VSCP_REG_FIRMWARE_VERSION_SUB_MINOR:
-                ret = vscp_dev_data_getFirmwareVersionSubMinor();
-                break;
+        case VSCP_REG_FIRMWARE_VERSION_SUB_MINOR:
+            ret = vscp_dev_data_getFirmwareVersionSubMinor();
+            break;
 
-            case VSCP_REG_BOOT_LOADER_ALGORITHM:
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_BOOT_LOADER_SUPPORTED )
-                ret = vscp_portable_getBootLoaderAlgorithm();
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_BOOT_LOADER_SUPPORTED ) */
-                ret = 0xFF;
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_BOOT_LOADER_SUPPORTED ) */
-                break;
+        case VSCP_REG_BOOT_LOADER_ALGORITHM:
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_BOOT_LOADER_SUPPORTED)
+            ret = vscp_portable_getBootLoaderAlgorithm();
+#else  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_BOOT_LOADER_SUPPORTED ) */
+            ret = 0xFF;
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_BOOT_LOADER_SUPPORTED ) */
+            break;
 
-            case VSCP_REG_BUFFER_SIZE:
-                ret = VSCP_L1_DATA_SIZE;
-                break;
+        case VSCP_REG_BUFFER_SIZE:
+            ret = VSCP_L1_DATA_SIZE;
+            break;
 
-            case VSCP_REG_PAGES_USED:
-                ret = vscp_app_reg_getPagesUsed();
-                break;
+        case VSCP_REG_PAGES_USED:
+            ret = vscp_app_reg_getPagesUsed();
+            break;
 
-            case VSCP_REG_STD_DEV_FAMILY_CODE_3:
-                /*@fallthrough@*/
-            case VSCP_REG_STD_DEV_FAMILY_CODE_2:
-                /*@fallthrough@*/
-            case VSCP_REG_STD_DEV_FAMILY_CODE_1:
-                /*@fallthrough@*/
-            case VSCP_REG_STD_DEV_FAMILY_CODE_0:
-                ret = vscp_dev_data_getStdDevFamilyCode(3 - (addr - VSCP_REG_STD_DEV_FAMILY_CODE_3));
-                break;
+        case VSCP_REG_STD_DEV_FAMILY_CODE_3:
+            /*@fallthrough@*/
+        case VSCP_REG_STD_DEV_FAMILY_CODE_2:
+            /*@fallthrough@*/
+        case VSCP_REG_STD_DEV_FAMILY_CODE_1:
+            /*@fallthrough@*/
+        case VSCP_REG_STD_DEV_FAMILY_CODE_0:
+            ret = vscp_dev_data_getStdDevFamilyCode(3 - (addr - VSCP_REG_STD_DEV_FAMILY_CODE_3));
+            break;
 
-            case VSCP_REG_STD_DEV_TYPE_3:
-                /*@fallthrough@*/
-            case VSCP_REG_STD_DEV_TYPE_2:
-                /*@fallthrough@*/
-            case VSCP_REG_STD_DEV_TYPE_1:
-                /*@fallthrough@*/
-            case VSCP_REG_STD_DEV_TYPE_0:
-                ret = vscp_dev_data_getStdDevType(3 - (addr - VSCP_REG_STD_DEV_TYPE_3));
-                break;
+        case VSCP_REG_STD_DEV_TYPE_3:
+            /*@fallthrough@*/
+        case VSCP_REG_STD_DEV_TYPE_2:
+            /*@fallthrough@*/
+        case VSCP_REG_STD_DEV_TYPE_1:
+            /*@fallthrough@*/
+        case VSCP_REG_STD_DEV_TYPE_0:
+            ret = vscp_dev_data_getStdDevType(3 - (addr - VSCP_REG_STD_DEV_TYPE_3));
+            break;
 
-            case VSCP_REG_RESTORE_STD_CFG:
-                /* Write only */
-                break;
+        case VSCP_REG_RESTORE_STD_CFG:
+            /* Write only */
+            break;
 
-            case VSCP_REG_FIRMWARE_DEVICE_CODE_MSB:
-                ret = VSCP_UTIL_WORD_MSB(vscp_dev_data_getFirmwareDeviceCode());
-                break;
-                
-            case VSCP_REG_FIRMWARE_DEVICE_CODE_LSB:
-                ret = VSCP_UTIL_WORD_LSB(vscp_dev_data_getFirmwareDeviceCode());
-                break;
+        case VSCP_REG_FIRMWARE_DEVICE_CODE_MSB:
+            ret = VSCP_UTIL_WORD_MSB(vscp_dev_data_getFirmwareDeviceCode());
+            break;
 
-            case VSCP_REG_GUID_15:
-                /*@fallthrough@*/
-            case VSCP_REG_GUID_14:
-                /*@fallthrough@*/
-            case VSCP_REG_GUID_13:
-                /*@fallthrough@*/
-            case VSCP_REG_GUID_12:
-                /*@fallthrough@*/
-            case VSCP_REG_GUID_11:
-                /*@fallthrough@*/
-            case VSCP_REG_GUID_10:
-                /*@fallthrough@*/
-            case VSCP_REG_GUID_9:
-                /*@fallthrough@*/
-            case VSCP_REG_GUID_8:
-                /*@fallthrough@*/
-            case VSCP_REG_GUID_7:
-                /*@fallthrough@*/
-            case VSCP_REG_GUID_6:
-                /*@fallthrough@*/
-            case VSCP_REG_GUID_5:
-                /*@fallthrough@*/
-            case VSCP_REG_GUID_4:
-                /*@fallthrough@*/
-            case VSCP_REG_GUID_3:
-                /*@fallthrough@*/
-            case VSCP_REG_GUID_2:
-                /*@fallthrough@*/
-            case VSCP_REG_GUID_1:
-                /*@fallthrough@*/
-            case VSCP_REG_GUID_0:
-                ret = vscp_dev_data_getGUID(15 - (addr - VSCP_REG_GUID_15));
-                break;
+        case VSCP_REG_FIRMWARE_DEVICE_CODE_LSB:
+            ret = VSCP_UTIL_WORD_LSB(vscp_dev_data_getFirmwareDeviceCode());
+            break;
 
-            default:
+        case VSCP_REG_GUID_15:
+            /*@fallthrough@*/
+        case VSCP_REG_GUID_14:
+            /*@fallthrough@*/
+        case VSCP_REG_GUID_13:
+            /*@fallthrough@*/
+        case VSCP_REG_GUID_12:
+            /*@fallthrough@*/
+        case VSCP_REG_GUID_11:
+            /*@fallthrough@*/
+        case VSCP_REG_GUID_10:
+            /*@fallthrough@*/
+        case VSCP_REG_GUID_9:
+            /*@fallthrough@*/
+        case VSCP_REG_GUID_8:
+            /*@fallthrough@*/
+        case VSCP_REG_GUID_7:
+            /*@fallthrough@*/
+        case VSCP_REG_GUID_6:
+            /*@fallthrough@*/
+        case VSCP_REG_GUID_5:
+            /*@fallthrough@*/
+        case VSCP_REG_GUID_4:
+            /*@fallthrough@*/
+        case VSCP_REG_GUID_3:
+            /*@fallthrough@*/
+        case VSCP_REG_GUID_2:
+            /*@fallthrough@*/
+        case VSCP_REG_GUID_1:
+            /*@fallthrough@*/
+        case VSCP_REG_GUID_0:
+            ret = vscp_dev_data_getGUID(15 - (addr - VSCP_REG_GUID_15));
+            break;
 
-                if ((VSCP_REG_MDF_URL_BEGIN <= addr) &&
-                    (VSCP_REG_MDF_URL_END >= addr))
-                {
-                    ret = vscp_dev_data_getMdfUrl(addr - VSCP_REG_MDF_URL_BEGIN);
-                }
+        default:
 
-                break;
+            if ((VSCP_REG_MDF_URL_BEGIN <= addr) &&
+                (VSCP_REG_MDF_URL_END >= addr))
+            {
+                ret = vscp_dev_data_getMdfUrl(addr - VSCP_REG_MDF_URL_BEGIN);
+            }
+
+            break;
         }
     }
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM)
     /* Is the addressed register part of the decision matrix? */
     else if (FALSE != vscp_dm_isDecisionMatrix(page, addr))
     {
         ret = vscp_dm_readRegister(page, addr);
     }
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION)
     /* Is the addressed register part of the decision matrix NG? */
     else if (FALSE != vscp_dm_ng_isDecisionMatrix(page, addr))
     {
         ret = vscp_dm_ng_readRegister(page, addr);
     }
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */
 
     else
     /* Application specific register */
@@ -2058,17 +2055,17 @@ static uint8_t  vscp_core_readRegister(uint16_t page, uint8_t addr)
  * @param[out]  failed  Write error is set to TRUE
  * @return  Register value
  */
-static uint8_t  vscp_core_writeRegister(uint16_t page, uint8_t addr, uint8_t value, /*@null@*/ BOOL* failed)
+static uint8_t vscp_core_writeRegister(uint16_t page, uint8_t addr, uint8_t value, /*@null@*/ BOOL* failed)
 {
-    uint8_t ret     = 0;
-    BOOL    error   = TRUE;
+    uint8_t ret   = 0;
+    BOOL    error = TRUE;
 
     /* Page 0 includes the VSCP specific registers. */
     if ((0 == page) &&
         (VSCP_REGISTER_VSCP_START_ADDR <= addr) &&
         (VSCP_REGISTER_VSCP_END_ADDR >= addr))
     {
-        switch(addr)
+        switch (addr)
         {
         case VSCP_REG_ALARM_STATUS:
             /* Read only */
@@ -2084,7 +2081,7 @@ static uint8_t  vscp_core_writeRegister(uint16_t page, uint8_t addr, uint8_t val
 
         case VSCP_REG_NODE_CONTROL_FLAGS:
             vscp_ps_writeNodeControlFlags(value);
-            ret = vscp_ps_readNodeControlFlags();
+            ret   = vscp_ps_readNodeControlFlags();
             error = FALSE;
             break;
 
@@ -2098,7 +2095,7 @@ static uint8_t  vscp_core_writeRegister(uint16_t page, uint8_t addr, uint8_t val
             /*@fallthrough@*/
         case VSCP_REG_USER_ID_4:
             vscp_ps_writeUserId(addr - VSCP_REG_USER_ID_0, value);
-            ret = vscp_ps_readUserId(addr - VSCP_REG_USER_ID_0);
+            ret   = vscp_ps_readUserId(addr - VSCP_REG_USER_ID_0);
             error = FALSE;
             break;
 
@@ -2129,15 +2126,15 @@ static uint8_t  vscp_core_writeRegister(uint16_t page, uint8_t addr, uint8_t val
         case VSCP_REG_PAGE_SELECT_MSB:
             vscp_core_regPageSelect &= 0x00FF;
             vscp_core_regPageSelect |= ((uint16_t)value) << 8;
-            ret = VSCP_UTIL_WORD_MSB(vscp_core_regPageSelect);
-            error = FALSE;
+            ret                      = VSCP_UTIL_WORD_MSB(vscp_core_regPageSelect);
+            error                    = FALSE;
             break;
 
         case VSCP_REG_PAGE_SELECT_LSB:
             vscp_core_regPageSelect &= 0xFF00;
             vscp_core_regPageSelect |= ((uint16_t)value) << 0;
-            ret = VSCP_UTIL_WORD_LSB(vscp_core_regPageSelect);
-            error = FALSE;
+            ret                      = VSCP_UTIL_WORD_LSB(vscp_core_regPageSelect);
+            error                    = FALSE;
             break;
 
         case VSCP_REG_FIRMWARE_VERSION_MAJOR:
@@ -2187,7 +2184,7 @@ static uint8_t  vscp_core_writeRegister(uint16_t page, uint8_t addr, uint8_t val
         case VSCP_REG_FIRMWARE_DEVICE_CODE_MSB:
             /* Read only */
             break;
-            
+
         case VSCP_REG_FIRMWARE_DEVICE_CODE_LSB:
             /* Read only */
             break;
@@ -2263,28 +2260,28 @@ static uint8_t  vscp_core_writeRegister(uint16_t page, uint8_t addr, uint8_t val
     else if (0 != vscp_core_getRegAppWriteProtect())
     {
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM)
         /* Is the addressed register part of the decision matrix? */
         if (FALSE != vscp_dm_isDecisionMatrix(page, addr))
         {
             ret = vscp_dm_writeRegister(page, addr, value);
         }
         else
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION )
-        /* Is the addressed register part of the decision matrix NG? */
-        if (FALSE != vscp_dm_ng_isDecisionMatrix(page, addr))
-        {
-            ret = vscp_dm_ng_writeRegister(page, addr, value);
-        }
-        else
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION)
+            /* Is the addressed register part of the decision matrix NG? */
+            if (FALSE != vscp_dm_ng_isDecisionMatrix(page, addr))
+            {
+                ret = vscp_dm_ng_writeRegister(page, addr, value);
+            }
+            else
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */
 
-        /* Application specific registers */
-        {
-            ret = vscp_app_reg_writeRegister(page, addr, value);
-        }
+            /* Application specific registers */
+            {
+                ret = vscp_app_reg_writeRegister(page, addr, value);
+            }
 
         error = FALSE;
     }
@@ -2300,7 +2297,7 @@ static uint8_t  vscp_core_writeRegister(uint16_t page, uint8_t addr, uint8_t val
 /**
  * Handles a protocol class write register event.
  */
-static inline void  vscp_core_handleProtocolWriteRegister(void)
+static inline void vscp_core_handleProtocolWriteRegister(void)
 {
     /* Check number of parameters. */
     if (3 == vscp_core_rxMessage.dataSize)
@@ -2308,12 +2305,12 @@ static inline void  vscp_core_handleProtocolWriteRegister(void)
         /* This node? */
         if (vscp_core_nickname == vscp_core_rxMessage.data[0])
         {
-            uint8_t addr    = vscp_core_rxMessage.data[1];
-            uint8_t value   = vscp_core_rxMessage.data[2];
-            BOOL    error   = FALSE;
+            uint8_t addr  = vscp_core_rxMessage.data[1];
+            uint8_t value = vscp_core_rxMessage.data[2];
+            BOOL    error = FALSE;
 
             /* Write to register */
-            value = vscp_core_writeRegister(0, addr, value, &error);
+            value         = vscp_core_writeRegister(0, addr, value, &error);
 
             /* Successful written? */
             if (FALSE == error)
@@ -2330,7 +2327,7 @@ static inline void  vscp_core_handleProtocolWriteRegister(void)
 /**
  * Handles a protocol class enter boot loader event.
  */
-static inline void  vscp_core_handleProtocolEnterBootLoaderMode(void)
+static inline void vscp_core_handleProtocolEnterBootLoaderMode(void)
 {
     /* Check number of parameters. */
     if (8 == vscp_core_rxMessage.dataSize)
@@ -2338,11 +2335,11 @@ static inline void  vscp_core_handleProtocolEnterBootLoaderMode(void)
         /* This node? */
         if (vscp_core_nickname == vscp_core_rxMessage.data[0])
         {
-            vscp_TxMessage  txMessage;
+            vscp_TxMessage txMessage;
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_BOOT_LOADER_SUPPORTED )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_BOOT_LOADER_SUPPORTED)
 
-            uint16_t    pageSelect = (((uint16_t)vscp_core_rxMessage.data[6]) << 8) | vscp_core_rxMessage.data[7];
+            uint16_t pageSelect = (((uint16_t)vscp_core_rxMessage.data[6]) << 8) | vscp_core_rxMessage.data[7];
 
             /* Boot loader not supported?
              * Boot loader algorithm not supported?
@@ -2363,7 +2360,7 @@ static inline void  vscp_core_handleProtocolEnterBootLoaderMode(void)
                 txMessage.oAddr     = vscp_core_nickname;
                 txMessage.hardCoded = VSCP_CORE_HARD_CODED;
                 txMessage.dataSize  = 1;
-                txMessage.data[0]   = 0;   /* User defined error code - not used */
+                txMessage.data[0]   = 0; /* User defined error code - not used */
 
                 (void)vscp_transport_writeMessage(&txMessage);
             }
@@ -2381,7 +2378,7 @@ static inline void  vscp_core_handleProtocolEnterBootLoaderMode(void)
                 /* Boot loader shall send the acknowledge! */
             }
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_BOOT_LOADER_SUPPORTED ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_BOOT_LOADER_SUPPORTED ) */
 
             txMessage.vscpClass = VSCP_CLASS_L1_PROTOCOL;
             txMessage.vscpType  = VSCP_TYPE_PROTOCOL_NACK_BOOT_LOADER;
@@ -2389,11 +2386,11 @@ static inline void  vscp_core_handleProtocolEnterBootLoaderMode(void)
             txMessage.oAddr     = vscp_core_nickname;
             txMessage.hardCoded = VSCP_CORE_HARD_CODED;
             txMessage.dataSize  = 1;
-            txMessage.data[0]   = 0;   /* User defined error code - not used */
+            txMessage.data[0]   = 0; /* User defined error code - not used */
 
             (void)vscp_transport_writeMessage(&txMessage);
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_BOOT_LOADER_SUPPORTED ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_BOOT_LOADER_SUPPORTED ) */
         }
     }
 
@@ -2403,13 +2400,13 @@ static inline void  vscp_core_handleProtocolEnterBootLoaderMode(void)
 /**
  * Handles a protocol class GUID drop nickname id event.
  */
-static inline void  vscp_core_handleProtocolGuidDropNickname(void)
+static inline void vscp_core_handleProtocolGuidDropNickname(void)
 {
     /* Check number of parameters. */
     if ((5 == vscp_core_rxMessage.dataSize) &&
         (4 > vscp_core_rxMessage.data[0]))
     {
-        static uint8_t  status = 0;
+        static uint8_t status = 0;
 
         /* First event of this multi-event? */
         if (0 == vscp_core_rxMessage.data[0])
@@ -2432,7 +2429,7 @@ static inline void  vscp_core_handleProtocolGuidDropNickname(void)
             uint8_t index   = 0;
             BOOL    isEqual = TRUE;
 
-            for(index = 0; index < 4; ++index)
+            for (index = 0; index < 4; ++index)
             {
                 if (vscp_core_rxMessage.data[1 + index] != vscp_dev_data_getGUID(15 - 4 * vscp_core_rxMessage.data[0] - index))
                 {
@@ -2449,7 +2446,7 @@ static inline void  vscp_core_handleProtocolGuidDropNickname(void)
 
             /* Drop the node nickname id? */
             if ((3 == vscp_core_rxMessage.data[0]) &&
-                (0x0F== status))
+                (0x0F == status))
             {
                 /* Stop timer */
                 vscp_timer_stop(vscp_core_timerIdGuidDropNickname);
@@ -2457,7 +2454,7 @@ static inline void  vscp_core_handleProtocolGuidDropNickname(void)
                 /* Reset status */
                 status = 0;
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_SILENT_NODE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_SILENT_NODE)
 
                 /* Start nickname discovery? */
                 if (STATE_STARTUP == vscp_core_state)
@@ -2472,13 +2469,13 @@ static inline void  vscp_core_handleProtocolGuidDropNickname(void)
                     vscp_core_changeToStateReset(0);
                 }
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_SILENT_NODE ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_SILENT_NODE ) */
 
                 /* Drop nickname and reset */
                 vscp_core_writeNicknameId(VSCP_NICKNAME_NOT_INIT);
                 vscp_core_changeToStateReset(0);
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_SILENT_NODE ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_SILENT_NODE ) */
             }
         }
     }
@@ -2489,7 +2486,7 @@ static inline void  vscp_core_handleProtocolGuidDropNickname(void)
 /**
  * Handles a protocol class read page event.
  */
-static inline void  vscp_core_handleProtocolPageRead(void)
+static inline void vscp_core_handleProtocolPageRead(void)
 {
     /* Check number of parameters. */
     if (3 == vscp_core_rxMessage.dataSize)
@@ -2497,11 +2494,11 @@ static inline void  vscp_core_handleProtocolPageRead(void)
         /* This node? */
         if (vscp_core_nickname == vscp_core_rxMessage.data[0])
         {
-            vscp_TxMessage  txMessage;
-            uint8_t         addr        = vscp_core_rxMessage.data[1];
-            uint8_t         index       = 0;
-            uint8_t         num         = vscp_core_rxMessage.data[2];
-            uint8_t         dataIndex   = 0;
+            vscp_TxMessage txMessage;
+            uint8_t        addr      = vscp_core_rxMessage.data[1];
+            uint8_t        index     = 0;
+            uint8_t        num       = vscp_core_rxMessage.data[2];
+            uint8_t        dataIndex = 0;
 
             /* If the number of bytes to read overflows the page, it will be
              * limited to the page end.
@@ -2512,18 +2509,18 @@ static inline void  vscp_core_handleProtocolPageRead(void)
             }
 
             /* Prepare tx message */
-            txMessage.vscpClass = VSCP_CLASS_L1_PROTOCOL;
-            txMessage.vscpType  = VSCP_TYPE_PROTOCOL_RW_PAGE_RESPONSE;
-            txMessage.priority  = VSCP_PRIORITY_3_NORMAL;
-            txMessage.oAddr     = vscp_core_nickname;
-            txMessage.hardCoded = VSCP_CORE_HARD_CODED;
-            txMessage.dataSize  = VSCP_L1_DATA_SIZE;
+            txMessage.vscpClass       = VSCP_CLASS_L1_PROTOCOL;
+            txMessage.vscpType        = VSCP_TYPE_PROTOCOL_RW_PAGE_RESPONSE;
+            txMessage.priority        = VSCP_PRIORITY_3_NORMAL;
+            txMessage.oAddr           = vscp_core_nickname;
+            txMessage.hardCoded       = VSCP_CORE_HARD_CODED;
+            txMessage.dataSize        = VSCP_L1_DATA_SIZE;
 
             /* Sequence number */
             txMessage.data[dataIndex] = 0;
             ++dataIndex;
 
-            for(index = 0; index < num; ++index)
+            for (index = 0; index < num; ++index)
             {
                 txMessage.data[dataIndex] = vscp_core_readRegister(vscp_core_regPageSelect, addr + index);
                 ++dataIndex;
@@ -2554,7 +2551,7 @@ static inline void  vscp_core_handleProtocolPageRead(void)
 /**
  * Handles a protocol class write page event.
  */
-static inline void  vscp_core_handleProtocolPageWrite(void)
+static inline void vscp_core_handleProtocolPageWrite(void)
 {
     /* Check number of parameters. */
     if (3 <= vscp_core_rxMessage.dataSize)
@@ -2562,11 +2559,11 @@ static inline void  vscp_core_handleProtocolPageWrite(void)
         /* This node? */
         if (vscp_core_nickname == vscp_core_rxMessage.data[0])
         {
-            vscp_TxMessage  txMessage;
-            uint8_t         addr        = vscp_core_rxMessage.data[1];
-            uint8_t         index       = 0;
-            uint8_t         num         = vscp_core_rxMessage.dataSize - 2;
-            uint8_t         dataIndex   = 0;
+            vscp_TxMessage txMessage;
+            uint8_t        addr      = vscp_core_rxMessage.data[1];
+            uint8_t        index     = 0;
+            uint8_t        num       = vscp_core_rxMessage.dataSize - 2;
+            uint8_t        dataIndex = 0;
 
             /* If the number of bytes to read overflows the page, it will be
              * limited to the page end.
@@ -2577,22 +2574,22 @@ static inline void  vscp_core_handleProtocolPageWrite(void)
             }
 
             /* Prepare tx message */
-            txMessage.vscpClass = VSCP_CLASS_L1_PROTOCOL;
-            txMessage.vscpType  = VSCP_TYPE_PROTOCOL_RW_PAGE_RESPONSE;
-            txMessage.priority  = VSCP_PRIORITY_3_NORMAL;
-            txMessage.oAddr     = vscp_core_nickname;
-            txMessage.hardCoded = VSCP_CORE_HARD_CODED;
+            txMessage.vscpClass       = VSCP_CLASS_L1_PROTOCOL;
+            txMessage.vscpType        = VSCP_TYPE_PROTOCOL_RW_PAGE_RESPONSE;
+            txMessage.priority        = VSCP_PRIORITY_3_NORMAL;
+            txMessage.oAddr           = vscp_core_nickname;
+            txMessage.hardCoded       = VSCP_CORE_HARD_CODED;
 
             /* Sequence number */
             txMessage.data[dataIndex] = 0;
             ++dataIndex;
 
-            for(index = 0; index < num; ++index)
+            for (index = 0; index < num; ++index)
             {
                 txMessage.data[dataIndex] = vscp_core_writeRegister(vscp_core_regPageSelect,
-                                                                    addr + index,
-                                                                    vscp_core_rxMessage.data[2 + index],
-                                                                    NULL);
+                    addr + index,
+                    vscp_core_rxMessage.data[2 + index],
+                    NULL);
                 ++dataIndex;
             }
 
@@ -2608,7 +2605,7 @@ static inline void  vscp_core_handleProtocolPageWrite(void)
 /**
  * Handles a protocol class increment register event.
  */
-static inline void  vscp_core_handleProtocolIncrementRegister(void)
+static inline void vscp_core_handleProtocolIncrementRegister(void)
 {
     /* Check number of parameters. */
     if (2 == vscp_core_rxMessage.dataSize)
@@ -2616,9 +2613,9 @@ static inline void  vscp_core_handleProtocolIncrementRegister(void)
         /* This node? */
         if (vscp_core_nickname == vscp_core_rxMessage.data[0])
         {
-            uint8_t addr    = vscp_core_rxMessage.data[1];
-            uint8_t value   = vscp_core_readRegister(0, addr);
-            BOOL    error   = FALSE;
+            uint8_t addr  = vscp_core_rxMessage.data[1];
+            uint8_t value = vscp_core_readRegister(0, addr);
+            BOOL    error = FALSE;
 
             /* Increment by one */
             ++value;
@@ -2640,7 +2637,7 @@ static inline void  vscp_core_handleProtocolIncrementRegister(void)
 /**
  * Handles a protocol class decrement register event.
  */
-static inline void  vscp_core_handleProtocolDecrementRegister(void)
+static inline void vscp_core_handleProtocolDecrementRegister(void)
 {
     /* Check number of parameters. */
     if (2 == vscp_core_rxMessage.dataSize)
@@ -2648,9 +2645,9 @@ static inline void  vscp_core_handleProtocolDecrementRegister(void)
         /* This node? */
         if (vscp_core_nickname == vscp_core_rxMessage.data[0])
         {
-            uint8_t addr    = vscp_core_rxMessage.data[1];
-            uint8_t value   = vscp_core_readRegister(0, addr);
-            BOOL    error   = FALSE;
+            uint8_t addr  = vscp_core_rxMessage.data[1];
+            uint8_t value = vscp_core_readRegister(0, addr);
+            BOOL    error = FALSE;
 
             /* Decrement by one */
             --value;
@@ -2672,7 +2669,7 @@ static inline void  vscp_core_handleProtocolDecrementRegister(void)
 /**
  * Handles a protocol class who is there event.
  */
-static inline void  vscp_core_handleProtocolWhoIsThere(void)
+static inline void vscp_core_handleProtocolWhoIsThere(void)
 {
     /* Check number of parameters. */
     if (1 == vscp_core_rxMessage.dataSize)
@@ -2681,18 +2678,18 @@ static inline void  vscp_core_handleProtocolWhoIsThere(void)
         if ((vscp_core_nickname == vscp_core_rxMessage.data[0]) ||
             (VSCP_NICKNAME_NOT_INIT == vscp_core_rxMessage.data[0]))
         {
-            vscp_TxMessage  txMessage;
-            int8_t          sIndex      = 0;
-            uint8_t         uIndex      = 0;
-            uint8_t         dataIndex   = 0;
-            uint8_t         rowIndex    = 0;
+            vscp_TxMessage txMessage;
+            int8_t         sIndex     = 0;
+            uint8_t        uIndex     = 0;
+            uint8_t        dataIndex  = 0;
+            uint8_t        rowIndex   = 0;
 
-            txMessage.vscpClass = VSCP_CLASS_L1_PROTOCOL;
-            txMessage.vscpType  = VSCP_TYPE_PROTOCOL_WHO_IS_THERE_RESPONSE;
-            txMessage.priority  = VSCP_PRIORITY_3_NORMAL;
-            txMessage.oAddr     = vscp_core_nickname;
-            txMessage.hardCoded = VSCP_CORE_HARD_CODED;
-            txMessage.dataSize  = 8;
+            txMessage.vscpClass       = VSCP_CLASS_L1_PROTOCOL;
+            txMessage.vscpType        = VSCP_TYPE_PROTOCOL_WHO_IS_THERE_RESPONSE;
+            txMessage.priority        = VSCP_PRIORITY_3_NORMAL;
+            txMessage.oAddr           = vscp_core_nickname;
+            txMessage.hardCoded       = VSCP_CORE_HARD_CODED;
+            txMessage.dataSize        = 8;
 
             /* Row index */
             txMessage.data[dataIndex] = rowIndex;
@@ -2700,7 +2697,7 @@ static inline void  vscp_core_handleProtocolWhoIsThere(void)
             ++rowIndex;
 
             /* GUID */
-            for(sIndex = 15; sIndex >= 0; --sIndex)
+            for (sIndex = 15; sIndex >= 0; --sIndex)
             {
                 txMessage.data[dataIndex] = vscp_dev_data_getGUID((uint8_t)sIndex);
                 ++dataIndex;
@@ -2709,7 +2706,7 @@ static inline void  vscp_core_handleProtocolWhoIsThere(void)
                 {
                     (void)vscp_transport_writeMessage(&txMessage);
 
-                    dataIndex = 0;
+                    dataIndex                 = 0;
 
                     /* Row index */
                     txMessage.data[dataIndex] = rowIndex;
@@ -2719,7 +2716,7 @@ static inline void  vscp_core_handleProtocolWhoIsThere(void)
             }
 
             /* MDF */
-            for(uIndex = 0; uIndex < 32; ++uIndex)
+            for (uIndex = 0; uIndex < 32; ++uIndex)
             {
                 txMessage.data[dataIndex] = vscp_dev_data_getMdfUrl(uIndex);
                 ++dataIndex;
@@ -2728,7 +2725,7 @@ static inline void  vscp_core_handleProtocolWhoIsThere(void)
                 {
                     (void)vscp_transport_writeMessage(&txMessage);
 
-                    dataIndex = 0;
+                    dataIndex                 = 0;
 
                     /* Row index */
                     txMessage.data[dataIndex] = rowIndex;
@@ -2738,7 +2735,7 @@ static inline void  vscp_core_handleProtocolWhoIsThere(void)
             }
 
             /* Fill up */
-            while(VSCP_L1_DATA_SIZE > dataIndex)
+            while (VSCP_L1_DATA_SIZE > dataIndex)
             {
                 txMessage.data[dataIndex] = 0;
                 ++dataIndex;
@@ -2754,7 +2751,7 @@ static inline void  vscp_core_handleProtocolWhoIsThere(void)
 /**
  * Handles a protocol class get decision matrix info event.
  */
-static inline void  vscp_core_handleProtocolGetDecisionMatrixInfo(void)
+static inline void vscp_core_handleProtocolGetDecisionMatrixInfo(void)
 {
     /* Check number of parameters. */
     if (1 == vscp_core_rxMessage.dataSize)
@@ -2762,18 +2759,18 @@ static inline void  vscp_core_handleProtocolGetDecisionMatrixInfo(void)
         /* This node? */
         if (vscp_core_nickname == vscp_core_rxMessage.data[0])
         {
-            vscp_TxMessage  txMessage;
-            uint8_t         matrixSize      = 0;
-            uint8_t         matrixOffset    = 0;
-            uint16_t        pageStart       = 0;
+            vscp_TxMessage txMessage;
+            uint8_t        matrixSize   = 0;
+            uint8_t        matrixOffset = 0;
+            uint16_t       pageStart    = 0;
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM)
 
-            matrixSize      = vscp_dm_getMatrixRows();
-            matrixOffset    = vscp_dm_getMatrixOffset();
-            pageStart       = vscp_dm_getPage();
+            matrixSize   = vscp_dm_getMatrixRows();
+            matrixOffset = vscp_dm_getMatrixOffset();
+            pageStart    = vscp_dm_getPage();
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) */
 
             txMessage.vscpClass = VSCP_CLASS_L1_PROTOCOL;
             txMessage.vscpType  = VSCP_TYPE_PROTOCOL_GET_MATRIX_INFO_RESPONSE;
@@ -2797,7 +2794,7 @@ static inline void  vscp_core_handleProtocolGetDecisionMatrixInfo(void)
 /**
  * Handles a protocol class extended page read register event.
  */
-static inline void  vscp_core_handleProtocolExtendedPageReadRegister(void)
+static inline void vscp_core_handleProtocolExtendedPageReadRegister(void)
 {
     /* Check number of parameters. */
     if (4 <= vscp_core_rxMessage.dataSize)
@@ -2805,9 +2802,9 @@ static inline void  vscp_core_handleProtocolExtendedPageReadRegister(void)
         /* This node? */
         if (vscp_core_nickname == vscp_core_rxMessage.data[0])
         {
-            vscp_core_extPageReadData.page  = (((uint16_t)vscp_core_rxMessage.data[1]) << 8) | (vscp_core_rxMessage.data[2]);
-            vscp_core_extPageReadData.addr  = vscp_core_rxMessage.data[3];
-            vscp_core_extPageReadData.seq   = 0;
+            vscp_core_extPageReadData.page = (((uint16_t)vscp_core_rxMessage.data[1]) << 8) | (vscp_core_rxMessage.data[2]);
+            vscp_core_extPageReadData.addr = vscp_core_rxMessage.data[3];
+            vscp_core_extPageReadData.seq  = 0;
 
             /* Read more than one register? */
             if (5 == vscp_core_rxMessage.dataSize)
@@ -2842,34 +2839,34 @@ static inline void  vscp_core_handleProtocolExtendedPageReadRegister(void)
  *
  * @param[in] data  Extended page read register data
  */
-static void vscp_core_extendedPageReadRegister(ExtPageRead * const data)
+static void vscp_core_extendedPageReadRegister(ExtPageRead* const data)
 {
     if ((NULL != data) &&
         (0 < data->count))
     {
-        vscp_TxMessage  txMessage;
-        uint8_t         index       = 0;
-        uint8_t         addr        = data->addr;
-        uint16_t        count       = data->count;
-        BOOL            nextPage    = FALSE;
+        vscp_TxMessage txMessage;
+        uint8_t        index    = 0;
+        uint8_t        addr     = data->addr;
+        uint16_t       count    = data->count;
+        BOOL           nextPage = FALSE;
 
         /* Prepare tx message */
-        txMessage.vscpClass = VSCP_CLASS_L1_PROTOCOL;
-        txMessage.vscpType  = VSCP_TYPE_PROTOCOL_EXTENDED_PAGE_RESPONSE;
-        txMessage.priority  = VSCP_PRIORITY_7_LOW;
-        txMessage.oAddr     = vscp_core_nickname;
-        txMessage.hardCoded = VSCP_CORE_HARD_CODED;
+        txMessage.vscpClass     = VSCP_CLASS_L1_PROTOCOL;
+        txMessage.vscpType      = VSCP_TYPE_PROTOCOL_EXTENDED_PAGE_RESPONSE;
+        txMessage.priority      = VSCP_PRIORITY_7_LOW;
+        txMessage.oAddr         = vscp_core_nickname;
+        txMessage.hardCoded     = VSCP_CORE_HARD_CODED;
 
         /* Sequence number */
-        txMessage.data[0] = data->seq;
+        txMessage.data[0]       = data->seq;
 
         /* Page and offset */
-        txMessage.data[1] = (data->page >> 8) & 0xff;
-        txMessage.data[2] = (data->page >> 0) & 0xff;
-        txMessage.data[3] = addr;
+        txMessage.data[1]       = (data->page >> 8) & 0xff;
+        txMessage.data[2]       = (data->page >> 0) & 0xff;
+        txMessage.data[3]       = addr;
 
         /* Read registers */
-        index = 4;
+        index                   = 4;
         do
         {
             txMessage.data[index] = vscp_core_readRegister(data->page, addr);
@@ -2889,7 +2886,7 @@ static void vscp_core_extendedPageReadRegister(ExtPageRead * const data)
                 nextPage = TRUE;
             }
         }
-        while((VSCP_L1_DATA_SIZE > index) && (0 < count) && (FALSE == nextPage));
+        while ((VSCP_L1_DATA_SIZE > index) && (0 < count) && (FALSE == nextPage));
 
         /* Set event data size */
         txMessage.dataSize = index;
@@ -2919,7 +2916,7 @@ static void vscp_core_extendedPageReadRegister(ExtPageRead * const data)
 /**
  * Handles a protocol class extended page write register event.
  */
-static inline void  vscp_core_handleProtocolExtendedPageWriteRegister(void)
+static inline void vscp_core_handleProtocolExtendedPageWriteRegister(void)
 {
     /* Check number of parameters. */
     if (5 <= vscp_core_rxMessage.dataSize)
@@ -2927,12 +2924,12 @@ static inline void  vscp_core_handleProtocolExtendedPageWriteRegister(void)
         /* This node? */
         if (vscp_core_nickname == vscp_core_rxMessage.data[0])
         {
-            vscp_TxMessage  txMessage;
-            uint16_t        page        = (((uint16_t)vscp_core_rxMessage.data[1]) << 8) | (vscp_core_rxMessage.data[2]);
-            uint8_t         addr        = vscp_core_rxMessage.data[3];
-            uint8_t         num         = vscp_core_rxMessage.dataSize - 4;
-            uint8_t         index       = 0;
-            uint8_t         dataIndex   = 0;
+            vscp_TxMessage txMessage;
+            uint16_t       page      = (((uint16_t)vscp_core_rxMessage.data[1]) << 8) | (vscp_core_rxMessage.data[2]);
+            uint8_t        addr      = vscp_core_rxMessage.data[3];
+            uint8_t        num       = vscp_core_rxMessage.dataSize - 4;
+            uint8_t        index     = 0;
+            uint8_t        dataIndex = 0;
 
             /* If the number of bytes to write overflows the page, it will be
              * limited to the page end.
@@ -2950,17 +2947,17 @@ static inline void  vscp_core_handleProtocolExtendedPageWriteRegister(void)
             txMessage.hardCoded = VSCP_CORE_HARD_CODED;
 
             /* Sequence number */
-            txMessage.data[0] = 0;
+            txMessage.data[0]   = 0;
 
             /* Page and register */
-            txMessage.data[1] = vscp_core_rxMessage.data[1];
-            txMessage.data[2] = vscp_core_rxMessage.data[2];
-            txMessage.data[3] = vscp_core_rxMessage.data[3];
+            txMessage.data[1]   = vscp_core_rxMessage.data[1];
+            txMessage.data[2]   = vscp_core_rxMessage.data[2];
+            txMessage.data[3]   = vscp_core_rxMessage.data[3];
 
-            dataIndex = 4;
+            dataIndex           = 4;
 
             /* Write registers */
-            for(index = 0; index < num; ++index)
+            for (index = 0; index < num; ++index)
             {
                 txMessage.data[dataIndex] = vscp_core_writeRegister(page, addr + index, vscp_core_rxMessage.data[4 + index], NULL);
                 ++dataIndex;
@@ -2982,7 +2979,7 @@ static inline void  vscp_core_handleProtocolExtendedPageWriteRegister(void)
  * @retval  01b Start initialization immediately
  * @retval  others Wait until initialization is explicit started
  */
-static inline uint8_t   vscp_core_getStartUpControl(void)
+static inline uint8_t vscp_core_getStartUpControl(void)
 {
     return (vscp_ps_readNodeControlFlags() >> 6) & 0x03;
 }
@@ -2994,7 +2991,7 @@ static inline uint8_t   vscp_core_getStartUpControl(void)
  * @retval  0 Write protected
  * @retval  1 Write enabled
  */
-static inline uint8_t   vscp_core_getRegAppWriteProtect(void)
+static inline uint8_t vscp_core_getRegAppWriteProtect(void)
 {
     return (vscp_ps_readNodeControlFlags() >> 5) & 0x01;
 }

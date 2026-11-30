@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -62,8 +62,7 @@ for VSCP core and decision matrix.
 #include <stdint.h>
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /*******************************************************************************
@@ -75,9 +74,9 @@ extern "C"
 /** Enable log functionality (CLASS1.Log). Use the macros in vscp_logger.h to
  * send log messages.
  */
-#define VSCP_CONFIG_ENABLE_LOGGER               VSCP_CONFIG_BASE_DISABLED
+#define VSCP_CONFIG_ENABLE_LOGGER VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* VSCP_CONFIG_ENABLE_LOGGER */
+#endif /* VSCP_CONFIG_ENABLE_LOGGER */
 
 #ifndef VSCP_CONFIG_SILENT_NODE
 
@@ -90,32 +89,32 @@ extern "C"
  * When this series of events is received and the GUID is the same as for
  * the module the module starts the nickname discovery procedure as of above.
  */
-#define VSCP_CONFIG_SILENT_NODE                 VSCP_CONFIG_BASE_DISABLED
+#define VSCP_CONFIG_SILENT_NODE VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* VSCP_CONFIG_SILENT_NODE */
+#endif /* VSCP_CONFIG_SILENT_NODE */
 
 #ifndef VSCP_CONFIG_HARD_CODED_NODE
 
 /** Hard-coded node (fixed nickname id)
  * @todo Support of hard-coded node configuration.
  */
-#define VSCP_CONFIG_HARD_CODED_NODE             VSCP_CONFIG_BASE_DISABLED
+#define VSCP_CONFIG_HARD_CODED_NODE VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_CONFIG_HARD_CODED_NODE */
+#endif /* Undefined VSCP_CONFIG_HARD_CODED_NODE */
 
 #ifndef VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT
 
 /** Enable segment controller heartbeat support for nodes. */
-#define VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT   VSCP_CONFIG_BASE_DISABLED
+#define VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT */
+#endif /* Undefined VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT */
 
 #ifndef VSCP_CONFIG_HEARTBEAT_NODE
 
 /** Enable sending node heartbeat (mandatory since 2015-09-10). */
-#define VSCP_CONFIG_HEARTBEAT_NODE              VSCP_CONFIG_BASE_ENABLED
+#define VSCP_CONFIG_HEARTBEAT_NODE VSCP_CONFIG_BASE_ENABLED
 
-#endif  /* Undefined VSCP_CONFIG_HEARTBEAT_NODE */
+#endif /* Undefined VSCP_CONFIG_HEARTBEAT_NODE */
 
 #ifndef VSCP_CONFIG_IDLE_CALLOUT
 
@@ -123,9 +122,9 @@ extern "C"
  * If VSCP stops working and enters idle state, the application will be
  * notified.
  */
-#define VSCP_CONFIG_IDLE_CALLOUT                VSCP_CONFIG_BASE_DISABLED
+#define VSCP_CONFIG_IDLE_CALLOUT VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_CONFIG_IDLE_CALLOUT */
+#endif /* Undefined VSCP_CONFIG_IDLE_CALLOUT */
 
 #ifndef VSCP_CONFIG_ERROR_CALLOUT
 
@@ -133,67 +132,67 @@ extern "C"
  * If VSCP stops working and enters error state, the application will be
  * notified.
  */
-#define VSCP_CONFIG_ERROR_CALLOUT               VSCP_CONFIG_BASE_DISABLED
+#define VSCP_CONFIG_ERROR_CALLOUT VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_CONFIG_ERROR_CALLOUT */
+#endif /* Undefined VSCP_CONFIG_ERROR_CALLOUT */
 
 #ifndef VSCP_CONFIG_BOOT_LOADER_SUPPORTED
 
 /** Enable boot loader support. */
-#define VSCP_CONFIG_BOOT_LOADER_SUPPORTED       VSCP_CONFIG_BASE_DISABLED
+#define VSCP_CONFIG_BOOT_LOADER_SUPPORTED VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_CONFIG_BOOT_LOADER_SUPPORTED */
+#endif /* Undefined VSCP_CONFIG_BOOT_LOADER_SUPPORTED */
 
 #ifndef VSCP_CONFIG_ENABLE_DM
 
 /** Enable decision matrix (standard). */
-#define VSCP_CONFIG_ENABLE_DM                   VSCP_CONFIG_BASE_ENABLED
+#define VSCP_CONFIG_ENABLE_DM VSCP_CONFIG_BASE_ENABLED
 
-#endif  /* Undefined VSCP_CONFIG_ENABLE_DM */
+#endif /* Undefined VSCP_CONFIG_ENABLE_DM */
 
 #ifndef VSCP_CONFIG_DM_PAGED_FEATURE
 
 /** Enable decision matrix special paged feature. */
-#define VSCP_CONFIG_DM_PAGED_FEATURE            VSCP_CONFIG_BASE_DISABLED
+#define VSCP_CONFIG_DM_PAGED_FEATURE VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_CONFIG_DM_PAGED_FEATURE */
+#endif /* Undefined VSCP_CONFIG_DM_PAGED_FEATURE */
 
 #ifndef VSCP_CONFIG_ENABLE_DM_EXTENSION
 
 /** Enable the decision matrix extension to be able to compare to
  * a configurable zone/sub-zone and event parameters.
  */
-#define VSCP_CONFIG_ENABLE_DM_EXTENSION         VSCP_CONFIG_BASE_DISABLED
+#define VSCP_CONFIG_ENABLE_DM_EXTENSION VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_CONFIG_ENABLE_DM_EXTENSION */
+#endif /* Undefined VSCP_CONFIG_ENABLE_DM_EXTENSION */
 
-#if VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_ENABLE_DM )
+#if VSCP_CONFIG_BASE_IS_DISABLED(VSCP_CONFIG_ENABLE_DM)
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_DM_PAGED_FEATURE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_DM_PAGED_FEATURE)
 #error If you use the special paged feature, enable the decision matrix first.
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_EXTENSION)
 #error If you use the decision matrix extension, enable the decision matrix first.
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_ENABLE_DM ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_ENABLE_DM ) */
 
 #ifndef VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION
 
 /** Enable the decision matrix next generation. */
-#define VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION   VSCP_CONFIG_BASE_DISABLED
+#define VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION */
+#endif /* Undefined VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION */
 
 #ifndef VSCP_CONFIG_ENABLE_LOOPBACK
 
 /** Enable a loopback for all sent VSCP events. This feature is interesting to invoke
  * decision matrix actions by own sent VSCP events.
  */
-#define VSCP_CONFIG_ENABLE_LOOPBACK             VSCP_CONFIG_BASE_DISABLED
+#define VSCP_CONFIG_ENABLE_LOOPBACK VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_CONFIG_ENABLE_LOOPBACK */
+#endif /* Undefined VSCP_CONFIG_ENABLE_LOOPBACK */
 
 #ifndef VSCP_CONFIG_ENABLE_SEGMENT_TIME_CALLOUT
 
@@ -202,13 +201,13 @@ extern "C"
  */
 #define VSCP_CONFIG_ENABLE_SEGMENT_TIME_CALLOUT VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_CONFIG_ENABLE_SEGMENT_TIME_CALLOUT */
+#endif /* Undefined VSCP_CONFIG_ENABLE_SEGMENT_TIME_CALLOUT */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_SEGMENT_TIME_CALLOUT )
-#if VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_SEGMENT_TIME_CALLOUT)
+#if VSCP_CONFIG_BASE_IS_DISABLED(VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT)
 #error If the segment time callout is enabled, the segment heartbeat must be enabled too.
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT ) */
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_SEGMENT_TIME_CALLOUT ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_HEARTBEAT_SUPPORT_SEGMENT ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_SEGMENT_TIME_CALLOUT ) */
 
 #ifndef VSCP_CONFIG_PROTOCOL_EVENT_NOTIFICATION
 
@@ -216,13 +215,13 @@ extern "C"
  * Usually the core handles all protocol class events and they are not
  * forwarded to the application. Enable this to forward the events as well.
  * If application handles the event, the core won't handle it.
- * 
+ *
  * Attention: Handling events which the core is waiting for can cause bad
  * behaviour.
  */
 #define VSCP_CONFIG_PROTOCOL_EVENT_NOTIFICATION VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_CONFIG_PROTOCOL_EVENT_NOTIFICATION */
+#endif /* Undefined VSCP_CONFIG_PROTOCOL_EVENT_NOTIFICATION */
 
 #ifndef VSCP_CONFIG_ENABLE_CUSTOM_HEARTBEAT
 
@@ -231,9 +230,9 @@ extern "C"
  * data. If you need a custom heartbeat and able to define user and extended
  * data by yourself, enable this.
  */
-#define VSCP_CONFIG_ENABLE_CUSTOM_HEARTBEAT     VSCP_CONFIG_BASE_DISABLED
+#define VSCP_CONFIG_ENABLE_CUSTOM_HEARTBEAT VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_CONFIG_ENABLE_CUSTOM_HEARTBEAT */
+#endif /* Undefined VSCP_CONFIG_ENABLE_CUSTOM_HEARTBEAT */
 
 /*******************************************************************************
     CONSTANTS
@@ -244,65 +243,65 @@ extern "C"
 /** Timeout in ms for the node segment initialization.
  * See VSCP specification, chapter VSCP Level I Specifics, Node segment initialization. Dynamic nodes, Step 2
  */
-#define VSCP_CONFIG_NODE_SEGMENT_INIT_TIMEOUT   ((uint16_t)1000)
+#define VSCP_CONFIG_NODE_SEGMENT_INIT_TIMEOUT ((uint16_t)1000)
 
-#endif  /* Undefined VSCP_CONFIG_NODE_SEGMENT_INIT_TIMEOUT */
+#endif /* Undefined VSCP_CONFIG_NODE_SEGMENT_INIT_TIMEOUT */
 
 #ifndef VSCP_CONFIG_PROBE_ACK_TIMEOUT
 
 /** Timeout in ms for the probe acknowledge. */
-#define VSCP_CONFIG_PROBE_ACK_TIMEOUT           ((uint16_t)2000)
+#define VSCP_CONFIG_PROBE_ACK_TIMEOUT ((uint16_t)2000)
 
-#endif  /* Undefined VSCP_CONFIG_PROBE_ACK_TIMEOUT */
+#endif /* Undefined VSCP_CONFIG_PROBE_ACK_TIMEOUT */
 
 #ifndef VSCP_CONFIG_MULTI_MSG_TIMEOUT
 
 /** Timeout in ms to observe multi-message handling. */
-#define VSCP_CONFIG_MULTI_MSG_TIMEOUT           ((uint16_t)1000)
+#define VSCP_CONFIG_MULTI_MSG_TIMEOUT ((uint16_t)1000)
 
-#endif  /* Undefined VSCP_CONFIG_MULTI_MSG_TIMEOUT */
+#endif /* Undefined VSCP_CONFIG_MULTI_MSG_TIMEOUT */
 
 #ifndef VSCP_CONFIG_HEARTBEAT_NODE_PERIOD
 
 /** Node heartbeat period in ms (recommended 30s - 60s). */
-#define VSCP_CONFIG_HEARTBEAT_NODE_PERIOD       ((uint16_t)30000)
+#define VSCP_CONFIG_HEARTBEAT_NODE_PERIOD ((uint16_t)30000)
 
-#endif  /* Undefined VSCP_CONFIG_HEARTBEAT_NODE_PERIOD */
+#endif /* Undefined VSCP_CONFIG_HEARTBEAT_NODE_PERIOD */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM)
 
-#if VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE )
+#if VSCP_CONFIG_BASE_IS_DISABLED(VSCP_CONFIG_DM_PAGED_FEATURE)
 
 #ifndef VSCP_CONFIG_DM_PAGE
 
 /** Decision matrix location: First page of the decision matrix. */
-#define VSCP_CONFIG_DM_PAGE                     1
+#define VSCP_CONFIG_DM_PAGE 1
 
-#endif  /* Undefined VSCP_CONFIG_DM_PAGE */
+#endif /* Undefined VSCP_CONFIG_DM_PAGE */
 
 #if (0 == VSCP_CONFIG_DM_PAGE)
 #error If you want the special paged feature, please enable VSCP_CONFIG_DM_PAGED_FEATURE instead of using VSCP_CONFIG_DM_PAGE.
-#endif  /* (0 == VSCP_CONFIG_DM_PAGE) */
+#endif /* (0 == VSCP_CONFIG_DM_PAGE) */
 
 #ifndef VSCP_CONFIG_DM_OFFSET
 
 /** Decision matrix location: Offset in the first page of the decision matrix. */
-#define VSCP_CONFIG_DM_OFFSET                   0
+#define VSCP_CONFIG_DM_OFFSET 0
 
-#endif  /* Undefined VSCP_CONFIG_DM_OFFSET */
+#endif /* Undefined VSCP_CONFIG_DM_OFFSET */
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
 
 #ifndef VSCP_CONFIG_DM_ROWS
 
 /** Number of decision matrix rows. */
-#define VSCP_CONFIG_DM_ROWS                     10
+#define VSCP_CONFIG_DM_ROWS 10
 
-#endif  /* Undefined VSCP_CONFIG_DM_ROWS */
+#endif /* Undefined VSCP_CONFIG_DM_ROWS */
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION)
 
 #ifndef VSCP_CONFIG_DM_NG_PAGE
 
@@ -310,20 +309,20 @@ extern "C"
  * Note that the dm ng always starts at the begin of the page! This design
  * decision was just for simplification, nothing else.
  */
-#define VSCP_CONFIG_DM_NG_PAGE                  2
+#define VSCP_CONFIG_DM_NG_PAGE 2
 
-#endif  /* Undefined VSCP_CONFIG_DM_NG_PAGE */
+#endif /* Undefined VSCP_CONFIG_DM_NG_PAGE */
 
 #ifndef VSCP_CONFIG_DM_NG_RULE_SET_SIZE
 
 /** Decision matrix next generation: Maximum size in bytes of a rule set. */
-#define VSCP_CONFIG_DM_NG_RULE_SET_SIZE         80
+#define VSCP_CONFIG_DM_NG_RULE_SET_SIZE 80
 
-#endif  /* VSCP_CONFIG_DM_NG_RULE_SET_SIZE */
+#endif /* VSCP_CONFIG_DM_NG_RULE_SET_SIZE */
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOOPBACK )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_LOOPBACK)
 
 #ifndef VSCP_CONFIG_LOOPBACK_STORAGE_NUM
 
@@ -331,18 +330,18 @@ extern "C"
  * store up to 3 events, you have to configure 4, because of the technical
  * implementation of the cyclic buffer.
  */
-#define VSCP_CONFIG_LOOPBACK_STORAGE_NUM        4
+#define VSCP_CONFIG_LOOPBACK_STORAGE_NUM 4
 
-#endif  /* VSCP_CONFIG_LOOPBACK_STORAGE_NUM */
+#endif /* VSCP_CONFIG_LOOPBACK_STORAGE_NUM */
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOOPBACK ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOOPBACK ) */
 
 #ifndef VSCP_CONFIG_START_NODE_PROBE_NICKNAME
 
 /** Number to start probing nickname from. */
-#define VSCP_CONFIG_START_NODE_PROBE_NICKNAME   1
+#define VSCP_CONFIG_START_NODE_PROBE_NICKNAME 1
 
-#endif  /* Undefined VSCP_CONFIG_START_NODE_PROBE_NICKNAME */
+#endif /* Undefined VSCP_CONFIG_START_NODE_PROBE_NICKNAME */
 
 /*******************************************************************************
     MACROS
@@ -364,6 +363,6 @@ extern "C"
 }
 #endif
 
-#endif  /* __VSCP_CONFIG_H__ */
+#endif /* __VSCP_CONFIG_H__ */
 
 /** @} */

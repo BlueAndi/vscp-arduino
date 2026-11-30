@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -56,8 +56,7 @@ configuration files to enable/disable features.
 *******************************************************************************/
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /*******************************************************************************
@@ -65,20 +64,20 @@ extern "C"
 *******************************************************************************/
 
 /** Use this to enable a feature. */
-#define VSCP_CONFIG_BASE_DISABLED   0
+#define VSCP_CONFIG_BASE_DISABLED 0
 
 /** Use this to enable a feature. */
-#define VSCP_CONFIG_BASE_ENABLED    1
+#define VSCP_CONFIG_BASE_ENABLED 1
 
 /*******************************************************************************
     MACROS
 *******************************************************************************/
 
 /** Use this to determine if a configuration switch is disabled. */
-#define VSCP_CONFIG_BASE_IS_DISABLED(__switch)  (VSCP_CONFIG_BASE_DISABLED == (__switch))
+#define VSCP_CONFIG_BASE_IS_DISABLED(__switch) (VSCP_CONFIG_BASE_DISABLED == (__switch))
 
 /** Use this to determine if a configuration switch is enabled. */
-#define VSCP_CONFIG_BASE_IS_ENABLED(__switch)  (VSCP_CONFIG_BASE_ENABLED == (__switch))
+#define VSCP_CONFIG_BASE_IS_ENABLED(__switch) (VSCP_CONFIG_BASE_ENABLED == (__switch))
 
 /*******************************************************************************
     TYPES AND STRUCTURES
@@ -96,6 +95,6 @@ extern "C"
 }
 #endif
 
-#endif  /* __VSCP_CONFIG_BASE_H__ */
+#endif /* __VSCP_CONFIG_BASE_H__ */
 
 /** @} */

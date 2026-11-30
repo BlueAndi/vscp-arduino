@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -75,25 +75,24 @@ This module contains the VSCP decision matrix next generation.
 #include "vscp_types.h"
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION)
 
 /*******************************************************************************
     COMPILER SWITCHES
 *******************************************************************************/
 
 /** Enable the debug mode for easier rule debugging. */
-#define VSCP_DM_NG_DEBUG    VSCP_CONFIG_BASE_ENABLED
+#define VSCP_DM_NG_DEBUG VSCP_CONFIG_BASE_ENABLED
 
 /*******************************************************************************
     CONSTANTS
 *******************************************************************************/
 
 /** Action: No operation */
-#define VSCP_DM_NG_ACTION_NO_OPERATION  (0x00)
+#define VSCP_DM_NG_ACTION_NO_OPERATION (0x00)
 
 /*******************************************************************************
     MACROS
@@ -116,49 +115,49 @@ typedef enum
 /** This type defines the supported basic operators. */
 typedef enum
 {
-    VSCP_DM_NG_BASIC_OP_UNDEFINED = 0,  /**< Undefined condition */
-    VSCP_DM_NG_BASIC_OP_EQUAL,          /**< Event parameter value is equal to defined value */
-    VSCP_DM_NG_BASIC_OP_LOWER,          /**< Event parameter value is lower than defined value */
-    VSCP_DM_NG_BASIC_OP_GREATER,        /**< Event parameter value is greater than defined value */
-    VSCP_DM_NG_BASIC_OP_LOWER_EQUAL,    /**< Event parameter value is lower or equal than defined value */
-    VSCP_DM_NG_BASIC_OP_GREATER_EQUAL,  /**< Event parameter value is greater or equal than defined value */
-    VSCP_DM_NG_BASIC_OP_MASK,           /**< Event parameter value is masked with defined value */
+    VSCP_DM_NG_BASIC_OP_UNDEFINED = 0, /**< Undefined condition */
+    VSCP_DM_NG_BASIC_OP_EQUAL,         /**< Event parameter value is equal to defined value */
+    VSCP_DM_NG_BASIC_OP_LOWER,         /**< Event parameter value is lower than defined value */
+    VSCP_DM_NG_BASIC_OP_GREATER,       /**< Event parameter value is greater than defined value */
+    VSCP_DM_NG_BASIC_OP_LOWER_EQUAL,   /**< Event parameter value is lower or equal than defined value */
+    VSCP_DM_NG_BASIC_OP_GREATER_EQUAL, /**< Event parameter value is greater or equal than defined value */
+    VSCP_DM_NG_BASIC_OP_MASK,          /**< Event parameter value is masked with defined value */
 
-    VSCP_DM_NG_BASIC_OP_MAX_NUM         /**< Only used to get the number of basic operators. */
+    VSCP_DM_NG_BASIC_OP_MAX_NUM /**< Only used to get the number of basic operators. */
 
 } VSCP_DM_NG_BASIC_OP;
 
 /** This type defines the supported logic operators. */
 typedef enum
 {
-    VSCP_DM_NG_LOGIC_OP_LAST = 0x00,    /**< Last condition */
-    VSCP_DM_NG_LOGIC_OP_AND  = 0x10,    /**< Combine the following condition with logic AND */
-    VSCP_DM_NG_LOGIC_OP_OR   = 0x20     /**< Combine the following condition with logic OR */
+    VSCP_DM_NG_LOGIC_OP_LAST = 0x00, /**< Last condition */
+    VSCP_DM_NG_LOGIC_OP_AND  = 0x10, /**< Combine the following condition with logic AND */
+    VSCP_DM_NG_LOGIC_OP_OR   = 0x20  /**< Combine the following condition with logic OR */
 
 } VSCP_DM_NG_LOGIC_OP;
 
 /** This type defines the supported event parameters. */
 typedef enum
 {
-    VSCP_DM_NG_EVENT_PAR_ID_UNDEFINED = 0,  /**< Undefined */
-    VSCP_DM_NG_EVENT_PAR_ID_CLASS,          /**< Class */
-    VSCP_DM_NG_EVENT_PAR_ID_TYPE,           /**< Type */
-    VSCP_DM_NG_EVENT_PAR_ID_OADDR,          /**< Nickname id */
-    VSCP_DM_NG_EVENT_PAR_ID_HARD_CODED,     /**< Hard coded flag */
-    VSCP_DM_NG_EVENT_PAR_ID_PRIORITY,       /**< Priority */
-    VSCP_DM_NG_EVENT_PAR_ID_ZONE,           /**< Zone */
-    VSCP_DM_NG_EVENT_PAR_ID_SUB_ZONE,       /**< Sub-zone */
-    VSCP_DM_NG_EVENT_PAR_ID_DATA_NUM,       /**< Number of data in the payload */
-    VSCP_DM_NG_EVENT_PAR_ID_DATA0,          /**< Payload data byte 0 */
-    VSCP_DM_NG_EVENT_PAR_ID_DATA1,          /**< Payload data byte 1 */
-    VSCP_DM_NG_EVENT_PAR_ID_DATA2,          /**< Payload data byte 2 */
-    VSCP_DM_NG_EVENT_PAR_ID_DATA3,          /**< Payload data byte 3 */
-    VSCP_DM_NG_EVENT_PAR_ID_DATA4,          /**< Payload data byte 4 */
-    VSCP_DM_NG_EVENT_PAR_ID_DATA5,          /**< Payload data byte 5 */
-    VSCP_DM_NG_EVENT_PAR_ID_DATA6,          /**< Payload data byte 6 */
-    VSCP_DM_NG_EVENT_PAR_ID_DATA,           /**< Payload data byte x (x is additional index value) */
+    VSCP_DM_NG_EVENT_PAR_ID_UNDEFINED = 0, /**< Undefined */
+    VSCP_DM_NG_EVENT_PAR_ID_CLASS,         /**< Class */
+    VSCP_DM_NG_EVENT_PAR_ID_TYPE,          /**< Type */
+    VSCP_DM_NG_EVENT_PAR_ID_OADDR,         /**< Nickname id */
+    VSCP_DM_NG_EVENT_PAR_ID_HARD_CODED,    /**< Hard coded flag */
+    VSCP_DM_NG_EVENT_PAR_ID_PRIORITY,      /**< Priority */
+    VSCP_DM_NG_EVENT_PAR_ID_ZONE,          /**< Zone */
+    VSCP_DM_NG_EVENT_PAR_ID_SUB_ZONE,      /**< Sub-zone */
+    VSCP_DM_NG_EVENT_PAR_ID_DATA_NUM,      /**< Number of data in the payload */
+    VSCP_DM_NG_EVENT_PAR_ID_DATA0,         /**< Payload data byte 0 */
+    VSCP_DM_NG_EVENT_PAR_ID_DATA1,         /**< Payload data byte 1 */
+    VSCP_DM_NG_EVENT_PAR_ID_DATA2,         /**< Payload data byte 2 */
+    VSCP_DM_NG_EVENT_PAR_ID_DATA3,         /**< Payload data byte 3 */
+    VSCP_DM_NG_EVENT_PAR_ID_DATA4,         /**< Payload data byte 4 */
+    VSCP_DM_NG_EVENT_PAR_ID_DATA5,         /**< Payload data byte 5 */
+    VSCP_DM_NG_EVENT_PAR_ID_DATA6,         /**< Payload data byte 6 */
+    VSCP_DM_NG_EVENT_PAR_ID_DATA,          /**< Payload data byte x (x is additional index value) */
 
-    VSCP_DM_NG_EVENT_PAR_ID_MAX_NUM         /**< Only used to get the number of event parameter ids. */
+    VSCP_DM_NG_EVENT_PAR_ID_MAX_NUM /**< Only used to get the number of event parameter ids. */
 
 } VSCP_DM_NG_EVENT_PAR_ID;
 
@@ -199,7 +198,7 @@ extern BOOL vscp_dm_ng_isDecisionMatrix(uint16_t page, uint8_t addr);
  * @param[in]   addr    Register address
  * @return  Register value
  */
-extern uint8_t  vscp_dm_ng_readRegister(uint16_t page, uint8_t addr);
+extern uint8_t vscp_dm_ng_readRegister(uint16_t page, uint8_t addr);
 
 /**
  * Write to register.
@@ -209,7 +208,7 @@ extern uint8_t  vscp_dm_ng_readRegister(uint16_t page, uint8_t addr);
  * @param[in]   value   Value to write
  * @return  Register value
  */
-extern uint8_t  vscp_dm_ng_writeRegister(uint16_t page, uint8_t addr, uint8_t value);
+extern uint8_t vscp_dm_ng_writeRegister(uint16_t page, uint8_t addr, uint8_t value);
 
 /**
  * This function process all configured rules and if any action regarding the
@@ -217,9 +216,9 @@ extern uint8_t  vscp_dm_ng_writeRegister(uint16_t page, uint8_t addr, uint8_t va
  *
  * @param[in]   rxMsg   Received message
  */
-extern void vscp_dm_ng_executeActions(vscp_RxMessage const * const rxMsg);
+extern void vscp_dm_ng_executeActions(vscp_RxMessage const* const rxMsg);
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DM_NG_DEBUG )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DM_NG_DEBUG)
 
 /**
  * Get error information, if available.
@@ -230,16 +229,16 @@ extern void vscp_dm_ng_executeActions(vscp_RxMessage const * const rxMsg);
  * @retval FALSE    No error
  * @retval TRUE     Error happened
  */
-extern BOOL vscp_dm_ng_getError(uint8_t * const rule, uint8_t * const pos);
+extern BOOL vscp_dm_ng_getError(uint8_t* const rule, uint8_t* const pos);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DM_NG_DEBUG ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DM_NG_DEBUG ) */
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif  /* __VSCP_DM_NG_H__ */
+#endif /* __VSCP_DM_NG_H__ */
 
 /** @} */

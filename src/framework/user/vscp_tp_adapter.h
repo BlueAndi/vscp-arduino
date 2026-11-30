@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -68,8 +68,7 @@ the transport layer of VSCP.
 #include "../core/vscp_types.h"
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /*******************************************************************************
@@ -89,10 +88,10 @@ extern "C"
 *******************************************************************************/
 
 /** Receive callback */
-typedef BOOL (*vscp_tp_adapter_Read)(vscp_RxMessage * const msg);
+typedef BOOL (*vscp_tp_adapter_Read)(vscp_RxMessage* const msg);
 
 /** Transmit callback */
-typedef BOOL (*vscp_tp_adapter_Write)(vscp_TxMessage const * const msg);
+typedef BOOL (*vscp_tp_adapter_Write)(vscp_TxMessage const* const msg);
 
 /*******************************************************************************
     VARIABLES
@@ -108,10 +107,10 @@ typedef BOOL (*vscp_tp_adapter_Write)(vscp_TxMessage const * const msg);
 extern void vscp_tp_adapter_init(void);
 
 /**
- * This function set the transport layer callbacks.
+ * This function sets the transport layer callbacks.
  *
- * @param[in]   read    Receive callback
- * @param[in]   write   Transmit callback
+ * @param[in] read Receive callback
+ * @param[in] write Transmit callback
  */
 extern void vscp_tp_adapter_set(vscp_tp_adapter_Read read, vscp_tp_adapter_Write write);
 
@@ -123,7 +122,7 @@ extern void vscp_tp_adapter_set(vscp_tp_adapter_Read read, vscp_tp_adapter_Write
  * @retval  FALSE   No message received
  * @retval  TRUE    Message received
  */
-extern BOOL vscp_tp_adapter_readMessage(vscp_RxMessage * const msg);
+extern BOOL vscp_tp_adapter_readMessage(vscp_RxMessage* const msg);
 
 /**
  * This function writes a message to the transport layer.
@@ -133,12 +132,12 @@ extern BOOL vscp_tp_adapter_readMessage(vscp_RxMessage * const msg);
  * @retval  FALSE   Couldn't send message
  * @retval  TRUE    Message successful sent
  */
-extern BOOL vscp_tp_adapter_writeMessage(vscp_TxMessage const * const msg);
+extern BOOL vscp_tp_adapter_writeMessage(vscp_TxMessage const* const msg);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif  /* __VSCP_TP_ADAPTER_H__ */
+#endif /* __VSCP_TP_ADAPTER_H__ */
 
 /** @} */

@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -70,8 +70,7 @@ This module provides device (node) specific data.
 #include "vscp_types.h"
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /*******************************************************************************
@@ -90,14 +89,12 @@ extern "C"
     TYPES AND STRUCTURES
 *******************************************************************************/
 
-/** This type defines the device specific parameters, which can be modified
- * by the arduino top level class.
- */
+/** Device parameters supplied by the Arduino library user. */
 typedef struct
 {
-    uint8_t guid[VSCP_GUID_SIZE];   /**< Node GUID */
-    uint8_t zone;                   /**< Node zone */
-    uint8_t subZone;                /**< Node sub zone */
+    uint8_t guid[VSCP_GUID_SIZE]; /**< Node GUID */
+    uint8_t zone;                 /**< Node zone */
+    uint8_t subZone;              /**< Node sub zone */
 
 } vscp_dev_data_Container;
 
@@ -115,11 +112,11 @@ typedef struct
 extern void vscp_dev_data_init(void);
 
 /**
- * This function set the device specific parameter.
+ * This function sets the runtime device parameters.
  *
- * @param[in]   container   Data container
+ * @param[in] container Device parameters
  */
-extern void vscp_dev_data_set(vscp_dev_data_Container const * const container);
+extern void vscp_dev_data_set(vscp_dev_data_Container const* const container);
 
 /**
  * This function restores factory default settings.
@@ -133,21 +130,21 @@ extern void vscp_dev_data_restoreFactoryDefaultSettings(void);
  * @param[in]   index   Index in the GUID [0-15]
  * @return  GUID byte
  */
-extern uint8_t  vscp_dev_data_getGUID(uint8_t index);
+extern uint8_t vscp_dev_data_getGUID(uint8_t index);
 
 /**
  * This function returns the node zone.
  *
  * @return Node zone
  */
-extern uint8_t  vscp_dev_data_getNodeZone(void);
+extern uint8_t vscp_dev_data_getNodeZone(void);
 
 /**
  * This function returns the node sub zone.
  *
  * @return Node sub zone
  */
-extern uint8_t  vscp_dev_data_getNodeSubZone(void);
+extern uint8_t vscp_dev_data_getNodeSubZone(void);
 
 /**
  * This function returns one byte of the manufacturer device id at the given
@@ -156,7 +153,7 @@ extern uint8_t  vscp_dev_data_getNodeSubZone(void);
  * @param[in]   index   Index of the manufacturer device id [0..3]
  * @return  Manufacturer device id byte @see index
  */
-extern uint8_t  vscp_dev_data_getManufacturerDevId(uint8_t index);
+extern uint8_t vscp_dev_data_getManufacturerDevId(uint8_t index);
 
 /**
  * This function returns one byte of the manufacturer sub device id at the given
@@ -165,7 +162,7 @@ extern uint8_t  vscp_dev_data_getManufacturerDevId(uint8_t index);
  * @param[in]   index   Index of the manufacturer sub device id [0..3]
  * @return  Manufacturer sub device id byte @see index
  */
-extern uint8_t  vscp_dev_data_getManufacturerSubDevId(uint8_t index);
+extern uint8_t vscp_dev_data_getManufacturerSubDevId(uint8_t index);
 
 /**
  * This function returns one byte of the MDF URL, which is selected by the index.
@@ -173,28 +170,28 @@ extern uint8_t  vscp_dev_data_getManufacturerSubDevId(uint8_t index);
  * @param[in]   index   Index in the MDF URL
  * @return  MDF URL byte
  */
-extern uint8_t  vscp_dev_data_getMdfUrl(uint8_t index);
+extern uint8_t vscp_dev_data_getMdfUrl(uint8_t index);
 
 /**
  * This function returns the firmware version major number.
  *
  * @return  Firmware version major number
  */
-extern uint8_t  vscp_dev_data_getFirmwareVersionMajor(void);
+extern uint8_t vscp_dev_data_getFirmwareVersionMajor(void);
 
 /**
  * This function returns the firmware version minor number.
  *
  * @return  Firmware version minor number
  */
-extern uint8_t  vscp_dev_data_getFirmwareVersionMinor(void);
+extern uint8_t vscp_dev_data_getFirmwareVersionMinor(void);
 
 /**
  * This function returns the firmware version sub minor number.
  *
  * @return  Firmware version sub minor number
  */
-extern uint8_t  vscp_dev_data_getFirmwareVersionSubMinor(void);
+extern uint8_t vscp_dev_data_getFirmwareVersionSubMinor(void);
 
 /**
  * This function returns one byte of the standard device family code at the
@@ -204,7 +201,7 @@ extern uint8_t  vscp_dev_data_getFirmwareVersionSubMinor(void);
  * @param[in]   index   Index
  * @return  Standard device family code byte @see index
  */
-extern uint8_t  vscp_dev_data_getStdDevFamilyCode(uint8_t index);
+extern uint8_t vscp_dev_data_getStdDevFamilyCode(uint8_t index);
 
 /**
  * This function returns one byte of the standard device type at the
@@ -214,7 +211,7 @@ extern uint8_t  vscp_dev_data_getStdDevFamilyCode(uint8_t index);
  * @param[in]   index   Index
  * @return  Standard device family code byte @see index
  */
-extern uint8_t  vscp_dev_data_getStdDevType(uint8_t index);
+extern uint8_t vscp_dev_data_getStdDevType(uint8_t index);
 
 /**
  * Get the firmware device code.
@@ -222,9 +219,9 @@ extern uint8_t  vscp_dev_data_getStdDevType(uint8_t index);
  * another so that the correct firmware can be loaded to a module. Typically a
  * board have different firmware codes here for different microprocessors used
  * as reversions of the board is shipped over time.
- * 
+ *
  * Return 0 if not used.
- * 
+ *
  * @return Firmware device code
  */
 extern uint32_t vscp_dev_data_getFirmwareDeviceCode(void);
@@ -233,6 +230,6 @@ extern uint32_t vscp_dev_data_getFirmwareDeviceCode(void);
 }
 #endif
 
-#endif  /* __VSCP_DEV_DATA_H__ */
+#endif /* __VSCP_DEV_DATA_H__ */
 
 /** @} */

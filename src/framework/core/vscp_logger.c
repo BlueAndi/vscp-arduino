@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -46,7 +46,7 @@
 #include "vscp_type_log.h"
 #include "vscp_ps.h"
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOGGER )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_LOGGER)
 
 /*******************************************************************************
     COMPILER SWITCHES
@@ -73,10 +73,10 @@
 *******************************************************************************/
 
 /** Logging enabled or not */
-static BOOL     vscp_logger_isEnabled   = FALSE;
+static BOOL vscp_logger_isEnabled   = FALSE;
 
 /** Current log level bitfield */
-static uint8_t  vscp_logger_logLevel    = 0;
+static uint8_t vscp_logger_logLevel = 0;
 
 /*******************************************************************************
     GLOBAL VARIABLES
@@ -135,7 +135,7 @@ extern void vscp_logger_setLogLevel(uint8_t level)
  * @param[in] msg   Message
  * @param[in] size  Message size in bytes
  */
-extern void vscp_logger_log(uint8_t id, VSCP_LOGGER_LVL level, uint8_t const * const msg, uint8_t size)
+extern void vscp_logger_log(uint8_t id, VSCP_LOGGER_LVL level, uint8_t const* const msg, uint8_t size)
 {
     if (TRUE == vscp_logger_isEnabled)
     {
@@ -171,7 +171,7 @@ extern void vscp_logger_logUInt32(uint8_t id, VSCP_LOGGER_LVL level, uint32_t va
  *
  * @param[in] msg   Received event message
  */
-extern void vscp_logger_handleEvent(vscp_RxMessage const * const msg)
+extern void vscp_logger_handleEvent(vscp_RxMessage const* const msg)
 {
     if (NULL == msg)
     {
@@ -220,7 +220,7 @@ extern void vscp_logger_handleEvent(vscp_RxMessage const * const msg)
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOGGER ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_LOGGER ) */
 
 /**
  * Message for Log. Several frames have to be sent for a event that take up more the
@@ -236,13 +236,13 @@ extern void vscp_logger_handleEvent(vscp_RxMessage const * const msg)
  * @retval TRUE  Event successful sent
  *
  */
-extern BOOL vscp_logger_sendLogEvent(uint8_t id, uint8_t level, uint8_t const * const msg, uint8_t size)
+extern BOOL vscp_logger_sendLogEvent(uint8_t id, uint8_t level, uint8_t const* const msg, uint8_t size)
 {
-    vscp_TxMessage  txMsg;
-    uint8_t         index       = 0;
-    uint8_t         eventIndex  = 0;
-    uint8_t         msgIndex    = 0;
-    BOOL            status      = FALSE;
+    vscp_TxMessage txMsg;
+    uint8_t        index      = 0;
+    uint8_t        eventIndex = 0;
+    uint8_t        msgIndex   = 0;
+    BOOL           status     = FALSE;
 
     vscp_core_prepareTxMessage(&txMsg, VSCP_CLASS_L1_LOG, VSCP_TYPE_LOG_MESSAGE, VSCP_PRIORITY_3_NORMAL);
 
@@ -257,7 +257,7 @@ extern BOOL vscp_logger_sendLogEvent(uint8_t id, uint8_t level, uint8_t const * 
         txMsg.data[2] = eventIndex;
 
         /* Defragment the log message */
-        for(index = 3; index < VSCP_L1_DATA_SIZE; ++index)
+        for (index = 3; index < VSCP_L1_DATA_SIZE; ++index)
         {
             if ((NULL != msg) &&
                 (0 < size))
@@ -277,7 +277,7 @@ extern BOOL vscp_logger_sendLogEvent(uint8_t id, uint8_t level, uint8_t const * 
 
         ++eventIndex;
     }
-    while((NULL != msg) && (0 < size) && (TRUE == status));
+    while ((NULL != msg) && (0 < size) && (TRUE == status));
 
     return status;
 }

@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -68,8 +68,7 @@ This module contains VSCP support functionality, which is used by the core.
 #include "../core/vscp_dev_data_config.h"
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /*******************************************************************************
@@ -114,29 +113,29 @@ extern void vscp_portable_restoreFactoryDefaultSettings(void);
 extern void vscp_portable_setLampState(VSCP_LAMP_STATE state);
 
 /**
- * This function return the current lamp state.
+ * This function returns the current lamp state.
  *
  * @return Lamp state
  */
 extern VSCP_LAMP_STATE vscp_portable_getLampState(void);
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_IDLE_CALLOUT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_IDLE_CALLOUT)
 
 /**
  * If VSCP stops its work and enters idle state, this function will be called.
  */
 extern void vscp_portable_idleStateEntered(void);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_IDLE_CALLOUT ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_IDLE_CALLOUT ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ERROR_CALLOUT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ERROR_CALLOUT)
 
 /**
  * If VSCP stops its work and enters error state, this function will be called.
  */
 extern void vscp_portable_errorStateEntered(void);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ERROR_CALLOUT ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ERROR_CALLOUT ) */
 
 /**
  * This function requests a reset.
@@ -145,7 +144,7 @@ extern void vscp_portable_errorStateEntered(void);
  */
 extern void vscp_portable_resetRequest(void);
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_BOOT_LOADER_SUPPORTED )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_BOOT_LOADER_SUPPORTED)
 
 /**
  * This function returns the supported boot loader algorithm.
@@ -153,7 +152,7 @@ extern void vscp_portable_resetRequest(void);
  * @return  Boot loader algorithm
  * @retval  0xFF    No boot loader supported
  */
-extern uint8_t  vscp_portable_getBootLoaderAlgorithm(void);
+extern uint8_t vscp_portable_getBootLoaderAlgorithm(void);
 
 /**
  * This function requests a jump to the bootloader.
@@ -162,61 +161,69 @@ extern uint8_t  vscp_portable_getBootLoaderAlgorithm(void);
  */
 extern void vscp_portable_bootLoaderRequest(void);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_BOOT_LOADER_SUPPORTED ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_BOOT_LOADER_SUPPORTED ) */
 
 /**
  * This function provides received VSCP events, except the PROTOCOL class.
  *
  * @param[in]   msg Message
  */
-extern void vscp_portable_provideEvent(vscp_RxMessage const * const msg);
+extern void vscp_portable_provideEvent(vscp_RxMessage const* const msg);
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_PROTOCOL_EVENT_NOTIFICATION )
+/**
+ * This function reads a received VSCP message.
+ *
+ * @param[out] msg Message
+ * @return Message received or not
+ */
+extern BOOL vscp_portable_read(vscp_RxMessage* const msg);
+
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_PROTOCOL_EVENT_NOTIFICATION)
 
 /**
  * This function provides received VSCP PROTOCOL class events.
  *
  * Attention: Handling events which the core is waiting for can cause bad
  * behaviour.
- * 
+ *
  * @param[in]   msg Message
- * 
+ *
  * @return Event handled or not. If application handles event, the core won't handle it.
  * @retval FALSE    Event not handled
  * @retval TRUE     Event handled
  */
-extern BOOL vscp_portable_provideProtocolEvent(vscp_RxMessage const * const msg);
+extern BOOL vscp_portable_provideProtocolEvent(vscp_RxMessage const* const msg);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_PROTOCOL_EVENT_NOTIFICATION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_PROTOCOL_EVENT_NOTIFICATION ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_SEGMENT_TIME_CALLOUT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_SEGMENT_TIME_CALLOUT)
 
 /**
  * This function is called for every received segment master heartbeat event,
  * in case it contains a new time since epoch.
- * 
+ *
  * @param timestamp Unix timestamp
  */
 extern void vscp_portable_updateTimeSinceEpoch(uint32_t timestamp);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_SEGMENT_TIME_CALLOUT ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_SEGMENT_TIME_CALLOUT ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT)
 
 /**
  * This function returns one byte of the GUID, which is selected by the index.
  * Index 0 corresponds with the GUID LSB byte, index 15 with the GUID MSB byte.
- * 
+ *
  * Note, this function can be used to get the MCU stored GUID.
  *
  * @param[in]   index   Index in the GUID [0-15]
  * @return  GUID byte
  */
-extern uint8_t  vscp_portable_readGUID(uint8_t index);
+extern uint8_t vscp_portable_readGUID(uint8_t index);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_CUSTOM_HEARTBEAT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_CUSTOM_HEARTBEAT)
 
 /**
  * Custom node heartbeat event function implementation.
@@ -227,21 +234,12 @@ extern uint8_t  vscp_portable_readGUID(uint8_t index);
  */
 extern BOOL vscp_portable_sendNodeHeartbeatEvent();
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_CUSTOM_HEARTBEAT ) */
-
-/**
- * This function read a received VSCP message.
- * If no message is received it returns FALSE otherwise TRUE.
- *
- * @param[out]  msg Message
- * @return Message received or not
- */
-extern BOOL vscp_portable_read(vscp_RxMessage * const msg);
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_CUSTOM_HEARTBEAT ) */
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif  /* __VSCP_PORTABLE_H__ */
+#endif /* __VSCP_PORTABLE_H__ */
 
 /** @} */

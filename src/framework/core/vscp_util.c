@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -104,14 +104,14 @@ extern void vscp_util_init(void)
  *
  * @return Zone index in the message data
  */
-extern uint8_t  vscp_util_getZoneIndex(uint16_t vscpClass, uint8_t vscpType)
+extern uint8_t vscp_util_getZoneIndex(uint16_t vscpClass, uint8_t vscpType)
 {
-    uint8_t zoneIndex   = 0xFF;
+    uint8_t zoneIndex = 0xFF;
 
     /* In general every type 0, independent from class, has no zone information. */
     if (0 < vscpType)
     {
-        switch(vscpClass)
+        switch (vscpClass)
         {
         case VSCP_CLASS_L1_ALARM:
             /*@fallthrough@*/
@@ -147,10 +147,8 @@ extern uint8_t  vscp_util_getZoneIndex(uint16_t vscpClass, uint8_t vscpType)
 
         case VSCP_CLASS_L1_CONTROL:
             if ((VSCP_TYPE_CONTROL_DEACTIVATE >= vscpType) ||
-                (
-                    (VSCP_TYPE_CONTROL_DIM_LAMPS <= vscpType) &&
-                    (VSCP_TYPE_CONTROL_STREAM_DATA != vscpType)
-                ))
+                ((VSCP_TYPE_CONTROL_DIM_LAMPS <= vscpType) &&
+                    (VSCP_TYPE_CONTROL_STREAM_DATA != vscpType)))
             {
                 zoneIndex = 1;
             }
@@ -213,7 +211,7 @@ extern uint8_t  vscp_util_getZoneIndex(uint16_t vscpClass, uint8_t vscpType)
  * @param[in]       size        Storage size in byte
  * @param[in]       elemSize    Size of a single element in byte
  */
-extern void vscp_util_cyclicBufferInit(vscp_util_CyclicBuffer * const cbuffer, void * const storage, uint8_t size, uint8_t elemSize)
+extern void vscp_util_cyclicBufferInit(vscp_util_CyclicBuffer* const cbuffer, void* const storage, uint8_t size, uint8_t elemSize)
 {
     if (NULL != cbuffer)
     {
@@ -235,34 +233,34 @@ extern void vscp_util_cyclicBufferInit(vscp_util_CyclicBuffer * const cbuffer, v
  * @param[in]       maxNum      Max. number of elements to read
  * @return Number of read elements
  */
-extern uint8_t vscp_util_cyclicBufferRead(vscp_util_CyclicBuffer * const cbuffer, void * const elem, uint8_t maxNum)
+extern uint8_t vscp_util_cyclicBufferRead(vscp_util_CyclicBuffer* const cbuffer, void* const elem, uint8_t maxNum)
 {
-    uint8_t read    = 0;
+    uint8_t read = 0;
 
     if ((NULL != cbuffer) &&
         (NULL != elem) &&
         (0 < maxNum))
     {
-        uint8_t *src    = &((uint8_t*)cbuffer->storage)[cbuffer->readIndex * cbuffer->elemSize];
-        uint8_t *dst    = &((uint8_t*)elem)[0];
+        uint8_t* src = &((uint8_t*)cbuffer->storage)[cbuffer->readIndex * cbuffer->elemSize];
+        uint8_t* dst = &((uint8_t*)elem)[0];
 
         /* Any element in the cyclic buffer empty?
          * And given buffer not full?
          */
-        while((cbuffer->readIndex != cbuffer->writeIndex) && (maxNum > read))
+        while ((cbuffer->readIndex != cbuffer->writeIndex) && (maxNum > read))
         {
-            uint8_t index           = 0;
-            uint8_t nextReadIndex   = (cbuffer->readIndex + 1) % cbuffer->num;
+            uint8_t index         = 0;
+            uint8_t nextReadIndex = (cbuffer->readIndex + 1) % cbuffer->num;
 
             /* Copy a single element */
-            for(index = 0; index < cbuffer->elemSize; ++index)
+            for (index = 0; index < cbuffer->elemSize; ++index)
             {
                 dst[index] = src[index];
             }
 
-            cbuffer->readIndex  = nextReadIndex;
-            src                 = &src[cbuffer->elemSize];
-            dst                 = &dst[cbuffer->elemSize];
+            cbuffer->readIndex = nextReadIndex;
+            src                = &src[cbuffer->elemSize];
+            dst                = &dst[cbuffer->elemSize];
             ++read;
         }
     }
@@ -278,27 +276,27 @@ extern uint8_t vscp_util_cyclicBufferRead(vscp_util_CyclicBuffer * const cbuffer
  * @param[in]       maxNum      Max. number of elements to write
  * @return Number of written elements
  */
-extern uint8_t vscp_util_cyclicBufferWrite(vscp_util_CyclicBuffer * const cbuffer, void const * const elem, uint8_t maxNum)
+extern uint8_t vscp_util_cyclicBufferWrite(vscp_util_CyclicBuffer* const cbuffer, void const* const elem, uint8_t maxNum)
 {
-    uint8_t written         = 0;
+    uint8_t written = 0;
 
     if ((NULL != cbuffer) &&
         (NULL != elem) &&
         (0 < maxNum))
     {
-        uint8_t nextWriteIndex   = (cbuffer->writeIndex + 1) % cbuffer->num;
-        uint8_t *src            = &((uint8_t*)elem)[0];
-        uint8_t *dst            = &((uint8_t*)cbuffer->storage)[cbuffer->writeIndex * cbuffer->elemSize];
+        uint8_t  nextWriteIndex = (cbuffer->writeIndex + 1) % cbuffer->num;
+        uint8_t* src            = &((uint8_t*)elem)[0];
+        uint8_t* dst            = &((uint8_t*)cbuffer->storage)[cbuffer->writeIndex * cbuffer->elemSize];
 
         /* Cyclic buffer not full?
          * Any element in the given buffer?
          */
-        while((cbuffer->readIndex != nextWriteIndex) && (maxNum > written))
+        while ((cbuffer->readIndex != nextWriteIndex) && (maxNum > written))
         {
-            uint8_t index   = 0;
+            uint8_t index = 0;
 
             /* Copy a single element */
-            for(index = 0; index < cbuffer->elemSize; ++index)
+            for (index = 0; index < cbuffer->elemSize; ++index)
             {
                 dst[index] = src[index];
             }

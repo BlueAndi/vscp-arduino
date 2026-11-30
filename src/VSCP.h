@@ -1,19 +1,19 @@
 /* The MIT License (MIT)
- * 
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ *
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
- * 
+ *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- * 
+ *
  * The above copyright notice and this permission notice shall be included in all
  * copies or substantial portions of the Software.
- * 
+ *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -21,7 +21,7 @@
  * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
- * 
+ *
  */
 
 /*******************************************************************************
@@ -54,9 +54,9 @@ This module provides a C++ wrapper for the VSCP framework.
 *******************************************************************************/
 #if (100 <= ARDUINO)
 #include "Arduino.h"
-#else   /* (100 > ARDUINO) */
+#else /* (100 > ARDUINO) */
 #include "WProgram.h"
-#endif  /* (100 > ARDUINO) */
+#endif /* (100 > ARDUINO) */
 
 #include "DigInDebounce.h"
 #include "SwTimer.h"
@@ -79,8 +79,7 @@ This module provides a C++ wrapper for the VSCP framework.
 #include "framework/core/vscp_type_weather_forecast.h"
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /*******************************************************************************
@@ -108,13 +107,13 @@ class VSCP
 public:
 
     /** This type defines the transport receive function. */
-    typedef bool (*TpRead)(vscp_RxMessage * const rxMsg);
-    
+    typedef bool (*TpRead)(vscp_RxMessage* const rxMsg);
+
     /** This type defines the transport transmit function. */
-    typedef bool (*TpWrite)(vscp_TxMessage const * const txMsg);
-    
+    typedef bool (*TpWrite)(vscp_TxMessage const* const txMsg);
+
     /** This type defines the action execution function. */
-    typedef void (*ExecuteAction)(unsigned char action, unsigned char par, vscp_RxMessage const * const msg);
+    typedef void (*ExecuteAction)(unsigned char action, unsigned char par, vscp_RxMessage const* const msg);
 
     /**
      * Create a VSCP framework instance.
@@ -125,7 +124,7 @@ public:
      * Destroys a VSCP framework instance.
      */
     ~VSCP();
-    
+
     /**
      * Initializes a VSCP framework instance.
      *
@@ -147,7 +146,7 @@ public:
         TpRead          tpReadFunc,
         TpWrite         tpWriteFunc,
         ExecuteAction   actionExecFunc);
-    
+
     /**
      * This method restores VSCP default values for
      * - all registers,
@@ -195,7 +194,7 @@ public:
      * @retval  true    In active state
      */
     bool isActive(void);
-    
+
     /**
      * Prepares a transmit message, before it is used.
      *
@@ -225,7 +224,7 @@ public:
      * @retval TRUE     Event successful sent.
      */
     bool write(const vscp_TxMessage& txMessage);
-    
+
     /**
      * This method reads a VSCP message.
      * If no message is available it returns false otherwise true.
@@ -234,30 +233,30 @@ public:
      * @return Anything read or not
      */
     bool read(vscp_RxMessage& msg);
-    
+
 private:
 
     /* Never copy the VSCP framework */
     VSCP(const VSCP& vscp);
 
     /* Never copy the VSCP framework */
-    VSCP& operator=(const VSCP& vscp);
-    
-    bool                mIsInitialized;         /**< Is framework initialized or not */
-    
-    int                 mStatusLampPin;         /**< Status lamp pin */
-    int                 mInitButtonPin;         /**< Segment initialization button pin */
-    DigInDebounce       mInitButton;            /**< Debounced init button state */
-    int                 mLastInitButtonState;   /**< Last init button state */
-        
-    VSCP_LAMP_STATE     mStatusLampState;       /**< Current state of the status lamp */
-    const unsigned int  mStatusLampFastPeriod;  /**< Fast status lamp blinking periode in ms */
-    const unsigned int  mStatusLampSlowPeriod;  /**< Slow status lamp blinking periode in ms */
-    SwTimer             mStatusLampTimer;       /**< Status lamp timer used for blinking */
-    
-    const unsigned int  mVSCPTimerPeriod;       /**< VSCP timer period in ms */
-    SwTimer             mVSCPTimer;             /**< VSCP timer */
-        
+    VSCP&              operator=(const VSCP& vscp);
+
+    bool               mIsInitialized; /**< Is framework initialized or not */
+
+    int                mStatusLampPin;       /**< Status lamp pin */
+    int                mInitButtonPin;       /**< Segment initialization button pin */
+    DigInDebounce      mInitButton;          /**< Debounced init button state */
+    int                mLastInitButtonState; /**< Last init button state */
+
+    VSCP_LAMP_STATE    mStatusLampState;      /**< Current state of the status lamp */
+    const unsigned int mStatusLampFastPeriod; /**< Fast status lamp blinking periode in ms */
+    const unsigned int mStatusLampSlowPeriod; /**< Slow status lamp blinking periode in ms */
+    SwTimer            mStatusLampTimer;      /**< Status lamp timer used for blinking */
+
+    const unsigned int mVSCPTimerPeriod; /**< VSCP timer period in ms */
+    SwTimer            mVSCPTimer;       /**< VSCP timer */
+
     /**
      * Process the status lamp.
      */
@@ -276,6 +275,6 @@ private:
 }
 #endif
 
-#endif  /* __VSCP_H__ */
+#endif /* __VSCP_H__ */
 
 /** @} */
