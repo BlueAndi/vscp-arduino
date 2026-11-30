@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -60,8 +60,7 @@ This module implements the VSCP timers.
 #include "../core/vscp_types.h"
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /*******************************************************************************
@@ -73,7 +72,7 @@ extern "C"
 *******************************************************************************/
 
 /** Invalid timer id */
-#define VSCP_TIMER_ID_INVALID   (0xFF)
+#define VSCP_TIMER_ID_INVALID (0xFF)
 
 /*******************************************************************************
     MACROS
@@ -103,7 +102,7 @@ extern void vscp_timer_init(void);
  * @retval  255     No timer resource available
  * @retval  0-254   Valid timer id
  */
-extern uint8_t  vscp_timer_create(void);
+extern uint8_t vscp_timer_create(void);
 
 /**
  * This function starts the timer of the given id.
@@ -142,6 +141,6 @@ extern void vscp_timer_process(uint16_t period);
 }
 #endif
 
-#endif  /* __VSCP_TIMER_H__ */
+#endif /* __VSCP_TIMER_H__ */
 
 /** @} */

@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -48,7 +48,7 @@
 
 #include <stddef.h>
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM)
 
 /*******************************************************************************
     COMPILER SWITCHES
@@ -58,33 +58,33 @@
     CONSTANTS
 *******************************************************************************/
 
-#if VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION )
+#if VSCP_CONFIG_BASE_IS_DISABLED(VSCP_CONFIG_ENABLE_DM_EXTENSION)
 
 /** Number of decision matrix rows */
-#define VSCP_DM_ROWS                    VSCP_CONFIG_DM_ROWS
+#define VSCP_DM_ROWS VSCP_CONFIG_DM_ROWS
 
-#else   /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
+#else /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
 
 /** Number of decision matrix rows (standard + extension) */
-#define VSCP_DM_ROWS                    (2 * VSCP_CONFIG_DM_ROWS)
+#define VSCP_DM_ROWS (2 * VSCP_CONFIG_DM_ROWS)
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_DM_PAGED_FEATURE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_DM_PAGED_FEATURE)
 
 /** Address of the decision matrix byte index, if paged feature is enabled. */
-#define VSCP_DM_PAGED_INDEX             (0x7E)
+#define VSCP_DM_PAGED_INDEX (0x7E)
 
 /** Address of the decision matrix value, if paged feature is enabled. */
-#define VSCP_DM_PAGED_VALUE             (0x7F)
+#define VSCP_DM_PAGED_VALUE (0x7F)
 
 /** Decision matrix location: Page */
-#define VSCP_DM_START_PAGE              0
+#define VSCP_DM_START_PAGE 0
 
 /** Decision matrix location: Offset in the page */
-#define VSCP_DM_START_OFFSET            VSCP_DM_PAGED_INDEX
+#define VSCP_DM_START_OFFSET VSCP_DM_PAGED_INDEX
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_EXTENSION)
 
 /* If the decision matrix extension and the special paged feature are enabled, the
  * number of rows is limited to (128 / 8). Because the special paged feature is used
@@ -92,34 +92,34 @@
  */
 VSCP_UTIL_COMPILE_TIME_ASSERT(VSCP_CONFIG_DM_ROWS > (128 / sizeof(vscp_dm_MatrixRow)))
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
 
 /** Decision matrix location: Page */
-#define VSCP_DM_START_PAGE              VSCP_CONFIG_DM_PAGE
+#define VSCP_DM_START_PAGE VSCP_CONFIG_DM_PAGE
 
 /** Decision matrix location: Offset in the page */
-#define VSCP_DM_START_OFFSET            VSCP_CONFIG_DM_OFFSET
+#define VSCP_DM_START_OFFSET VSCP_CONFIG_DM_OFFSET
 
 /** Maximum number of rows per page. */
-#define VSCP_DM_MAX_ROWS_PER_PAGE       ((uint8_t)(((uint16_t)256) / sizeof(vscp_dm_MatrixRow)))
+#define VSCP_DM_MAX_ROWS_PER_PAGE ((uint8_t)(((uint16_t)256) / sizeof(vscp_dm_MatrixRow)))
 
 /** Number of pages which are overspaned by the decision matrix, without considering the offset. */
-#define VSCP_DM_PAGES                   (VSCP_DM_ROWS / VSCP_DM_MAX_ROWS_PER_PAGE)
+#define VSCP_DM_PAGES (VSCP_DM_ROWS / VSCP_DM_MAX_ROWS_PER_PAGE)
 
 /** Additional page, which depends on the decision matrix offset in the first page. */
-#define VSCP_DM_ADDITIONAL_PAGE         ((255 - VSCP_DM_START_OFFSET) < ((VSCP_DM_START_PAGE + VSCP_DM_PAGES) + 1) ? 1 : 0)
+#define VSCP_DM_ADDITIONAL_PAGE ((255 - VSCP_DM_START_OFFSET) < ((VSCP_DM_START_PAGE + VSCP_DM_PAGES) + 1) ? 1 : 0)
 
 /** Last page of the decision matrix. */
-#define VSCP_DM_LAST_PAGE               (VSCP_DM_START_PAGE + VSCP_DM_PAGES + VSCP_DM_ADDITIONAL_PAGE)
+#define VSCP_DM_LAST_PAGE (VSCP_DM_START_PAGE + VSCP_DM_PAGES + VSCP_DM_ADDITIONAL_PAGE)
 
 /** Last offset in the last page of the decision matrix. */
-#define VSCP_DM_LAST_OFFSET             ((VSCP_DM_ROWS % VSCP_DM_MAX_ROWS_PER_PAGE) * sizeof(vscp_dm_MatrixRow) - 1 + (0 < VSCP_DM_ADDITIONAL_PAGE ? 255 - VSCP_DM_START_OFFSET : 0))
+#define VSCP_DM_LAST_OFFSET ((VSCP_DM_ROWS % VSCP_DM_MAX_ROWS_PER_PAGE) * sizeof(vscp_dm_MatrixRow) - 1 + (0 < VSCP_DM_ADDITIONAL_PAGE ? 255 - VSCP_DM_START_OFFSET : 0))
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_EXTENSION)
 
 /* It is important, that a decision matrix extension row has the same size, as the
  * standard decision matrix row. Otherwise the whole register read/write handling
@@ -127,7 +127,7 @@ VSCP_UTIL_COMPILE_TIME_ASSERT(VSCP_CONFIG_DM_ROWS > (128 / sizeof(vscp_dm_Matrix
  */
 VSCP_UTIL_COMPILE_TIME_ASSERT(sizeof(vscp_dm_MatrixRow) == sizeof(vscp_dm_ExtRow));
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
 
 /*******************************************************************************
     MACROS
@@ -142,40 +142,40 @@ VSCP_UTIL_COMPILE_TIME_ASSERT(sizeof(vscp_dm_MatrixRow) == sizeof(vscp_dm_ExtRow
 *******************************************************************************/
 
 static BOOL vscp_dm_isDecisionMatrixRowEnabled(uint8_t rowIndex);
-static void vscp_dm_readDecisionMatrix(vscp_dm_MatrixRow * const row, uint8_t rowIndex);
+static void vscp_dm_readDecisionMatrix(vscp_dm_MatrixRow* const row, uint8_t rowIndex);
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_EXTENSION)
 
-static void vscp_dm_readDecisionMatrixExt(vscp_dm_ExtRow * const row, uint8_t rowIndex);
+static void vscp_dm_readDecisionMatrixExt(vscp_dm_ExtRow* const row, uint8_t rowIndex);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_DM_PAGED_FEATURE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_DM_PAGED_FEATURE)
 
-static BOOL vscp_dm_isDecisionMatrixPagedFeature(uint16_t page, uint8_t addr);
-static uint8_t  vscp_dm_readRegisterPagedFeature(uint16_t page, uint8_t addr);
-static uint8_t  vscp_dm_writeRegisterPagedFeature(uint16_t page, uint8_t addr, uint8_t value);
+static BOOL    vscp_dm_isDecisionMatrixPagedFeature(uint16_t page, uint8_t addr);
+static uint8_t vscp_dm_readRegisterPagedFeature(uint16_t page, uint8_t addr);
+static uint8_t vscp_dm_writeRegisterPagedFeature(uint16_t page, uint8_t addr, uint8_t value);
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
 
-static BOOL vscp_dm_isDecisionMatrixStd(uint16_t page, uint8_t addr);
-static uint8_t  vscp_dm_readRegisterStd(uint16_t page, uint8_t addr);
-static uint8_t  vscp_dm_writeRegisterStd(uint16_t page, uint8_t addr, uint8_t value);
+static BOOL    vscp_dm_isDecisionMatrixStd(uint16_t page, uint8_t addr);
+static uint8_t vscp_dm_readRegisterStd(uint16_t page, uint8_t addr);
+static uint8_t vscp_dm_writeRegisterStd(uint16_t page, uint8_t addr, uint8_t value);
 
-static BOOL vscp_dm_calculateMatrixIndex(uint8_t* index, uint8_t* offset, uint16_t page, uint8_t addr);
+static BOOL    vscp_dm_calculateMatrixIndex(uint8_t* index, uint8_t* offset, uint16_t page, uint8_t addr);
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
 
 /*******************************************************************************
     LOCAL VARIABLES
 *******************************************************************************/
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_DM_PAGED_FEATURE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_DM_PAGED_FEATURE)
 
 /** Decision matrix byte index, if paged feature is enabled. */
-static uint8_t  vscp_dm_index       = 0;
+static uint8_t vscp_dm_index = 0;
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
 
 /*******************************************************************************
     GLOBAL VARIABLES
@@ -190,11 +190,11 @@ static uint8_t  vscp_dm_index       = 0;
  */
 extern void vscp_dm_init(void)
 {
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_DM_PAGED_FEATURE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_DM_PAGED_FEATURE)
 
-    vscp_dm_index   = 0;
+    vscp_dm_index = 0;
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
 
     return;
 }
@@ -204,26 +204,25 @@ extern void vscp_dm_init(void)
  */
 extern void vscp_dm_restoreFactoryDefaultSettings(void)
 {
-    uint16_t            index   = 0;
-    vscp_dm_MatrixRow   row     = { 0, 0, 0, 0, 0, 0, 0, 0 };
+    uint16_t          index = 0;
+    vscp_dm_MatrixRow row   = { 0, 0, 0, 0, 0, 0, 0, 0 };
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_EXTENSION)
 
-    vscp_dm_ExtRow      extRow  = { 0, 0, 0, 0, 0, 0, 0, 0 };
+    vscp_dm_ExtRow extRow = { 0, 0, 0, 0, 0, 0, 0, 0 };
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
 
     /* Clear decision matrix and decision matrix extension */
-    for(index = 0; index < VSCP_CONFIG_DM_ROWS; ++index)
+    for (index = 0; index < VSCP_CONFIG_DM_ROWS; ++index)
     {
         vscp_ps_writeDMMultiple(index, (uint8_t*)&row, sizeof(row));
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_EXTENSION)
 
         vscp_ps_writeDMExtensionMultiple(index, (uint8_t*)&extRow, sizeof(extRow));
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
-
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
     }
 
     return;
@@ -234,7 +233,7 @@ extern void vscp_dm_restoreFactoryDefaultSettings(void)
  *
  * @return  Number of rows
  */
-extern uint8_t  vscp_dm_getMatrixRows(void)
+extern uint8_t vscp_dm_getMatrixRows(void)
 {
     return VSCP_CONFIG_DM_ROWS;
 }
@@ -254,7 +253,7 @@ extern uint16_t vscp_dm_getPage(void)
  *
  * @return  Decision matrix offset
  */
-extern uint8_t  vscp_dm_getMatrixOffset(void)
+extern uint8_t vscp_dm_getMatrixOffset(void)
 {
     return VSCP_DM_START_OFFSET;
 }
@@ -271,15 +270,15 @@ extern uint8_t  vscp_dm_getMatrixOffset(void)
  */
 extern BOOL vscp_dm_isDecisionMatrix(uint16_t page, uint8_t addr)
 {
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_DM_PAGED_FEATURE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_DM_PAGED_FEATURE)
 
     return vscp_dm_isDecisionMatrixPagedFeature(page, addr);
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
 
     return vscp_dm_isDecisionMatrixStd(page, addr);
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
 }
 
 /**
@@ -289,17 +288,17 @@ extern BOOL vscp_dm_isDecisionMatrix(uint16_t page, uint8_t addr)
  * @param[in]   addr    Register address
  * @return  Register value
  */
-extern uint8_t  vscp_dm_readRegister(uint16_t page, uint8_t addr)
+extern uint8_t vscp_dm_readRegister(uint16_t page, uint8_t addr)
 {
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_DM_PAGED_FEATURE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_DM_PAGED_FEATURE)
 
     return vscp_dm_readRegisterPagedFeature(page, addr);
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
 
     return vscp_dm_readRegisterStd(page, addr);
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
 }
 
 /**
@@ -310,17 +309,17 @@ extern uint8_t  vscp_dm_readRegister(uint16_t page, uint8_t addr)
  * @param[in]   value   Value to write
  * @return  Register value
  */
-extern uint8_t  vscp_dm_writeRegister(uint16_t page, uint8_t addr, uint8_t value)
+extern uint8_t vscp_dm_writeRegister(uint16_t page, uint8_t addr, uint8_t value)
 {
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_DM_PAGED_FEATURE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_DM_PAGED_FEATURE)
 
     return vscp_dm_writeRegisterPagedFeature(page, addr, value);
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
 
     return vscp_dm_writeRegisterStd(page, addr, value);
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
 }
 
 /**
@@ -329,9 +328,9 @@ extern uint8_t  vscp_dm_writeRegister(uint16_t page, uint8_t addr, uint8_t value
  *
  * @param[in]   msg Received message via VSCP
  */
-extern void vscp_dm_executeActions(vscp_RxMessage const * const msg)
+extern void vscp_dm_executeActions(vscp_RxMessage const* const msg)
 {
-    uint8_t index   = 0;
+    uint8_t index = 0;
 
     if (NULL == msg)
     {
@@ -339,17 +338,17 @@ extern void vscp_dm_executeActions(vscp_RxMessage const * const msg)
     }
 
     /* Walk through all decision matrix rows and execute the triggered ones. */
-    for(index = 0; index < VSCP_CONFIG_DM_ROWS; ++index)
+    for (index = 0; index < VSCP_CONFIG_DM_ROWS; ++index)
     {
-        uint16_t            classMask   = 0;
-        uint16_t            classFilter = 0;
-        vscp_dm_MatrixRow   row         = { 0, 0, 0, 0, 0, 0, 0, 0 };
+        uint16_t          classMask   = 0;
+        uint16_t          classFilter = 0;
+        vscp_dm_MatrixRow row         = { 0, 0, 0, 0, 0, 0, 0, 0 };
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_EXTENSION)
 
-        vscp_dm_ExtRow      extRow      = { 0, 0, 0, 0, 0, 0, 0, 0 };
+        vscp_dm_ExtRow extRow = { 0, 0, 0, 0, 0, 0, 0, 0 };
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
 
         /* Decision matrix row disabled? */
         if (FALSE == vscp_dm_isDecisionMatrixRowEnabled(index))
@@ -360,11 +359,11 @@ extern void vscp_dm_executeActions(vscp_RxMessage const * const msg)
 
         vscp_dm_readDecisionMatrix(&row, index);
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_EXTENSION)
 
         vscp_dm_readDecisionMatrixExt(&extRow, index);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
 
         /* No action? */
         if (VSCP_DM_ACTION_NO_OPERATION == row.action)
@@ -399,21 +398,21 @@ extern void vscp_dm_executeActions(vscp_RxMessage const * const msg)
         if ((0 != (row.flags & VSCP_DM_FLAG_MATCH_ZONE)) ||
             (0 != (row.flags & VSCP_DM_FLAG_MATCH_SUB_ZONE)))
         {
-            uint8_t zoneIndex   = vscp_util_getZoneIndex(msg->vscpClass, msg->vscpType);
+            uint8_t zoneIndex = vscp_util_getZoneIndex(msg->vscpClass, msg->vscpType);
 
             if ((0 <= zoneIndex) &&
                 (VSCP_L1_DATA_SIZE > zoneIndex))
             {
-                uint8_t subZoneIndex    = zoneIndex + 1;
-                uint8_t zone            = msg->data[zoneIndex];
-                uint8_t subZone         = msg->data[subZoneIndex];
+                uint8_t subZoneIndex = zoneIndex + 1;
+                uint8_t zone         = msg->data[zoneIndex];
+                uint8_t subZone      = msg->data[subZoneIndex];
 
                 /* Zone match and event shall not apply to all zones? */
                 if ((0 != (row.flags & VSCP_DM_FLAG_MATCH_ZONE)) && (VSCP_ZONE_BROADCAST != zone))
                 {
-                    uint8_t dmZone  = vscp_dev_data_getNodeZone();
+                    uint8_t dmZone = vscp_dev_data_getNodeZone();
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_EXTENSION)
 
                     /* Is the extension enabled for this row? */
                     if (VSCP_DM_ACTION_EXTENDED_DM == row.action)
@@ -422,7 +421,7 @@ extern void vscp_dm_executeActions(vscp_RxMessage const * const msg)
                         dmZone = extRow.zone;
                     }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
 
                     /* Zone's doesn't match? */
                     if (zone != dmZone)
@@ -435,9 +434,9 @@ extern void vscp_dm_executeActions(vscp_RxMessage const * const msg)
                 /* Sub zone match and event shall not apply to all sub-zones? */
                 if ((0 != (row.flags & VSCP_DM_FLAG_MATCH_SUB_ZONE)) && (VSCP_SUBZONE_BROADCAST != subZone))
                 {
-                    uint8_t dmSubZone   = vscp_dev_data_getNodeSubZone();
+                    uint8_t dmSubZone = vscp_dev_data_getNodeSubZone();
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_EXTENSION)
 
                     /* Is the extension enabled for this row? */
                     if (VSCP_DM_ACTION_EXTENDED_DM == row.action)
@@ -446,7 +445,7 @@ extern void vscp_dm_executeActions(vscp_RxMessage const * const msg)
                         dmSubZone = extRow.subZone;
                     }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
 
                     /* Sub-zone's doesn't match? */
                     if (subZone != dmSubZone)
@@ -464,7 +463,7 @@ extern void vscp_dm_executeActions(vscp_RxMessage const * const msg)
         }
 
         /* Build class mask and filter */
-        classMask   = row.classMask;
+        classMask = row.classMask;
 
         if (0 != (row.flags & VSCP_DM_FLAG_CLASS_MASK_BIT8))
         {
@@ -494,13 +493,13 @@ extern void vscp_dm_executeActions(vscp_RxMessage const * const msg)
             continue;
         }
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_EXTENSION)
 
         /* Is the extension enabled for this row? */
         if (VSCP_DM_ACTION_EXTENDED_DM == row.action)
         {
             /* The action parameters transform to the extension flags. */
-            uint8_t extFlags    = row.actionPar;
+            uint8_t extFlags = row.actionPar;
 
             /* Compare to event parameter byte 0? */
             if (0 != (extFlags & VSCP_DM_EXTFLAG_MATCH_PAR_0))
@@ -571,12 +570,12 @@ extern void vscp_dm_executeActions(vscp_RxMessage const * const msg)
             vscp_action_execute(row.action, row.actionPar, msg);
         }
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
 
         /* Execute action */
         vscp_action_execute(row.action, row.actionPar, msg);
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
     }
 
     return;
@@ -588,15 +587,15 @@ extern void vscp_dm_executeActions(vscp_RxMessage const * const msg)
 
 /**
  * Is the decision matrix row enabled or disabled?
- * 
+ *
  * @param[in]   rowIndex    Row index
  * @return DM row is enabled (TRUE) or disabled (FALSE).
  */
 static BOOL vscp_dm_isDecisionMatrixRowEnabled(uint8_t rowIndex)
 {
-    uint16_t    start   = ((uint16_t)rowIndex) * sizeof(vscp_dm_MatrixRow);
-    uint16_t    offset  = offsetof(vscp_dm_MatrixRow, flags);
-    uint8_t     flags   = vscp_ps_readDM(start + offset);
+    uint16_t start  = ((uint16_t)rowIndex) * sizeof(vscp_dm_MatrixRow);
+    uint16_t offset = offsetof(vscp_dm_MatrixRow, flags);
+    uint8_t  flags  = vscp_ps_readDM(start + offset);
 
     return (0 == (flags & VSCP_DM_FLAG_ENABLE)) ? FALSE : TRUE;
 }
@@ -607,12 +606,12 @@ static BOOL vscp_dm_isDecisionMatrixRowEnabled(uint8_t rowIndex)
  * @param[out]  row         Pointer to the row storage
  * @param[in]   rowIndex    Row index
  */
-static void vscp_dm_readDecisionMatrix(vscp_dm_MatrixRow * const row, uint8_t rowIndex)
+static void vscp_dm_readDecisionMatrix(vscp_dm_MatrixRow* const row, uint8_t rowIndex)
 {
     if (NULL != row)
     {
-        uint16_t    start       = ((uint16_t)rowIndex) * sizeof(vscp_dm_MatrixRow);
-        uint8_t*    rowBuffer   = (uint8_t*)row;
+        uint16_t start     = ((uint16_t)rowIndex) * sizeof(vscp_dm_MatrixRow);
+        uint8_t* rowBuffer = (uint8_t*)row;
 
         vscp_ps_readDMMultiple(start, rowBuffer, sizeof(vscp_dm_MatrixRow));
     }
@@ -620,7 +619,7 @@ static void vscp_dm_readDecisionMatrix(vscp_dm_MatrixRow * const row, uint8_t ro
     return;
 }
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_EXTENSION)
 
 /**
  * This function reads a single line from the decision matrix extension.
@@ -628,12 +627,12 @@ static void vscp_dm_readDecisionMatrix(vscp_dm_MatrixRow * const row, uint8_t ro
  * @param[out]  row         Pointer to the row storage
  * @param[in]   rowIndex    Row index
  */
-static void vscp_dm_readDecisionMatrixExt(vscp_dm_ExtRow * const row, uint8_t rowIndex)
+static void vscp_dm_readDecisionMatrixExt(vscp_dm_ExtRow* const row, uint8_t rowIndex)
 {
     if (NULL != row)
     {
-        uint16_t    start       = ((uint16_t)rowIndex) * sizeof(vscp_dm_ExtRow);
-        uint8_t*    rowBuffer   = (uint8_t*)row;
+        uint16_t start     = ((uint16_t)rowIndex) * sizeof(vscp_dm_ExtRow);
+        uint8_t* rowBuffer = (uint8_t*)row;
 
         vscp_ps_readDMExtensionMultiple(start, rowBuffer, sizeof(vscp_dm_ExtRow));
     }
@@ -641,9 +640,9 @@ static void vscp_dm_readDecisionMatrixExt(vscp_dm_ExtRow * const row, uint8_t ro
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_DM_PAGED_FEATURE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_DM_PAGED_FEATURE)
 
 /**
  * This function check if the given page and address are part of the
@@ -657,7 +656,7 @@ static void vscp_dm_readDecisionMatrixExt(vscp_dm_ExtRow * const row, uint8_t ro
  */
 static inline BOOL vscp_dm_isDecisionMatrixPagedFeature(uint16_t page, uint8_t addr)
 {
-    BOOL    status  = FALSE;
+    BOOL status = FALSE;
 
     if (0 == page)
     {
@@ -678,9 +677,9 @@ static inline BOOL vscp_dm_isDecisionMatrixPagedFeature(uint16_t page, uint8_t a
  * @param[in]   addr    Register address
  * @return  Register value
  */
-static inline uint8_t  vscp_dm_readRegisterPagedFeature(uint16_t page, uint8_t addr)
+static inline uint8_t vscp_dm_readRegisterPagedFeature(uint16_t page, uint8_t addr)
 {
-    uint8_t value   = 0;
+    uint8_t value = 0;
 
     if (0 == page)
     {
@@ -690,8 +689,8 @@ static inline uint8_t  vscp_dm_readRegisterPagedFeature(uint16_t page, uint8_t a
         }
         else if (VSCP_DM_PAGED_VALUE == addr)
         {
-            uint8_t rowIndex    = vscp_dm_index / sizeof(vscp_dm_MatrixRow);
-            uint8_t rowOffset   = vscp_dm_index % sizeof(vscp_dm_MatrixRow);
+            uint8_t rowIndex  = vscp_dm_index / sizeof(vscp_dm_MatrixRow);
+            uint8_t rowOffset = vscp_dm_index % sizeof(vscp_dm_MatrixRow);
 
             /* Row out of bounds? */
             if (VSCP_DM_ROWS <= rowIndex)
@@ -700,9 +699,9 @@ static inline uint8_t  vscp_dm_readRegisterPagedFeature(uint16_t page, uint8_t a
             }
             else
             {
-                uint16_t    index   = ((uint16_t)rowIndex) * sizeof(vscp_dm_MatrixRow) + (uint16_t)rowOffset;
+                uint16_t index = ((uint16_t)rowIndex) * sizeof(vscp_dm_MatrixRow) + (uint16_t)rowOffset;
 
-                value = vscp_ps_readDM(index);
+                value          = vscp_ps_readDM(index);
             }
         }
     }
@@ -718,13 +717,13 @@ static inline uint8_t  vscp_dm_readRegisterPagedFeature(uint16_t page, uint8_t a
  * @param[in]   value   Value to write
  * @return  Register value
  */
-static inline uint8_t   vscp_dm_writeRegisterPagedFeature(uint16_t page, uint8_t addr, uint8_t value)
+static inline uint8_t vscp_dm_writeRegisterPagedFeature(uint16_t page, uint8_t addr, uint8_t value)
 {
     if (0 == page)
     {
         if (VSCP_DM_PAGED_INDEX == addr)
         {
-            uint16_t    lastIndex   = ((uint16_t)VSCP_DM_ROWS * (uint16_t)sizeof(vscp_dm_MatrixRow)) - (uint16_t)1;
+            uint16_t lastIndex = ((uint16_t)VSCP_DM_ROWS * (uint16_t)sizeof(vscp_dm_MatrixRow)) - (uint16_t)1;
 
             /* Index in range? */
             if (lastIndex >= value)
@@ -734,8 +733,8 @@ static inline uint8_t   vscp_dm_writeRegisterPagedFeature(uint16_t page, uint8_t
         }
         else if (VSCP_DM_PAGED_VALUE == addr)
         {
-            uint8_t rowIndex    = vscp_dm_index / sizeof(vscp_dm_MatrixRow);
-            uint8_t rowOffset   = vscp_dm_index % sizeof(vscp_dm_MatrixRow);
+            uint8_t rowIndex  = vscp_dm_index / sizeof(vscp_dm_MatrixRow);
+            uint8_t rowOffset = vscp_dm_index % sizeof(vscp_dm_MatrixRow);
 
             /* Row out of bounds? */
             if (VSCP_DM_ROWS <= rowIndex)
@@ -744,7 +743,7 @@ static inline uint8_t   vscp_dm_writeRegisterPagedFeature(uint16_t page, uint8_t
             }
             else
             {
-                uint16_t    index   = ((uint16_t)rowIndex) * sizeof(vscp_dm_MatrixRow) + (uint16_t)rowOffset;
+                uint16_t index = ((uint16_t)rowIndex) * sizeof(vscp_dm_MatrixRow) + (uint16_t)rowOffset;
 
                 vscp_ps_writeDM(index, value);
             }
@@ -754,7 +753,7 @@ static inline uint8_t   vscp_dm_writeRegisterPagedFeature(uint16_t page, uint8_t
     return value;
 }
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
 
 /**
  * This function check if the given page and address are part of the
@@ -768,7 +767,7 @@ static inline uint8_t   vscp_dm_writeRegisterPagedFeature(uint16_t page, uint8_t
  */
 static inline BOOL vscp_dm_isDecisionMatrixStd(uint16_t page, uint8_t addr)
 {
-    BOOL    status  = FALSE;
+    BOOL status = FALSE;
 
     /* Decision matrix is not empty? */
     if (0 < VSCP_DM_ROWS)
@@ -820,18 +819,18 @@ static inline BOOL vscp_dm_isDecisionMatrixStd(uint16_t page, uint8_t addr)
  * @param[in]   addr    Register address
  * @return  Register value
  */
-static inline uint8_t  vscp_dm_readRegisterStd(uint16_t page, uint8_t addr)
+static inline uint8_t vscp_dm_readRegisterStd(uint16_t page, uint8_t addr)
 {
-    uint8_t value       = 0;
-    uint8_t rowIndex    = 0;
-    uint8_t rowOffset   = 0;
+    uint8_t value     = 0;
+    uint8_t rowIndex  = 0;
+    uint8_t rowOffset = 0;
 
     /* Is the given page and address part of the decision matrix? */
     if (TRUE == vscp_dm_calculateMatrixIndex(&rowIndex, &rowOffset, page, addr))
     {
-        uint16_t    index   = ((uint16_t)rowIndex) * sizeof(vscp_dm_MatrixRow) + (uint16_t)rowOffset;
+        uint16_t index = ((uint16_t)rowIndex) * sizeof(vscp_dm_MatrixRow) + (uint16_t)rowOffset;
 
-        value = vscp_ps_readDM(index);
+        value          = vscp_ps_readDM(index);
     }
 
     return value;
@@ -845,18 +844,18 @@ static inline uint8_t  vscp_dm_readRegisterStd(uint16_t page, uint8_t addr)
  * @param[in]   value   Value to write
  * @return  Register value
  */
-static inline uint8_t   vscp_dm_writeRegisterStd(uint16_t page, uint8_t addr, uint8_t value)
+static inline uint8_t vscp_dm_writeRegisterStd(uint16_t page, uint8_t addr, uint8_t value)
 {
-    uint8_t rowIndex    = 0;
-    uint8_t rowOffset   = 0;
+    uint8_t rowIndex  = 0;
+    uint8_t rowOffset = 0;
 
     /* Is the given page and address part of the decision matrix? */
     if (TRUE == vscp_dm_calculateMatrixIndex(&rowIndex, &rowOffset, page, addr))
     {
-        uint16_t    index   = ((uint16_t)rowIndex) * sizeof(vscp_dm_MatrixRow) + (uint16_t)rowOffset;
+        uint16_t index = ((uint16_t)rowIndex) * sizeof(vscp_dm_MatrixRow) + (uint16_t)rowOffset;
 
         vscp_ps_writeDM(index, value);
-        
+
         /* Read value back */
         value = vscp_ps_readDM(index);
     }
@@ -878,7 +877,7 @@ static inline uint8_t   vscp_dm_writeRegisterStd(uint16_t page, uint8_t addr, ui
  */
 static BOOL vscp_dm_calculateMatrixIndex(uint8_t* index, uint8_t* offset, uint16_t page, uint8_t addr)
 {
-    BOOL    status  = FALSE;
+    BOOL status = FALSE;
 
     if ((NULL != index) &&
         (NULL != offset))
@@ -888,10 +887,10 @@ static BOOL vscp_dm_calculateMatrixIndex(uint8_t* index, uint8_t* offset, uint16
 
         if (TRUE == vscp_dm_isDecisionMatrix(page, addr))
         {
-            uint16_t    byteIndex   = 0;
+            uint16_t byteIndex  = 0;
 
-            byteIndex  = page - VSCP_DM_START_PAGE;
-            byteIndex *= sizeof(vscp_dm_MatrixRow);
+            byteIndex           = page - VSCP_DM_START_PAGE;
+            byteIndex          *= sizeof(vscp_dm_MatrixRow);
 
             if (VSCP_DM_START_PAGE == page)
             {
@@ -906,13 +905,13 @@ static BOOL vscp_dm_calculateMatrixIndex(uint8_t* index, uint8_t* offset, uint16
             *index  = (uint8_t)(byteIndex / sizeof(vscp_dm_MatrixRow));
             *offset = (uint8_t)(byteIndex % sizeof(vscp_dm_MatrixRow));
 
-            status = TRUE;
+            status  = TRUE;
         }
     }
 
     return status;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_CONFIG_DM_PAGED_FEATURE ) */
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) */

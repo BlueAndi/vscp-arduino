@@ -1,19 +1,19 @@
 /* The MIT License (MIT)
- * 
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ *
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
- * 
+ *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- * 
+ *
  * The above copyright notice and this permission notice shall be included in all
  * copies or substantial portions of the Software.
- * 
+ *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -21,7 +21,7 @@
  * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
- * 
+ *
  */
 
 /*******************************************************************************
@@ -60,13 +60,12 @@ $Date: 2015-01-05 20:23:52 +0100 (Mo, 05 Jan 2015) $
 *******************************************************************************/
 #if (100 <= ARDUINO)
 #include "Arduino.h"
-#else   /* (100 > ARDUINO) */
+#else /* (100 > ARDUINO) */
 #include "WProgram.h"
-#endif  /* (100 > ARDUINO) */
+#endif /* (100 > ARDUINO) */
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /*******************************************************************************
@@ -100,12 +99,12 @@ public:
         mTimerTicksPrev(0)
     {
     }
-    
+
     /** Destroy a software timer instance. */
     ~SwTimer()
     {
     }
-    
+
     /**
      * Starts a software timer.
      *
@@ -114,13 +113,13 @@ public:
      */
     void start(unsigned int timeout, bool manualRestart = false)
     {
-        mIsManualRestart    = manualRestart;
-        mTimeout            = timeout;
-        mValue              = mTimeout;
-        mTimerTicksPrev     = millis();
+        mIsManualRestart = manualRestart;
+        mTimeout         = timeout;
+        mValue           = mTimeout;
+        mTimerTicksPrev  = millis();
         return;
     }
-    
+
     /**
      * Returns the timer timeout state.
      *
@@ -130,22 +129,22 @@ public:
      */
     bool isTimeout(void)
     {
-        bool    state   = false;
-    
+        bool state = false;
+
         if (0 == mValue)
         {
             state = true;
-            
+
             /* Restart timer now? */
             if (false == mIsManualRestart)
             {
                 restart();
             }
         }
-        
+
         return state;
     }
-    
+
     /**
      * Restarts the timer.
      */
@@ -162,9 +161,9 @@ public:
     {
         if (0 < mValue)
         {
-            unsigned long   timerTicks  = millis();
-            unsigned long   diff        = 0;
-            
+            unsigned long timerTicks = millis();
+            unsigned long diff       = 0;
+
             /* Timer overflow detected? */
             if (timerTicks < mTimerTicksPrev)
             {
@@ -175,7 +174,7 @@ public:
             {
                 diff = timerTicks - mTimerTicksPrev;
             }
-            
+
             if (diff < mValue)
             {
                 mValue -= diff;
@@ -184,20 +183,19 @@ public:
             {
                 mValue = 0;
             }
-                        
+
             mTimerTicksPrev = timerTicks;
         }
-    
+
         return;
     }
-    
+
 private:
 
-    bool            mIsManualRestart;   /**< Restart manual flag */
-    unsigned int    mTimeout;           /**< Timeout value in ms */
-    unsigned int    mValue;             /**< Current value in ms */
-    unsigned long   mTimerTicksPrev;    /**< Previous timer ticks for overflow detection. */
-    
+    bool          mIsManualRestart; /**< Restart manual flag */
+    unsigned int  mTimeout;         /**< Timeout value in ms */
+    unsigned int  mValue;           /**< Current value in ms */
+    unsigned long mTimerTicksPrev;  /**< Previous timer ticks for overflow detection. */
 };
 
 /*******************************************************************************
@@ -212,6 +210,6 @@ private:
 }
 #endif
 
-#endif  /* __SWTIMER_H__ */
+#endif /* __SWTIMER_H__ */
 
 /** @} */

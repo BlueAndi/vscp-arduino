@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -55,8 +55,7 @@ This module contains the access to the application specific registers.
 #include <stdint.h>
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /*******************************************************************************
@@ -101,7 +100,7 @@ extern void vscp_app_reg_restoreFactoryDefaultSettings(void);
  * @return  Pages used
  * @retval  0   More than 255 pages are used.
  */
-extern uint8_t  vscp_app_reg_getPagesUsed(void);
+extern uint8_t vscp_app_reg_getPagesUsed(void);
 
 /**
  * This function reads a application specific register and returns the value.
@@ -110,7 +109,7 @@ extern uint8_t  vscp_app_reg_getPagesUsed(void);
  * @param[in]   addr    Register address
  * @return  Register value
  */
-extern uint8_t  vscp_app_reg_readRegister(uint16_t page, uint8_t addr);
+extern uint8_t vscp_app_reg_readRegister(uint16_t page, uint8_t addr);
 
 /**
  * This function writes a value to an application specific register.
@@ -120,12 +119,12 @@ extern uint8_t  vscp_app_reg_readRegister(uint16_t page, uint8_t addr);
  * @param[in]   value   Value to write
  * @return  Register value
  */
-extern uint8_t  vscp_app_reg_writeRegister(uint16_t page, uint8_t addr, uint8_t value);
+extern uint8_t vscp_app_reg_writeRegister(uint16_t page, uint8_t addr, uint8_t value);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif  /* __VSCP_APP_REG_H__ */
+#endif /* __VSCP_APP_REG_H__ */
 
 /** @} */

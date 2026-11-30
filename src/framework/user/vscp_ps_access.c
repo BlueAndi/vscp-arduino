@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -41,8 +41,8 @@
     INCLUDES
 *******************************************************************************/
 #include "vscp_ps_access.h"
-#include "avr/eeprom.h"
 
+#include <avr/eeprom.h>
 #include <stdlib.h>
 
 /*******************************************************************************
@@ -95,9 +95,9 @@ extern void vscp_ps_access_init(void)
  * @param[in]   addr    Address in persistent memory
  * @return  Value
  */
-extern uint8_t  vscp_ps_access_read8(uint16_t addr)
+extern uint8_t vscp_ps_access_read8(uint16_t addr)
 {
-    return eeprom_read_byte((const uint8_t*)addr);
+    return eeprom_read_byte((const uint8_t*)(uintptr_t)addr);
 }
 
 /**
@@ -108,7 +108,7 @@ extern uint8_t  vscp_ps_access_read8(uint16_t addr)
  */
 extern void vscp_ps_access_write8(uint16_t addr, uint8_t value)
 {
-    eeprom_write_byte((uint8_t*)addr, value);
+    eeprom_write_byte((uint8_t*)(uintptr_t)addr, value);
 
     return;
 }
@@ -128,9 +128,9 @@ extern void vscp_ps_access_readMultiple(uint16_t addr, uint8_t* const buffer, ui
     if ((NULL != buffer) &&
         (0 < size))
     {
-        uint8_t index   = 0;
+        uint8_t index = 0;
 
-        for(index = 0; index < size; ++index)
+        for (index = 0; index < size; ++index)
         {
             buffer[index] = vscp_ps_access_read8(addr + index);
         }
@@ -154,9 +154,9 @@ extern void vscp_ps_access_writeMultiple(uint16_t addr, const uint8_t* const buf
     if ((NULL != buffer) &&
         (0 < size))
     {
-        uint8_t index   = 0;
+        uint8_t index = 0;
 
-        for(index = 0; index < size; ++index)
+        for (index = 0; index < size; ++index)
         {
             vscp_ps_access_write8(addr + index, buffer[index]);
         }

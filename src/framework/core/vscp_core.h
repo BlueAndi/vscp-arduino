@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -77,8 +77,7 @@ This module contains the core functionality of VSCP.
 #include "vscp_types.h"
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /*******************************************************************************
@@ -90,19 +89,19 @@ extern "C"
 *******************************************************************************/
 
 /** VSCP specification major version number, the framework is compliant to. */
-#define VSCP_CORE_VERSION_MAJOR     (1)
+#define VSCP_CORE_VERSION_MAJOR (1)
 
 /** VSCP specification minor version number, the framework is compliant to. */
-#define VSCP_CORE_VERSION_MINOR     (15)
+#define VSCP_CORE_VERSION_MINOR (24)
 
 /** VSCP specification sub-minor version number, the framework is compliant to. */
-#define VSCP_CORE_VERSION_SUB_MINOR (10)
+#define VSCP_CORE_VERSION_SUB_MINOR (0)
 
 /** VSCP specification version string, the framework is compliant to. */
-#define VSCP_CORE_VERSION_STR       "v1.15.10"
+#define VSCP_CORE_VERSION_STR "v1.24.0"
 
 /** VSCP framework version string */
-#define VSCP_CORE_FRAMEWORK_VERSION "v2.3.0"
+#define VSCP_CORE_FRAMEWORK_VERSION "v2.4.0"
 
 /*******************************************************************************
     MACROS
@@ -115,8 +114,8 @@ extern "C"
 /** VSCP function return values. */
 typedef enum
 {
-    VSCP_CORE_RET_OK = 0,   /**< Successful */
-    VSCP_CORE_RET_ERROR     /**< Failed */
+    VSCP_CORE_RET_OK = 0, /**< Successful */
+    VSCP_CORE_RET_ERROR   /**< Failed */
 
 } VSCP_CORE_RET;
 
@@ -162,7 +161,7 @@ extern BOOL vscp_core_process(void);
  *
  * @return  Nickname id
  */
-extern uint8_t  vscp_core_readNicknameId(void);
+extern uint8_t vscp_core_readNicknameId(void);
 
 /**
  * This function starts the node segment initialization.
@@ -222,7 +221,7 @@ extern void vscp_core_setTimeSinceEpoch(uint32_t timestamp);
  * @param[in]       vscpType    Transmit message VSCP type
  * @param[in]       priority    Transmit message priority
  */
-extern void vscp_core_prepareTxMessage(vscp_TxMessage * const txMessage, uint16_t vscpClass, uint8_t vscpType, VSCP_PRIORITY priority);
+extern void vscp_core_prepareTxMessage(vscp_TxMessage* const txMessage, uint16_t vscpClass, uint8_t vscpType, VSCP_PRIORITY priority);
 
 /**
  * Send a event to the communication bus. Don't forget to prepare your transmit
@@ -234,9 +233,9 @@ extern void vscp_core_prepareTxMessage(vscp_TxMessage * const txMessage, uint16_
  * @retval FALSE    Failed to send the event.
  * @retval TRUE     Event successful sent.
  */
-extern BOOL vscp_core_sendEvent(vscp_TxMessage const * const txMessage);
+extern BOOL vscp_core_sendEvent(vscp_TxMessage const* const txMessage);
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_NODE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_HEARTBEAT_NODE)
 
 /**
  * Enable or disable the node heartbeat.
@@ -245,12 +244,12 @@ extern BOOL vscp_core_sendEvent(vscp_TxMessage const * const txMessage);
  */
 extern void vscp_core_enableHeartbeat(BOOL enableIt);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_NODE ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_HEARTBEAT_NODE ) */
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif  /* __VSCP_CORE_H__ */
+#endif /* __VSCP_CORE_H__ */
 
 /** @} */

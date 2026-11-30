@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -80,11 +80,10 @@ This module handles the decision matrix of the node.
 #include "vscp_util.h"
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM)
 
 /*******************************************************************************
     COMPILER SWITCHES
@@ -95,20 +94,20 @@ extern "C"
 *******************************************************************************/
 
 /** Decision matrix (standard or extension) row size in bytes */
-#define VSCP_DM_ROW_SIZE            8
+#define VSCP_DM_ROW_SIZE 8
 
 /** Action: No operation */
 #define VSCP_DM_ACTION_NO_OPERATION (0x00)
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_EXTENSION)
 
 /** This action is the trigger to use the decision matrix extension.
  * Set it in the action of the standard decision matrix and the extension is
  * enabled (only) for this row.
  */
-#define VSCP_DM_ACTION_EXTENDED_DM  (0xff)
+#define VSCP_DM_ACTION_EXTENDED_DM (0xff)
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
 
 /*******************************************************************************
     MACROS
@@ -121,34 +120,34 @@ extern "C"
 /** This type defines the decision matrix row flags. */
 typedef enum
 {
-    VSCP_DM_FLAG_CLASS_FILTER_BIT8  = 0x01, /**< Class filter bit 8 (MSB) */
-    VSCP_DM_FLAG_CLASS_MASK_BIT8    = 0x02, /**< Class mask bit 8 (MSB) */
-    VSCP_DM_FLAG_RESERVED           = 0x04, /**< Reserved for future use */
-    VSCP_DM_FLAG_MATCH_SUB_ZONE     = 0x08, /**< Match sub zone flag */
-    VSCP_DM_FLAG_MATCH_ZONE         = 0x10, /**< Match zone flag */
-    VSCP_DM_FLAG_HARDCODED          = 0x20, /**< Hardcoded node address */
-    VSCP_DM_FLAG_CHECK_OADDR        = 0x40, /**< Check originating address */
-    VSCP_DM_FLAG_ENABLE             = 0x80  /**< Enable decision matrix row */
+    VSCP_DM_FLAG_CLASS_FILTER_BIT8 = 0x01, /**< Class filter bit 8 (MSB) */
+    VSCP_DM_FLAG_CLASS_MASK_BIT8   = 0x02, /**< Class mask bit 8 (MSB) */
+    VSCP_DM_FLAG_RESERVED          = 0x04, /**< Reserved for future use */
+    VSCP_DM_FLAG_MATCH_SUB_ZONE    = 0x08, /**< Match sub zone flag */
+    VSCP_DM_FLAG_MATCH_ZONE        = 0x10, /**< Match zone flag */
+    VSCP_DM_FLAG_HARDCODED         = 0x20, /**< Hardcoded node address */
+    VSCP_DM_FLAG_CHECK_OADDR       = 0x40, /**< Check originating address */
+    VSCP_DM_FLAG_ENABLE            = 0x80  /**< Enable decision matrix row */
 
 } VSCP_DM_FLAG;
 
 /** This type defines a decision matrix row. */
 typedef struct
 {
-    uint8_t oaddr;          /**< Originating address (event source) */
-    uint8_t flags;          /**< Flags */
-    uint8_t classMask;      /**< Class mask */
-    uint8_t classFilter;    /**< Class filter */
-    uint8_t typeMask;       /**< Type mask */
-    uint8_t typeFilter;     /**< Type filter */
-    uint8_t action;         /**< Action */
-    uint8_t actionPar;      /**< Action parameter */
+    uint8_t oaddr;       /**< Originating address (event source) */
+    uint8_t flags;       /**< Flags */
+    uint8_t classMask;   /**< Class mask */
+    uint8_t classFilter; /**< Class filter */
+    uint8_t typeMask;    /**< Type mask */
+    uint8_t typeFilter;  /**< Type filter */
+    uint8_t action;      /**< Action */
+    uint8_t actionPar;   /**< Action parameter */
 
 } vscp_dm_MatrixRow;
 
 VSCP_UTIL_COMPILE_TIME_ASSERT(sizeof(vscp_dm_MatrixRow) == VSCP_DM_ROW_SIZE);
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_EXTENSION)
 
 /** This type defines the extension flags. */
 typedef enum
@@ -167,20 +166,20 @@ typedef enum
 /** This type defines a decision matrix extension row. */
 typedef struct
 {
-    uint8_t zone;       /**< Zone */
-    uint8_t subZone;    /**< Sub-zone */
-    uint8_t par0;       /**< Event parameter byte 0 */
-    uint8_t par3;       /**< Event parameter byte 3 */
-    uint8_t par4;       /**< Event parameter byte 4 */
-    uint8_t par5;       /**< Event parameter byte 5 */
-    uint8_t action;     /**< Action */
-    uint8_t actionPar;  /**< Action parameter */
+    uint8_t zone;      /**< Zone */
+    uint8_t subZone;   /**< Sub-zone */
+    uint8_t par0;      /**< Event parameter byte 0 */
+    uint8_t par3;      /**< Event parameter byte 3 */
+    uint8_t par4;      /**< Event parameter byte 4 */
+    uint8_t par5;      /**< Event parameter byte 5 */
+    uint8_t action;    /**< Action */
+    uint8_t actionPar; /**< Action parameter */
 
 } vscp_dm_ExtRow;
 
 VSCP_UTIL_COMPILE_TIME_ASSERT(sizeof(vscp_dm_ExtRow) == VSCP_DM_ROW_SIZE);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_EXTENSION ) */
 
 /*******************************************************************************
     VARIABLES
@@ -205,7 +204,7 @@ extern void vscp_dm_restoreFactoryDefaultSettings(void);
  *
  * @return  Number of rows
  */
-extern uint8_t  vscp_dm_getMatrixRows(void);
+extern uint8_t vscp_dm_getMatrixRows(void);
 
 /**
  * This function returns the page of the decision matrix.
@@ -219,7 +218,7 @@ extern uint16_t vscp_dm_getPage(void);
  *
  * @return  Decision matrix offset
  */
-extern uint8_t  vscp_dm_getMatrixOffset(void);
+extern uint8_t vscp_dm_getMatrixOffset(void);
 
 /**
  * This function check if the given page and address are part of the
@@ -240,7 +239,7 @@ extern BOOL vscp_dm_isDecisionMatrix(uint16_t page, uint8_t addr);
  * @param[in]   addr    Register address
  * @return  Register value
  */
-extern uint8_t  vscp_dm_readRegister(uint16_t page, uint8_t addr);
+extern uint8_t vscp_dm_readRegister(uint16_t page, uint8_t addr);
 
 /**
  * Write to register.
@@ -250,7 +249,7 @@ extern uint8_t  vscp_dm_readRegister(uint16_t page, uint8_t addr);
  * @param[in]   value   Value to write
  * @return  Register value
  */
-extern uint8_t  vscp_dm_writeRegister(uint16_t page, uint8_t addr, uint8_t value);
+extern uint8_t vscp_dm_writeRegister(uint16_t page, uint8_t addr, uint8_t value);
 
 /**
  * This function check the decision matrix and executes their actions if
@@ -258,14 +257,14 @@ extern uint8_t  vscp_dm_writeRegister(uint16_t page, uint8_t addr, uint8_t value
  *
  * @param[in]   msg Received message via VSCP
  */
-extern void vscp_dm_executeActions(vscp_RxMessage const * const msg);
+extern void vscp_dm_executeActions(vscp_RxMessage const* const msg);
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM ) */
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif  /* __VSCP_DM_H__ */
+#endif /* __VSCP_DM_H__ */
 
 /** @} */

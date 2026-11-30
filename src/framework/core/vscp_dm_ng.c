@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -46,7 +46,7 @@
 #include "vscp_ps.h"
 #include <stdint.h>
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION)
 
 /*******************************************************************************
     COMPILER SWITCHES
@@ -57,27 +57,27 @@
 *******************************************************************************/
 
 /** Mask to retrieve the basic operater from the condition operator. */
-#define VSCP_DM_NG_MASK_BASIC_OP    (0x0f)
+#define VSCP_DM_NG_MASK_BASIC_OP (0x0f)
 
 /** Mask to retrieve the logic operater from the condition operator. */
-#define VSCP_DM_NG_MASK_LOGIC_OP    (0xf0)
+#define VSCP_DM_NG_MASK_LOGIC_OP (0xf0)
 
 /** Minimum rule size, including the size byte.
  * size, action id, action parameter, condition operator, event parameter id, value
  */
-#define VSCP_DM_NG_SIZE_MIN         6
+#define VSCP_DM_NG_SIZE_MIN 6
 
 /** Maximum size of a single rule in bytes */
-#define VSCP_DM_NG_RULE_MAX_SIZE    40
+#define VSCP_DM_NG_RULE_MAX_SIZE 40
 
 /** Decision matrix NG location: Page */
-#define VSCP_DM_NG_START_PAGE       VSCP_CONFIG_DM_NG_PAGE
+#define VSCP_DM_NG_START_PAGE VSCP_CONFIG_DM_NG_PAGE
 
 /** Number of pages which are overspaned by the decision matrix NG, without considering the offset. */
-#define VSCP_DM_NG_PAGES            (VSCP_CONFIG_DM_NG_RULE_SET_SIZE / 256)
+#define VSCP_DM_NG_PAGES (VSCP_CONFIG_DM_NG_RULE_SET_SIZE / 256)
 
 /** Last page of the decision matrix NG */
-#define VSCP_DM_NG_LAST_PAGE        (VSCP_DM_NG_START_PAGE + VSCP_DM_NG_PAGES)
+#define VSCP_DM_NG_LAST_PAGE (VSCP_DM_NG_START_PAGE + VSCP_DM_NG_PAGES)
 
 /** Last offset in the last page of the decision matrix NG. */
 #define VSCP_DM_NG_LAST_PAGE_OFFSET ((0 < (VSCP_CONFIG_DM_NG_RULE_SET_SIZE % 256)) ? (VSCP_CONFIG_DM_NG_RULE_SET_SIZE % 256 - 1) : 255)
@@ -86,41 +86,49 @@
     MACROS
 *******************************************************************************/
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DM_NG_DEBUG )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DM_NG_DEBUG)
 
 /** Set error. */
-#define VSCP_DM_NG_DEBUG_SET_ERROR()    \
-    do{                                 \
-        vscp_dm_ng_error = TRUE;        \
-    }while(0)
+#define VSCP_DM_NG_DEBUG_SET_ERROR() \
+    do                               \
+    {                                \
+        vscp_dm_ng_error = TRUE;     \
+    }                                \
+    while (0)
 
 /** Clear error */
-#define VSCP_DM_NG_DEBUG_CLR_ERROR()    \
-    do{                                 \
-        vscp_dm_ng_error = FALSE;       \
-        vscp_dm_ng_errorRule = 0;       \
-        vscp_dm_ng_errorPos = 0;        \
-    }while(0)
+#define VSCP_DM_NG_DEBUG_CLR_ERROR()  \
+    do                                \
+    {                                 \
+        vscp_dm_ng_error     = FALSE; \
+        vscp_dm_ng_errorRule = 0;     \
+        vscp_dm_ng_errorPos  = 0;     \
+    }                                 \
+    while (0)
 
 /** Increase rule number. If a error is set, the rule won't be increased. */
-#define VSCP_DM_NG_DEBUG_INC_RULE()     \
-    do{                                 \
-        if (FALSE == vscp_dm_ng_error)  \
-        {                               \
-            ++vscp_dm_ng_errorRule;     \
-        }                               \
-    }while(0);
+#define VSCP_DM_NG_DEBUG_INC_RULE()    \
+    do                                 \
+    {                                  \
+        if (FALSE == vscp_dm_ng_error) \
+        {                              \
+            ++vscp_dm_ng_errorRule;    \
+        }                              \
+    }                                  \
+    while (0);
 
 /** Increase the position in the current rule. If a error is set, the position won't be increased. */
 #define VSCP_DM_NG_DEBUG_INC_POS(__pos)     \
-    do{                                     \
+    do                                      \
+    {                                       \
         if (FALSE == vscp_dm_ng_error)      \
         {                                   \
             vscp_dm_ng_errorPos += (__pos); \
         }                                   \
-    }while(0);
+    }                                       \
+    while (0);
 
-#else   /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DM_NG_DEBUG ) */
+#else /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DM_NG_DEBUG ) */
 
 #define VSCP_DM_NG_DEBUG_SET_ERROR()
 
@@ -130,7 +138,7 @@
 
 #define VSCP_DM_NG_DEBUG_INC_POS(__pos)
 
-#endif  /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DM_NG_DEBUG ) */
+#endif /* VSCP_CONFIG_BASE_IS_DISABLED( VSCP_DM_NG_DEBUG ) */
 
 /*******************************************************************************
     TYPES AND STRUCTURES
@@ -140,36 +148,36 @@
     PROTOTYPES
 *******************************************************************************/
 
-static BOOL vscp_dm_ng_getDecisionResult(uint8_t const * const rulePart, uint8_t size, vscp_RxMessage const * const rxMsg);
-static uint16_t vscp_dm_ng_getEventParValue(vscp_RxMessage const * const rxMsg, VSCP_DM_NG_EVENT_PAR_ID eventParId, uint8_t dataIndex);
-static uint8_t  vscp_dm_ng_getZone(vscp_RxMessage const * const rxMsg);
-static uint8_t  vscp_dm_ng_getSubZone(vscp_RxMessage const * const rxMsg);
-static BOOL vscp_dm_ng_compare(VSCP_DM_NG_BASIC_OP basicOp, uint16_t eventParValue, uint16_t value);
-static VSCP_DM_NG_RET   vscp_dm_ng_getFirstRule(uint8_t * const rule, uint8_t maxSize);
-extern VSCP_DM_NG_RET   vscp_dm_ng_getNextRule(uint8_t * const rule, uint8_t maxSize);
+static BOOL           vscp_dm_ng_getDecisionResult(uint8_t const* const rulePart, uint8_t size, vscp_RxMessage const* const rxMsg);
+static uint16_t       vscp_dm_ng_getEventParValue(vscp_RxMessage const* const rxMsg, VSCP_DM_NG_EVENT_PAR_ID eventParId, uint8_t dataIndex);
+static uint8_t        vscp_dm_ng_getZone(vscp_RxMessage const* const rxMsg);
+static uint8_t        vscp_dm_ng_getSubZone(vscp_RxMessage const* const rxMsg);
+static BOOL           vscp_dm_ng_compare(VSCP_DM_NG_BASIC_OP basicOp, uint16_t eventParValue, uint16_t value);
+static VSCP_DM_NG_RET vscp_dm_ng_getFirstRule(uint8_t* const rule, uint8_t maxSize);
+extern VSCP_DM_NG_RET vscp_dm_ng_getNextRule(uint8_t* const rule, uint8_t maxSize);
 
 /*******************************************************************************
     LOCAL VARIABLES
 *******************************************************************************/
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DM_NG_DEBUG )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DM_NG_DEBUG)
 
 /** Error flag */
-static BOOL     vscp_dm_ng_error        = FALSE;
+static BOOL vscp_dm_ng_error        = FALSE;
 
 /** If a error happened, it contains the corresponding rule. */
-static uint8_t  vscp_dm_ng_errorRule    = 0;
+static uint8_t vscp_dm_ng_errorRule = 0;
 
 /** If a error happened, it contains the corresponding position in the rule. */
-static uint8_t  vscp_dm_ng_errorPos     = 0;
+static uint8_t vscp_dm_ng_errorPos  = 0;
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DM_NG_DEBUG ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DM_NG_DEBUG ) */
 
 /** Counts the number of rules down, until all rules are read with the
  * ::vscp_dm_ng_getFirstRule and
  * ::vscp_dm_ng_getNextRule functions.
  */
-static uint8_t  vscp_dm_ng_ruleCnt      = 0;
+static uint8_t vscp_dm_ng_ruleCnt       = 0;
 
 /** Byte index in the rule set, used by
  * ::vscp_dm_ng_getFirstRule and
@@ -200,10 +208,10 @@ extern void vscp_dm_ng_init(void)
  */
 extern void vscp_dm_ng_restoreFactoryDefaultSettings(void)
 {
-    uint16_t    index   = 0;
+    uint16_t index = 0;
 
     /* Clear decision matrix next generation */
-    for(index = 0; index < VSCP_CONFIG_DM_NG_RULE_SET_SIZE; ++index)
+    for (index = 0; index < VSCP_CONFIG_DM_NG_RULE_SET_SIZE; ++index)
     {
         vscp_ps_writeDMNextGeneration(index, 0);
     }
@@ -223,7 +231,7 @@ extern void vscp_dm_ng_restoreFactoryDefaultSettings(void)
  */
 extern BOOL vscp_dm_ng_isDecisionMatrix(uint16_t page, uint8_t addr)
 {
-    BOOL        status      = FALSE;
+    BOOL status = FALSE;
 
     /* Decision matrix NG is not empty? */
     if (0 < VSCP_CONFIG_DM_NG_RULE_SET_SIZE)
@@ -248,7 +256,7 @@ extern BOOL vscp_dm_ng_isDecisionMatrix(uint16_t page, uint8_t addr)
             }
         }
     }
-    
+
     return status;
 }
 
@@ -259,18 +267,18 @@ extern BOOL vscp_dm_ng_isDecisionMatrix(uint16_t page, uint8_t addr)
  * @param[in]   addr    Register address
  * @return  Register value
  */
-extern uint8_t  vscp_dm_ng_readRegister(uint16_t page, uint8_t addr)
+extern uint8_t vscp_dm_ng_readRegister(uint16_t page, uint8_t addr)
 {
-    uint8_t value   = 0;
-    uint8_t index   = 0;
-    
+    uint8_t value = 0;
+    uint8_t index = 0;
+
     if (VSCP_DM_NG_START_PAGE <= page)
     {
         index = (page - VSCP_DM_NG_START_PAGE) * 256 + addr;
-        
+
         value = vscp_ps_readDMNextGeneration(index);
     }
-    
+
     return value;
 }
 
@@ -282,20 +290,20 @@ extern uint8_t  vscp_dm_ng_readRegister(uint16_t page, uint8_t addr)
  * @param[in]   value   Value to write
  * @return  Register value
  */
-extern uint8_t  vscp_dm_ng_writeRegister(uint16_t page, uint8_t addr, uint8_t value)
+extern uint8_t vscp_dm_ng_writeRegister(uint16_t page, uint8_t addr, uint8_t value)
 {
-    uint8_t index   = 0;
-    
+    uint8_t index = 0;
+
     if (VSCP_DM_NG_START_PAGE <= page)
     {
         index = (page - VSCP_DM_NG_START_PAGE) * 256 + addr;
-        
+
         vscp_ps_writeDMNextGeneration(index, value);
-        
+
         /* Read value back */
         value = vscp_ps_readDMNextGeneration(index);
     }
-    
+
     return value;
 }
 
@@ -305,7 +313,7 @@ extern uint8_t  vscp_dm_ng_writeRegister(uint16_t page, uint8_t addr, uint8_t va
  *
  * @param[in]   rxMsg   Received message
  */
-extern void vscp_dm_ng_executeActions(vscp_RxMessage const * const rxMsg)
+extern void vscp_dm_ng_executeActions(vscp_RxMessage const* const rxMsg)
 {
     uint8_t rule[VSCP_DM_NG_RULE_MAX_SIZE];
 
@@ -325,11 +333,11 @@ extern void vscp_dm_ng_executeActions(vscp_RxMessage const * const rxMsg)
     /* Walk through every rule */
     do
     {
-        uint8_t index           = 0;
-        uint8_t actionId        = 0;
-        uint8_t actionPar       = 0;
-        BOOL    decisionResult  = FALSE;
-        uint8_t ruleSize        = 0;
+        uint8_t index          = 0;
+        uint8_t actionId       = 0;
+        uint8_t actionPar      = 0;
+        BOOL    decisionResult = FALSE;
+        uint8_t ruleSize       = 0;
 
         VSCP_DM_NG_DEBUG_INC_RULE();
 
@@ -369,12 +377,12 @@ extern void vscp_dm_ng_executeActions(vscp_RxMessage const * const rxMsg)
             VSCP_DM_NG_DEBUG_SET_ERROR();
         }
     }
-    while(VSCP_DM_NG_RET_OK == vscp_dm_ng_getNextRule(rule, VSCP_DM_NG_RULE_MAX_SIZE));
+    while (VSCP_DM_NG_RET_OK == vscp_dm_ng_getNextRule(rule, VSCP_DM_NG_RULE_MAX_SIZE));
 
     return;
 }
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DM_NG_DEBUG )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DM_NG_DEBUG)
 
 /**
  * Get error information, if available.
@@ -385,7 +393,7 @@ extern void vscp_dm_ng_executeActions(vscp_RxMessage const * const rxMsg)
  * @retval FALSE    No error
  * @retval TRUE     Error happened
  */
-extern BOOL vscp_dm_ng_getError(uint8_t * const rule, uint8_t * const pos)
+extern BOOL vscp_dm_ng_getError(uint8_t* const rule, uint8_t* const pos)
 {
     if (NULL != rule)
     {
@@ -400,7 +408,7 @@ extern BOOL vscp_dm_ng_getError(uint8_t * const rule, uint8_t * const pos)
     return vscp_dm_ng_error;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DM_NG_DEBUG ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DM_NG_DEBUG ) */
 
 /*******************************************************************************
     LOCAL FUNCTIONS
@@ -414,13 +422,13 @@ extern BOOL vscp_dm_ng_getError(uint8_t * const rule, uint8_t * const pos)
  * @param[in]   rxMsg       Received message
  * @return Result
  */
-static BOOL vscp_dm_ng_getDecisionResult(uint8_t const * const rulePart, uint8_t size, vscp_RxMessage const * const rxMsg)
+static BOOL vscp_dm_ng_getDecisionResult(uint8_t const* const rulePart, uint8_t size, vscp_RxMessage const* const rxMsg)
 {
-    uint8_t             index           = 0;
-    BOOL                result          = FALSE;
-    BOOL                firstCondition  = TRUE;
-    VSCP_DM_NG_LOGIC_OP logicOpPrev     = VSCP_DM_NG_LOGIC_OP_LAST;
-    BOOL                error           = FALSE;
+    uint8_t             index          = 0;
+    BOOL                result         = FALSE;
+    BOOL                firstCondition = TRUE;
+    VSCP_DM_NG_LOGIC_OP logicOpPrev    = VSCP_DM_NG_LOGIC_OP_LAST;
+    BOOL                error          = FALSE;
 
     if ((NULL == rulePart) ||
         (NULL == rxMsg) ||
@@ -432,13 +440,13 @@ static BOOL vscp_dm_ng_getDecisionResult(uint8_t const * const rulePart, uint8_t
     /* ... <condition operator> <event parameter id> <value> ... */
     do
     {
-        VSCP_DM_NG_BASIC_OP     basicOp         = VSCP_DM_NG_BASIC_OP_UNDEFINED;
-        VSCP_DM_NG_LOGIC_OP     logicOp         = VSCP_DM_NG_LOGIC_OP_LAST;
-        VSCP_DM_NG_EVENT_PAR_ID eventParId      = VSCP_DM_NG_EVENT_PAR_ID_UNDEFINED;
-        uint8_t                 eventParIndex   = 0;
-        uint16_t                eventParValue   = 0;
-        uint16_t                value           = 0;
-        BOOL                    condResult      = FALSE;
+        VSCP_DM_NG_BASIC_OP     basicOp       = VSCP_DM_NG_BASIC_OP_UNDEFINED;
+        VSCP_DM_NG_LOGIC_OP     logicOp       = VSCP_DM_NG_LOGIC_OP_LAST;
+        VSCP_DM_NG_EVENT_PAR_ID eventParId    = VSCP_DM_NG_EVENT_PAR_ID_UNDEFINED;
+        uint8_t                 eventParIndex = 0;
+        uint16_t                eventParValue = 0;
+        uint16_t                value         = 0;
+        BOOL                    condResult    = FALSE;
 
         /* Overspan condition operator and event parameter id for rule end check. */
         if (size <= (index + 2))
@@ -498,7 +506,7 @@ static BOOL vscp_dm_ng_getDecisionResult(uint8_t const * const rulePart, uint8_t
         eventParValue = vscp_dm_ng_getEventParValue(rxMsg, eventParId, eventParIndex);
 
         /* ... <value ... */
-        value = rulePart[index];
+        value         = rulePart[index];
         ++index;
 
         /* To compare against the vscp class, a 16-value is needed. */
@@ -512,7 +520,7 @@ static BOOL vscp_dm_ng_getDecisionResult(uint8_t const * const rulePart, uint8_t
             }
 
             value <<= 8;
-            value |= rulePart[index];
+            value  |= rulePart[index];
             ++index;
         }
 
@@ -522,8 +530,8 @@ static BOOL vscp_dm_ng_getDecisionResult(uint8_t const * const rulePart, uint8_t
         /* The first condition result? */
         if (TRUE == firstCondition)
         {
-            result          = condResult;
-            firstCondition  = FALSE;
+            result         = condResult;
+            firstCondition = FALSE;
         }
         /* Combine previous result with current result via logic AND? */
         else if (VSCP_DM_NG_LOGIC_OP_AND == logicOpPrev)
@@ -578,7 +586,7 @@ static BOOL vscp_dm_ng_getDecisionResult(uint8_t const * const rulePart, uint8_t
 
         logicOpPrev = logicOp;
     }
-    while(VSCP_DM_NG_LOGIC_OP_LAST != logicOpPrev);
+    while (VSCP_DM_NG_LOGIC_OP_LAST != logicOpPrev);
 
     /* Any error happened? */
     if (FALSE != error)
@@ -600,16 +608,16 @@ static BOOL vscp_dm_ng_getDecisionResult(uint8_t const * const rulePart, uint8_t
  * @param[in]   dataIndex   Data index (only used in case of VSCP_DM_NG_EVENT_PAR_ID_DATA)
  * @return Event parameter value
  */
-static uint16_t vscp_dm_ng_getEventParValue(vscp_RxMessage const * const rxMsg, VSCP_DM_NG_EVENT_PAR_ID eventParId, uint8_t dataIndex)
+static uint16_t vscp_dm_ng_getEventParValue(vscp_RxMessage const* const rxMsg, VSCP_DM_NG_EVENT_PAR_ID eventParId, uint8_t dataIndex)
 {
-    uint16_t    value   = 0;
+    uint16_t value = 0;
 
     if (NULL == rxMsg)
     {
         return 0;
     }
 
-    switch(eventParId)
+    switch (eventParId)
     {
     case VSCP_DM_NG_EVENT_PAR_ID_UNDEFINED:
         /* Use default value */
@@ -683,13 +691,13 @@ static uint16_t vscp_dm_ng_getEventParValue(vscp_RxMessage const * const rxMsg, 
  * @param[in]   rxMsg   Received message
  * @return Zone
  */
-static uint8_t  vscp_dm_ng_getZone(vscp_RxMessage const * const rxMsg)
+static uint8_t vscp_dm_ng_getZone(vscp_RxMessage const* const rxMsg)
 {
-    uint8_t zone    = 0xff;
+    uint8_t zone = 0xff;
 
     if (NULL != rxMsg)
     {
-        uint8_t index   = vscp_util_getZoneIndex(rxMsg->vscpClass, rxMsg->vscpType);
+        uint8_t index = vscp_util_getZoneIndex(rxMsg->vscpClass, rxMsg->vscpType);
 
         if (VSCP_L1_DATA_SIZE > index)
         {
@@ -706,13 +714,13 @@ static uint8_t  vscp_dm_ng_getZone(vscp_RxMessage const * const rxMsg)
  * @param[in]   rxMsg   Received message
  * @return Sub-zone
  */
-static uint8_t  vscp_dm_ng_getSubZone(vscp_RxMessage const * const rxMsg)
+static uint8_t vscp_dm_ng_getSubZone(vscp_RxMessage const* const rxMsg)
 {
-    uint8_t subZone    = 0xff;
+    uint8_t subZone = 0xff;
 
     if (NULL != rxMsg)
     {
-        uint8_t index   = vscp_util_getZoneIndex(rxMsg->vscpClass, rxMsg->vscpType);
+        uint8_t index = vscp_util_getZoneIndex(rxMsg->vscpClass, rxMsg->vscpType);
 
         if (VSCP_L1_DATA_SIZE > index)
         {
@@ -733,9 +741,9 @@ static uint8_t  vscp_dm_ng_getSubZone(vscp_RxMessage const * const rxMsg)
  */
 static BOOL vscp_dm_ng_compare(VSCP_DM_NG_BASIC_OP basicOp, uint16_t eventParValue, uint16_t value)
 {
-    BOOL    result  = FALSE;
+    BOOL result = FALSE;
 
-    switch(basicOp)
+    switch (basicOp)
     {
     case VSCP_DM_NG_BASIC_OP_UNDEFINED:
         /* Use default result */
@@ -798,9 +806,9 @@ static BOOL vscp_dm_ng_compare(VSCP_DM_NG_BASIC_OP basicOp, uint16_t eventParVal
  * @param[in]       maxSize Rule buffer size
  * @return Status
  */
-static VSCP_DM_NG_RET   vscp_dm_ng_getFirstRule(uint8_t * const rule, uint8_t maxSize)
+static VSCP_DM_NG_RET vscp_dm_ng_getFirstRule(uint8_t* const rule, uint8_t maxSize)
 {
-    VSCP_DM_NG_RET  status  = VSCP_DM_NG_RET_OK;
+    VSCP_DM_NG_RET status = VSCP_DM_NG_RET_OK;
 
     if (NULL == rule)
     {
@@ -828,10 +836,10 @@ static VSCP_DM_NG_RET   vscp_dm_ng_getFirstRule(uint8_t * const rule, uint8_t ma
         }
         else
         {
-            uint8_t index   = 0;
+            uint8_t index = 0;
 
             /* Copy rule to buffer */
-            for(index = 0; index < ruleSize; ++index)
+            for (index = 0; index < ruleSize; ++index)
             {
                 rule[index] = vscp_ps_readDMNextGeneration(vscp_dm_ng_ruleSetIndex + index);
             }
@@ -852,9 +860,9 @@ static VSCP_DM_NG_RET   vscp_dm_ng_getFirstRule(uint8_t * const rule, uint8_t ma
  * @param[in]       maxSize Rule buffer size
  * @return Status
  */
-extern VSCP_DM_NG_RET   vscp_dm_ng_getNextRule(uint8_t * const rule, uint8_t maxSize)
+extern VSCP_DM_NG_RET vscp_dm_ng_getNextRule(uint8_t* const rule, uint8_t maxSize)
 {
-    VSCP_DM_NG_RET  status  = VSCP_DM_NG_RET_OK;
+    VSCP_DM_NG_RET status = VSCP_DM_NG_RET_OK;
 
     if (NULL == rule)
     {
@@ -877,10 +885,10 @@ extern VSCP_DM_NG_RET   vscp_dm_ng_getNextRule(uint8_t * const rule, uint8_t max
         }
         else
         {
-            uint8_t index   = 0;
+            uint8_t index = 0;
 
             /* Copy rule to buffer */
-            for(index = 0; index < ruleSize; ++index)
+            for (index = 0; index < ruleSize; ++index)
             {
                 rule[index] = vscp_ps_readDMNextGeneration(vscp_dm_ng_ruleSetIndex + index);
             }
@@ -894,4 +902,4 @@ extern VSCP_DM_NG_RET   vscp_dm_ng_getNextRule(uint8_t * const rule, uint8_t max
     return status;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_DM_NEXT_GENERATION ) */

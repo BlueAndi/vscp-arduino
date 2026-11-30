@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -55,8 +55,7 @@ This header contains all level 1 remote class defined types.
 *******************************************************************************/
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /*******************************************************************************
@@ -68,22 +67,22 @@ extern "C"
 *******************************************************************************/
 
 /** VSCP class 1 remote type: Undefined */
-#define VSCP_TYPE_REMOTE_UNDEFINED              0
+#define VSCP_TYPE_REMOTE_UNDEFINED 0
 
 /** VSCP class 1 remote type: RC5 send/receive */
-#define VSCP_TYPE_REMOTE_RC5_SEND_RECEIVE       1
+#define VSCP_TYPE_REMOTE_RC5_SEND_RECEIVE 1
 
 /** VSCP class 1 remote type: SONY 12-bit send/receive */
-#define VSCP_TYPE_REMOTE_SONY_12_SEND_RECEIVE   3
+#define VSCP_TYPE_REMOTE_SONY_12_SEND_RECEIVE 3
 
 /** VSCP class 1 remote type: LIRC (Linux Infrared Remote Control) */
-#define VSCP_TYPE_REMOTE_LIRC                   32
+#define VSCP_TYPE_REMOTE_LIRC 32
 
 /** VSCP class 1 remote type: VSCP Abstract remote format */
-#define VSCP_TYPE_REMOTE_VSCP_ABSTRACT          48
+#define VSCP_TYPE_REMOTE_VSCP_ABSTRACT 48
 
 /** VSCP class 1 remote type: MAPito remote format */
-#define VSCP_TYPE_REMOTE_MAPITO                 49
+#define VSCP_TYPE_REMOTE_MAPITO 49
 
 /*******************************************************************************
     MACROS
@@ -105,6 +104,6 @@ extern "C"
 }
 #endif
 
-#endif  /* __VSCP_TYPE_REMOTE_H__ */
+#endif /* __VSCP_TYPE_REMOTE_H__ */
 
 /** @} */

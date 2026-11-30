@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -61,8 +61,7 @@ This module contains the device specific default data configuration.
 #include <stdint.h>
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /*******************************************************************************
@@ -72,66 +71,66 @@ extern "C"
 #ifndef VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE
 
 /** Enable the support of the family code. */
-#define VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE                             VSCP_CONFIG_BASE_ENABLED
+#define VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE VSCP_CONFIG_BASE_ENABLED
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE */
 
 #ifndef VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS
 
 /** Enable this define to load the GUID from persistent storage. */
-#define VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS                         VSCP_CONFIG_BASE_DISABLED
+#define VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS */
 
 #ifndef VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT
 
 /** Enable this define to load the GUID from external storage, e.g. from MCU GUID. */
-#define VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT                        VSCP_CONFIG_BASE_DISABLED
+#define VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS )
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS)
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT)
 #error Only one storage place for GUID is possible!
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT ) */
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_PS ) */
 
 #ifndef VSCP_DEV_DATA_CONFIG_ENABLE_NODE_ZONE_STORAGE_PS
 
 /** Enable this define to load the node zone from persistent storage. */
-#define VSCP_DEV_DATA_CONFIG_ENABLE_NODE_ZONE_STORAGE_PS                    VSCP_CONFIG_BASE_DISABLED
+#define VSCP_DEV_DATA_CONFIG_ENABLE_NODE_ZONE_STORAGE_PS VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_ENABLE_NODE_ZONE_STORAGE_PS */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_ENABLE_NODE_ZONE_STORAGE_PS */
 
 #ifndef VSCP_DEV_DATA_CONFIG_ENABLE_NODE_SUB_ZONE_STORAGE_PS
 
 /** Enable this define to load the node sub-zone from persistent storage. */
-#define VSCP_DEV_DATA_CONFIG_ENABLE_NODE_SUB_ZONE_STORAGE_PS                VSCP_CONFIG_BASE_DISABLED
+#define VSCP_DEV_DATA_CONFIG_ENABLE_NODE_SUB_ZONE_STORAGE_PS VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_ENABLE_NODE_SUB_ZONE_STORAGE_PS */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_ENABLE_NODE_SUB_ZONE_STORAGE_PS */
 
 #ifndef VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_DEV_ID_STORAGE_PS
 
 /** Enable this define to load the manufacturer device id from persistent storage. */
-#define VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_DEV_ID_STORAGE_PS          VSCP_CONFIG_BASE_DISABLED
+#define VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_DEV_ID_STORAGE_PS VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_DEV_ID_STORAGE_PS */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_DEV_ID_STORAGE_PS */
 
 #ifndef VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_SUB_DEV_ID_STORAGE_PS
 
 /** Enable this define to load the manufacturer sub device id from persistent storage. */
-#define VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_SUB_DEV_ID_STORAGE_PS      VSCP_CONFIG_BASE_DISABLED
+#define VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_SUB_DEV_ID_STORAGE_PS VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_SUB_DEV_ID_STORAGE_PS */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_ENABLE_MANUFACTURER_SUB_DEV_ID_STORAGE_PS */
 
 #ifndef VSCP_DEV_DATA_CONFIG_ENABLE_MDF_URL_STORAGE_PS
 
 /** Enable this define to load the MDF URL from persistent storage. */
-#define VSCP_DEV_DATA_CONFIG_ENABLE_MDF_URL_STORAGE_PS                      VSCP_CONFIG_BASE_DISABLED
+#define VSCP_DEV_DATA_CONFIG_ENABLE_MDF_URL_STORAGE_PS VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_ENABLE_MDF_URL_STORAGE_PS */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_ENABLE_MDF_URL_STORAGE_PS */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE)
 
 #ifndef VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_FAMILY_CODE_STORAGE_PS
 
@@ -139,9 +138,9 @@ extern "C"
  * Note, that the feature family code has to be enabled, otherwise this define won't be
  * considered.
  */
-#define VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_FAMILY_CODE_STORAGE_PS          VSCP_CONFIG_BASE_DISABLED
+#define VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_FAMILY_CODE_STORAGE_PS VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_FAMILY_CODE_STORAGE_PS */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_FAMILY_CODE_STORAGE_PS */
 
 #ifndef VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_TYPE_STORAGE_PS
 
@@ -149,11 +148,11 @@ extern "C"
  * Note, that the feature family code has to be enabled, otherwise this define won't be
  * considered.
  */
-#define VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_TYPE_STORAGE_PS                 VSCP_CONFIG_BASE_DISABLED
+#define VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_TYPE_STORAGE_PS VSCP_CONFIG_BASE_DISABLED
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_TYPE_STORAGE_PS */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_ENABLE_STD_DEV_TYPE_STORAGE_PS */
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE ) */
 
 /*******************************************************************************
     CONSTANTS
@@ -168,102 +167,102 @@ extern "C"
  * For development purposes you can use:
  * 00 00 00 00 00 00 00 00 00 00 00 00 xx xx xx xx
  */
-#define VSCP_DEV_DATA_CONFIG_NODE_GUID                      { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }
+#define VSCP_DEV_DATA_CONFIG_NODE_GUID { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_NODE_GUID */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_NODE_GUID */
 
 #ifndef VSCP_DEV_DATA_CONFIG_NODE_ZONE
 
 /** Node zone. Note, 0xff means all zones. */
-#define VSCP_DEV_DATA_CONFIG_NODE_ZONE                      (0xff)
+#define VSCP_DEV_DATA_CONFIG_NODE_ZONE (0xff)
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_NODE_ZONE */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_NODE_ZONE */
 
 #ifndef VSCP_DEV_DATA_CONFIG_NODE_SUB_ZONE
 
 /** Node sub-zone. Note, 0xff means all sub zones. */
-#define VSCP_DEV_DATA_CONFIG_NODE_SUB_ZONE                  (0xff)
+#define VSCP_DEV_DATA_CONFIG_NODE_SUB_ZONE (0xff)
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_NODE_SUB_ZONE */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_NODE_SUB_ZONE */
 
 #ifndef VSCP_DEV_DATA_CONFIG_MANUFACTURER_ID
 
 /** Manufacturer:
  * 0x0000 - Unknown
  */
-#define VSCP_DEV_DATA_CONFIG_MANUFACTURER_ID                ((uint16_t)0x0000)
+#define VSCP_DEV_DATA_CONFIG_MANUFACTURER_ID ((uint16_t)0x0000)
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_MANUFACTURER_ID */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_MANUFACTURER_ID */
 
 #ifndef VSCP_DEV_DATA_CONFIG_MANUFACTURER_DEVICE_ID
 
 /** Manufacturer device id */
-#define VSCP_DEV_DATA_CONFIG_MANUFACTURER_DEVICE_ID         ((uint32_t)0x00000000)
+#define VSCP_DEV_DATA_CONFIG_MANUFACTURER_DEVICE_ID ((uint32_t)0x00000000)
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_MANUFACTURER_DEVICE_ID */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_MANUFACTURER_DEVICE_ID */
 
 #ifndef VSCP_DEV_DATA_CONFIG_MANUFACTURER_SUB_DEVICE_ID
 
 /** Manufacturer sub device id */
-#define VSCP_DEV_DATA_CONFIG_MANUFACTURER_SUB_DEVICE_ID     ((uint32_t)0x00000000)
+#define VSCP_DEV_DATA_CONFIG_MANUFACTURER_SUB_DEVICE_ID ((uint32_t)0x00000000)
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_MANUFACTURER_SUB_DEVICE_ID */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_MANUFACTURER_SUB_DEVICE_ID */
 
 #ifndef VSCP_DEV_DATA_CONFIG_MDF_URL
 
 /** MDF URL (only 32 characters are allowed!), without "http://" which is implied
  * Note, the encoding is UTF-8!
  */
-#define VSCP_DEV_DATA_CONFIG_MDF_URL                        ""
+#define VSCP_DEV_DATA_CONFIG_MDF_URL ""
 /*                                                        -->12345678901234567890123456789012<-- */
 
-#endif  /* VSCP_DEV_DATA_CONFIG_MDF_URL */
+#endif /* VSCP_DEV_DATA_CONFIG_MDF_URL */
 
 #ifndef VSCP_DEV_DATA_CONFIG_VERSION_MAJOR
 
 /** Major firmware version (format: major.minor.sub-minor) */
-#define VSCP_DEV_DATA_CONFIG_VERSION_MAJOR                  0
+#define VSCP_DEV_DATA_CONFIG_VERSION_MAJOR 0
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_VERSION_MAJOR */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_VERSION_MAJOR */
 
 #ifndef VSCP_DEV_DATA_CONFIG_VERSION_MINOR
 
 /** Minor firmware version (format: major.minor.sub-minor) */
-#define VSCP_DEV_DATA_CONFIG_VERSION_MINOR                  1
+#define VSCP_DEV_DATA_CONFIG_VERSION_MINOR 1
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_VERSION_MINOR */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_VERSION_MINOR */
 
 #ifndef VSCP_DEV_DATA_CONFIG_VERSION_SUB_MINOR
 
 /** Sub-minor firmware version (format: major.minor.sub-minor) */
-#define VSCP_DEV_DATA_CONFIG_VERSION_SUB_MINOR              0
+#define VSCP_DEV_DATA_CONFIG_VERSION_SUB_MINOR 0
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_VERSION_SUB_MINOR */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_VERSION_SUB_MINOR */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE)
 
 #ifndef VSCP_DEV_DATA_CONFIG_STANDARD_DEVICE_FAMILY_CODE
 
 /** Standard device family code. */
-#define VSCP_DEV_DATA_CONFIG_STANDARD_DEVICE_FAMILY_CODE    ((uint32_t)0x00000000)
+#define VSCP_DEV_DATA_CONFIG_STANDARD_DEVICE_FAMILY_CODE ((uint32_t)0x00000000)
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_STANDARD_DEVICE_FAMILY_CODE */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_STANDARD_DEVICE_FAMILY_CODE */
 
 #ifndef VSCP_DEV_DATA_CONFIG_STANDARD_DEVICE_TYPE
 
 /** Standard device type. */
-#define VSCP_DEV_DATA_CONFIG_STANDARD_DEVICE_TYPE           ((uint32_t)0x00000000)
+#define VSCP_DEV_DATA_CONFIG_STANDARD_DEVICE_TYPE ((uint32_t)0x00000000)
 
-#endif  /* Undefined VSCP_DEV_DATA_CONFIG_STANDARD_DEVICE_TYPE */
+#endif /* Undefined VSCP_DEV_DATA_CONFIG_STANDARD_DEVICE_TYPE */
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_FAMILY_CODE ) */
 
 #ifndef VSCP_DEV_DATA_CONFIG_FIRMWARE_DEVICE_CODE
 
 /** Firmware device code. */
-#define VSCP_DEV_DATA_CONFIG_FIRMWARE_DEVICE_CODE           ((uint16_t)0x0000)
+#define VSCP_DEV_DATA_CONFIG_FIRMWARE_DEVICE_CODE ((uint16_t)0x0000)
 
-#endif  /* VSCP_DEV_DATA_CONFIG_FIRMWARE_DEVICE_CODE */
+#endif /* VSCP_DEV_DATA_CONFIG_FIRMWARE_DEVICE_CODE */
 
 /*******************************************************************************
     MACROS
@@ -285,6 +284,6 @@ extern "C"
 }
 #endif
 
-#endif  /* __VSCP_DEV_DATA_CONFIG_H__ */
+#endif /* __VSCP_DEV_DATA_CONFIG_H__ */
 
 /** @} */

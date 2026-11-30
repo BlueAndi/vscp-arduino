@@ -1,7 +1,7 @@
 /*
  * The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -58,8 +58,7 @@ framework modules.
 #include "vscp_types.h"
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /*******************************************************************************
@@ -75,19 +74,24 @@ extern "C"
 *******************************************************************************/
 
 /** Mark unused variables with this macro. */
-#define VSCP_UTIL_UNUSED(__var)                 do{ (void)(__var); }while(0)
+#define VSCP_UTIL_UNUSED(__var) \
+    do                          \
+    {                           \
+        (void)(__var);          \
+    }                           \
+    while (0)
 
 /** Get number of elements in a array. */
-#define VSCP_UTIL_ARRAY_NUM(__array)            (sizeof(__array) / sizeof((__array)[0]))
+#define VSCP_UTIL_ARRAY_NUM(__array) (sizeof(__array) / sizeof((__array)[0]))
 
 /** Use this macro for a compile time assertion. */
-#define VSCP_UTIL_COMPILE_TIME_ASSERT(__expr)   typedef char COMP_TIME_ASSERT[(__expr) ? 1 : -1]
+#define VSCP_UTIL_COMPILE_TIME_ASSERT(__expr) typedef char COMP_TIME_ASSERT[(__expr) ? 1 : -1]
 
 /** MSB of a word */
-#define VSCP_UTIL_WORD_MSB(__word)              ((uint8_t)(((__word) >> 8) & 0xff))
+#define VSCP_UTIL_WORD_MSB(__word) ((uint8_t)(((__word) >> 8) & 0xff))
 
 /** LSB of a word */
-#define VSCP_UTIL_WORD_LSB(__word)              ((uint8_t)(((__word) >> 0) & 0xff))
+#define VSCP_UTIL_WORD_LSB(__word) ((uint8_t)(((__word) >> 0) & 0xff))
 
 /*******************************************************************************
     TYPES AND STRUCTURES
@@ -96,7 +100,7 @@ extern "C"
 /** This type defines a cyclic buffer context. */
 typedef struct
 {
-    void    *storage;   /**< Storage of elements */
+    void*   storage;    /**< Storage of elements */
     uint8_t elemSize;   /**< Element size */
     uint8_t num;        /**< Number of elements in the storage */
     uint8_t readIndex;  /**< Read index */
@@ -129,7 +133,7 @@ extern void vscp_util_init(void);
  *
  * @return Zone index in the message data
  */
-extern uint8_t  vscp_util_getZoneIndex(uint16_t vscpClass, uint8_t vscpType);
+extern uint8_t vscp_util_getZoneIndex(uint16_t vscpClass, uint8_t vscpType);
 
 /**
  * This function initializes a cyclic buffer.
@@ -139,7 +143,7 @@ extern uint8_t  vscp_util_getZoneIndex(uint16_t vscpClass, uint8_t vscpType);
  * @param[in]       size        Storage size in byte
  * @param[in]       elemSize    Size of a single element in byte
  */
-extern void vscp_util_cyclicBufferInit(vscp_util_CyclicBuffer * const cbuffer, void * const storage, uint8_t size, uint8_t elemSize);
+extern void vscp_util_cyclicBufferInit(vscp_util_CyclicBuffer* const cbuffer, void* const storage, uint8_t size, uint8_t elemSize);
 
 /**
  * This function reads one or more elements from a cyclic buffer.
@@ -149,7 +153,7 @@ extern void vscp_util_cyclicBufferInit(vscp_util_CyclicBuffer * const cbuffer, v
  * @param[in]       maxNum      Max. number of elements to read
  * @return Number of read elements
  */
-extern uint8_t vscp_util_cyclicBufferRead(vscp_util_CyclicBuffer * const cbuffer, void * const elem, uint8_t maxNum);
+extern uint8_t vscp_util_cyclicBufferRead(vscp_util_CyclicBuffer* const cbuffer, void* const elem, uint8_t maxNum);
 
 /**
  * This function writes one or more elements to a cyclic buffer.
@@ -159,12 +163,12 @@ extern uint8_t vscp_util_cyclicBufferRead(vscp_util_CyclicBuffer * const cbuffer
  * @param[in]       maxNum      Max. number of elements to write
  * @return Number of written elements
  */
-extern uint8_t vscp_util_cyclicBufferWrite(vscp_util_CyclicBuffer * const cbuffer, void const * const elem, uint8_t maxNum);
+extern uint8_t vscp_util_cyclicBufferWrite(vscp_util_CyclicBuffer* const cbuffer, void const* const elem, uint8_t maxNum);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif  /* __VSCP_UTIL_H__ */
+#endif /* __VSCP_UTIL_H__ */
 
 /** @} */

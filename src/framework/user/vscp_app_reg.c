@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -103,11 +103,11 @@ extern void vscp_app_reg_restoreFactoryDefaultSettings(void)
  * @return  Pages used
  * @retval  0   More than 255 pages are used.
  */
-extern uint8_t  vscp_app_reg_getPagesUsed(void)
+extern uint8_t vscp_app_reg_getPagesUsed(void)
 {
-    uint8_t pagesUsed   = 1;    /* At least one page, which is mandatory. */
+    uint8_t pagesUsed = 1; /* At least one page, which is mandatory. */
 
-    // Decision matrix at page 1
+    /* Decision matrix occupies page 1. */
     ++pagesUsed;
 
     return pagesUsed;
@@ -120,9 +120,9 @@ extern uint8_t  vscp_app_reg_getPagesUsed(void)
  * @param[in]   addr    Register address
  * @return  Register value
  */
-extern uint8_t  vscp_app_reg_readRegister(uint16_t page, uint8_t addr)
+extern uint8_t vscp_app_reg_readRegister(uint16_t page, uint8_t addr)
 {
-    uint8_t value   = 0;
+    uint8_t value = 0;
 
     if (0 == page)
     {
@@ -130,13 +130,11 @@ extern uint8_t  vscp_app_reg_readRegister(uint16_t page, uint8_t addr)
             (VSCP_REGISTER_APP_END_ADDR >= addr))
         {
             /* Implement your code here ... */
-
         }
     }
     else
     {
         /* Implement your code here ... */
-
     }
 
     return value;
@@ -150,9 +148,9 @@ extern uint8_t  vscp_app_reg_readRegister(uint16_t page, uint8_t addr)
  * @param[in]   value   Value to write
  * @return  Register value
  */
-extern uint8_t  vscp_app_reg_writeRegister(uint16_t page, uint8_t addr, uint8_t value)
+extern uint8_t vscp_app_reg_writeRegister(uint16_t page, uint8_t addr, uint8_t value)
 {
-    uint8_t readBackValue   = 0;
+    uint8_t readBackValue = 0;
 
     if (0 == page)
     {
@@ -160,13 +158,11 @@ extern uint8_t  vscp_app_reg_writeRegister(uint16_t page, uint8_t addr, uint8_t 
             (VSCP_REGISTER_APP_END_ADDR >= addr))
         {
             /* Implement your code here ... */
-
         }
     }
     else
     {
         /* Implement your code here ... */
-
     }
 
     return readBackValue;
@@ -175,4 +171,3 @@ extern uint8_t  vscp_app_reg_writeRegister(uint16_t page, uint8_t addr, uint8_t 
 /*******************************************************************************
     LOCAL FUNCTIONS
 *******************************************************************************/
-

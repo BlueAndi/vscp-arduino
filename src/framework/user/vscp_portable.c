@@ -1,6 +1,6 @@
 /* The MIT License (MIT)
  *
- * Copyright (c) 2014 - 2025 Andreas Merkle
+ * Copyright (c) 2014 - 2026 Andreas Merkle
  * http://www.blue-andi.de
  * vscp@blue-andi.de
  *
@@ -68,13 +68,13 @@
 *******************************************************************************/
 
 /** State of the status lamp. */
-static VSCP_LAMP_STATE  vscp_portable_statusLampState   = VSCP_LAMP_STATE_OFF;
+static VSCP_LAMP_STATE vscp_portable_statusLampState = VSCP_LAMP_STATE_OFF;
 
 /** Receive message storage */
-static vscp_RxMessage   vscp_portable_rxMsg;
+static vscp_RxMessage vscp_portable_rxMsg;
 
-/** Flag which notify about a received message */
-static BOOL             vscp_portable_isReceived        = FALSE;
+/** Flag which notifies about a received message */
+static BOOL vscp_portable_isReceived = FALSE;
 
 /*******************************************************************************
     GLOBAL VARIABLES
@@ -112,11 +112,12 @@ extern void vscp_portable_restoreFactoryDefaultSettings(void)
 extern void vscp_portable_setLampState(VSCP_LAMP_STATE state)
 {
     vscp_portable_statusLampState = state;
+
     return;
 }
 
 /**
- * This function return the current lamp state.
+ * This function returns the current lamp state.
  *
  * @return Lamp state
  */
@@ -125,7 +126,7 @@ extern VSCP_LAMP_STATE vscp_portable_getLampState(void)
     return vscp_portable_statusLampState;
 }
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_IDLE_CALLOUT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_IDLE_CALLOUT)
 
 /**
  * If VSCP stops its work and enters idle state, this function will be called.
@@ -137,9 +138,9 @@ extern void vscp_portable_idleStateEntered(void)
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_IDLE_CALLOUT ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_IDLE_CALLOUT ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ERROR_CALLOUT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ERROR_CALLOUT)
 
 /**
  * If VSCP stops its work and enters error state, this function will be called.
@@ -151,7 +152,7 @@ extern void vscp_portable_errorStateEntered(void)
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ERROR_CALLOUT ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ERROR_CALLOUT ) */
 
 /**
  * This function requests a reset.
@@ -165,7 +166,7 @@ extern void vscp_portable_resetRequest(void)
     return;
 }
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_BOOT_LOADER_SUPPORTED )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_BOOT_LOADER_SUPPORTED)
 
 /**
  * This function returns the supported boot loader algorithm.
@@ -173,9 +174,9 @@ extern void vscp_portable_resetRequest(void)
  * @return  Boot loader algorithm
  * @retval  0xFF    No boot loader supported
  */
-extern uint8_t  vscp_portable_getBootLoaderAlgorithm(void)
+extern uint8_t vscp_portable_getBootLoaderAlgorithm(void)
 {
-    uint8_t algorithm   = 0xFF;
+    uint8_t algorithm = 0xFF;
 
     /* Implement your code here ... */
 
@@ -194,35 +195,59 @@ extern void vscp_portable_bootLoaderRequest(void)
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_BOOT_LOADER_SUPPORTED ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_BOOT_LOADER_SUPPORTED ) */
 
 /**
  * This function provides received VSCP events, except the PROTOCOL class.
  *
  * @param[in]   msg Message
  */
-extern void vscp_portable_provideEvent(vscp_RxMessage const * const msg)
+extern void vscp_portable_provideEvent(vscp_RxMessage const* const msg)
 {
-    vscp_portable_rxMsg         = *msg;
-    vscp_portable_isReceived    = TRUE;
+    if (NULL != msg)
+    {
+        vscp_portable_rxMsg      = *msg;
+        vscp_portable_isReceived = TRUE;
+    }
+
     return;
 }
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_PROTOCOL_EVENT_NOTIFICATION )
+/**
+ * This function reads a received VSCP message.
+ *
+ * @param[out] msg Message
+ * @return Message received or not
+ */
+extern BOOL vscp_portable_read(vscp_RxMessage* const msg)
+{
+    BOOL status = FALSE;
+
+    if ((NULL != msg) && (TRUE == vscp_portable_isReceived))
+    {
+        *msg                     = vscp_portable_rxMsg;
+        vscp_portable_isReceived = FALSE;
+        status                   = TRUE;
+    }
+
+    return status;
+}
+
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_PROTOCOL_EVENT_NOTIFICATION)
 
 /**
  * This function provides received VSCP PROTOCOL class events.
  *
  * Attention: Handling events which the core is waiting for can cause bad
  * behaviour.
- * 
+ *
  * @param[in]   msg Message
- * 
+ *
  * @return Event handled or not. If application handles event, the core won't handle it.
  * @retval FALSE    Event not handled
  * @retval TRUE     Event handled
  */
-extern BOOL vscp_portable_provideProtocolEvent(vscp_RxMessage const * const msg)
+extern BOOL vscp_portable_provideProtocolEvent(vscp_RxMessage const* const msg)
 {
     BOOL isEventHandled = FALSE;
 
@@ -231,14 +256,14 @@ extern BOOL vscp_portable_provideProtocolEvent(vscp_RxMessage const * const msg)
     return isEventHandled;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_PROTOCOL_EVENT_NOTIFICATION ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_PROTOCOL_EVENT_NOTIFICATION ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_SEGMENT_TIME_CALLOUT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_SEGMENT_TIME_CALLOUT)
 
 /**
  * This function is called for every received segment master heartbeat event,
  * in case it contains a new time since epoch.
- * 
+ *
  * @param timestamp Unix timestamp
  */
 extern void vscp_portable_updateTimeSinceEpoch(uint32_t timestamp)
@@ -248,20 +273,20 @@ extern void vscp_portable_updateTimeSinceEpoch(uint32_t timestamp)
     return;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_SEGMENT_TIME_CALLOUT ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_SEGMENT_TIME_CALLOUT ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT)
 
 /**
  * This function returns one byte of the GUID, which is selected by the index.
  * Index 0 corresponds with the GUID LSB byte, index 15 with the GUID MSB byte.
- * 
+ *
  * Note, this function can be used to get the MCU stored GUID.
  *
  * @param[in]   index   Index in the GUID [0-15]
  * @return  GUID byte
  */
-extern uint8_t  vscp_portable_readGUID(uint8_t index)
+extern uint8_t vscp_portable_readGUID(uint8_t index)
 {
     uint8_t value = 0;
 
@@ -270,9 +295,9 @@ extern uint8_t  vscp_portable_readGUID(uint8_t index)
     return value;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT ) */
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_DEV_DATA_CONFIG_ENABLE_GUID_STORAGE_EXT ) */
 
-#if VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_CUSTOM_HEARTBEAT )
+#if VSCP_CONFIG_BASE_IS_ENABLED(VSCP_CONFIG_ENABLE_CUSTOM_HEARTBEAT)
 
 /**
  * Custom node heartbeat event function implementation.
@@ -281,40 +306,16 @@ extern uint8_t  vscp_portable_readGUID(uint8_t index)
  * @retval FALSE Failed to send the event
  * @retval TRUE  Event successul sent
  */
-extern BOOL vscp_portable_sendNodeHeartbeatEvent() {
-   
+extern BOOL vscp_portable_sendNodeHeartbeatEvent()
+{
+
     /* Implement your version of vscp_information_sendNodeHeartbeatEvent() */
 
     return TRUE;
 }
 
-#endif  /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_CUSTOM_HEARTBEAT ) */
-
-/**
- * This function read a received VSCP message.
- * If no message is received it returns FALSE otherwise TRUE.
- *
- * @param[out]  msg Message
- * @return Message received or not
- */
-extern BOOL vscp_portable_read(vscp_RxMessage * const msg)
-{
-    BOOL    status  = FALSE;
-
-    if (NULL != msg)
-    {
-        if (TRUE == vscp_portable_isReceived)
-        {
-            *msg                        = vscp_portable_rxMsg;
-            status                      = TRUE;
-            vscp_portable_isReceived    = FALSE;
-        }
-    }
-    
-    return status;
-}
+#endif /* VSCP_CONFIG_BASE_IS_ENABLED( VSCP_CONFIG_ENABLE_CUSTOM_HEARTBEAT ) */
 
 /*******************************************************************************
     LOCAL FUNCTIONS
 *******************************************************************************/
-
